@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1d1712">
+  <meta name="description" content="Drop land, connect roads, grow orchards, and fish joined lakes. A falling-block village builder.">
+  <meta property="og:title" content="CROSSROADS">
+  <meta property="og:description" content="Drop land. Build a working village. Leave room to grow.">
+  <meta property="og:image" content="https://ariakawa.github.io/crossroads/cover.jpg">
+  <meta property="og:url" content="https://ariakawa.github.io/crossroads/">
+  <link rel="icon" data-asset-slot="ui-favicon" href="./assets/ui/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <title>CROSSROADS</title>
+
+  <style>
+    body.booting{margin:0;background:#10271e;overflow:hidden}body.booting>:not(#boot-loader):not(script):not(style){visibility:hidden!important}
+    #boot-loader{--loaded:0%;position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#285338,#11291f 72%);color:#e9f2cc;font-family:Georgia,serif;text-align:center;transition:opacity .35s ease;box-sizing:border-box}
+    #boot-loader.finished{opacity:0;pointer-events:none}.boot-card{width:min(420px,100%)}.boot-title{font-size:clamp(30px,8vw,48px);margin:0 0 8px;font-weight:700;letter-spacing:-1px}.boot-subtitle{font:12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:3px;color:#b1cf93;margin:0 0 104px}
+    #boot-loader .loading-field{height:66px;position:relative;background:none;filter:drop-shadow(0 4px 2px #0a1c1366)}
+    .loading-soil,.loading-crops{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .loading-crops{clip-path:inset(0 calc(100% - var(--loaded)) 0 0);transition:clip-path .18s linear}
+    .loading-crops img{display:block;width:100%;height:100%}
+    .loading-farmer{width:165px;height:150px;position:absolute;bottom:20px;left:clamp(0px,calc(var(--loaded) - 86px),calc(100% - 165px));transition:left .18s linear;image-rendering:pixelated;filter:drop-shadow(0 3px 1px #10251a66)}.farmer-body{position:relative;width:100%;height:100%;animation:farmer-bob .7s ease-in-out infinite}.loading-farmer img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.farmer-hoe{transform-origin:41.8% 58%;animation:farmer-hoe .7s ease-in-out infinite}
+    .boot-progress-label{display:flex;justify-content:space-between;gap:16px;margin-top:18px;color:#d3e6b7;font:13px system-ui,sans-serif}.boot-hint{color:#96b599;font:12px/1.6 system-ui,sans-serif;margin-top:12px}.boot-retry{padding:10px 20px;background:#9fc879;color:#11271c;border:0;border-radius:7px;font:600 14px system-ui,sans-serif;cursor:pointer}.boot-retry[hidden]{display:none}
+    @keyframes farmer-bob{50%{transform:translateY(2px)}}@keyframes farmer-hoe{0%,100%{transform:rotate(-22deg)}55%{transform:rotate(20deg)}}
+    @media(prefers-reduced-motion:reduce){.farmer-body,.farmer-hoe{animation:none}#boot-loader,.loading-crops,.loading-farmer{transition:none}}
+  </style>
+  <script type="module" crossorigin src="./assets/index-DHWX3Xxb.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-AfMwYk5n.css">
+</head>
+<body class="booting">
+  <div id="boot-loader" data-ui-surface="ui-loading-screen" aria-label="Loading Crossroads">
+    <div class="boot-card"><h1 class="boot-title">Crossroads</h1><p class="boot-subtitle">Loading</p>
+      <div class="loading-field" data-ui-surface="ui-loading-field" id="boot-progress" role="progressbar" aria-label="Loading town artwork" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <img class="loading-soil" src="./assets/ui/loading-soil-v1.webp" width="840" height="132" fetchpriority="high" alt="">
+        <div class="loading-crops" aria-hidden="true"><img src="./assets/ui/loading-wheat-v1.webp" width="840" height="132" fetchpriority="high" alt=""></div>
+        <div class="loading-farmer" aria-hidden="true"><div class="farmer-body">
+          <img src="./assets/styles/minimal/worker-farmer-body.webp" width="55" height="50" fetchpriority="high" alt="">
+          <img class="farmer-hoe" src="./assets/styles/minimal/worker-farmer-tool.webp" width="55" height="50" fetchpriority="high" alt="">
+        </div></div>
+      </div>
+      <div class="boot-progress-label"><span id="boot-status" role="status">Loading artwork…</span><span id="boot-percent">0%</span></div>
+      <button class="boot-retry" id="boot-retry" hidden onclick="location.reload()">Try again</button>
+      <noscript><p>Enable JavaScript to grow your town.</p></noscript>
+    </div>
+  </div>
+  <div id="app"></div>
+</body>
+</html>
