@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1d1712">
+  <meta name="description" content="Build your city, recruit mercenaries, and bring down the Rat King’s banner.">
+  <meta property="og:title" content="RAT CITY · Crossroads">
+  <meta property="og:description" content="Build on one bank and fight for the bridge. Your workers fund the army that takes on Trash City.">
+  <meta property="og:image" content="https://ariakawa.github.io/crossroads-styles/rat-city/cover.jpg">
+  <meta property="og:url" content="https://ariakawa.github.io/crossroads-styles/rat-city/">
+  <link rel="icon" data-asset-slot="ui-favicon" href="./game-code/ui-favicon-2KFG8Xrc.png?v=reference-field-3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <title>RAT CITY · Crossroads</title>
+
+  <style>
+    body.booting{margin:0;background:#10271e;overflow:hidden}body.booting>:not(#boot-loader):not(script):not(style){visibility:hidden!important}
+    #boot-loader{--loaded:0%;position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#285338,#11291f 72%);color:#e9f2cc;font-family:Georgia,serif;text-align:center;transition:opacity .35s ease;box-sizing:border-box}
+    #boot-loader.finished{opacity:0;pointer-events:none}.boot-card{width:min(420px,100%)}.boot-title{font-size:clamp(30px,8vw,48px);margin:0 0 8px;font-weight:700;letter-spacing:-1px}.boot-subtitle{font:12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:3px;color:#b1cf93;margin:0 0 104px}
+    #boot-loader .loading-field{height:66px;position:relative;background:none;filter:drop-shadow(0 4px 2px #0a1c1366)}
+    .loading-soil,.loading-crops{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .loading-crops{clip-path:inset(0 calc(100% - var(--loaded)) 0 0);transition:clip-path .18s linear}
+    .loading-crops img{display:block;width:100%;height:100%}
+    .loading-farmer{width:165px;height:150px;position:absolute;bottom:20px;left:clamp(0px,calc(var(--loaded) - 86px),calc(100% - 165px));transition:left .18s linear;image-rendering:pixelated;filter:drop-shadow(0 3px 1px #10251a66)}.farmer-body{position:relative;width:100%;height:100%;animation:farmer-bob .7s ease-in-out infinite}.loading-farmer img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.farmer-hoe{transform-origin:41.8% 58%;animation:farmer-hoe .7s ease-in-out infinite}
+    .boot-progress-label{display:flex;justify-content:space-between;gap:16px;margin-top:18px;color:#d3e6b7;font:13px system-ui,sans-serif}.boot-hint{color:#96b599;font:12px/1.6 system-ui,sans-serif;margin-top:12px}.boot-retry{padding:10px 20px;background:#9fc879;color:#11271c;border:0;border-radius:7px;font:600 14px system-ui,sans-serif;cursor:pointer}.boot-retry[hidden]{display:none}
+    @keyframes farmer-bob{50%{transform:translateY(2px)}}@keyframes farmer-hoe{0%,100%{transform:rotate(-22deg)}55%{transform:rotate(20deg)}}
+    @media(prefers-reduced-motion:reduce){.farmer-body,.farmer-hoe{animation:none}#boot-loader,.loading-crops,.loading-farmer{transition:none}}
+  </style>
+  <script type="module" crossorigin src="./game-code/index-taqzov5F.js"></script>
+  <link rel="stylesheet" crossorigin href="./game-code/index-CmUO5xAq.css">
+</head>
+<body class="booting">
+  <div id="boot-loader" data-ui-surface="ui-loading-screen" aria-label="Loading Crossroads">
+    <div class="boot-card"><h1 class="boot-title">Crossroads</h1><p class="boot-subtitle">Loading</p>
+      <div class="loading-field" data-ui-surface="ui-loading-field" id="boot-progress" role="progressbar" aria-label="Loading town artwork" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <img class="loading-soil" src="data:image/png;base64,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" width="840" height="132" fetchpriority="high" alt="">
+        <div class="loading-crops" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAABCCAYAAAAYJqIeAAAC1UlEQVR42u3cMW7iQBiA0R9ETx8OEQllS7ocgpOscoZcYlv2DmxFmQgpVU5A+pzAWznyGntsVrE9Ce+VGSzPZ4rxAE4EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcMWK14eieH0odj9/FBERp919oVevXr16r6t3/pmT65p42/jby3O8vTzHZr38+Fsub7JevXr16h2nd1afUETE719/Yvv4NDvt7ovVdv/Pa9omstruZ6mx1LE3t3dRhtePGfrN06tXr169efT2jqlflKbJpcZS433OOwS9evXq1ZtPb+MOKbUSfsc7Dr169erVa4fkjkOvXr169doh6dWrV69eOyR3HHr16tWr1w5Jr169evXaIbnj0KtXr1690flg7M3t3cdq2HbS8iGppguVGkuN18+x2u5n9b8N8cBXU2+dXr169eodp/fiHVL9dZeMtY1XH/iKiNisl6NsRdvo1atXr97xe+epsKaVsPq6w/E9UmPlith1bPVfU2zWy8bA1O6ta2fXZ+fX5w3Xq1evXr3D9c4vnXCpKbbvxasfO9VHhdXzHo7vcTi+t85dr169evUO2zv/3y+rto9Ps4hILlp9j+2a8FB3HH3Oq1evXr16x+ldRAb6/KywfkGqX7ilxlLHTvXzTb169erVe9472IJUrrJ9dE2466J0XbC28dMuiq7z6tWrV6/ecXoXnzHh73DHUX5Zdy13WHr16tWbW+88MvAVPpPVq1evXr3D9o62C4oM/yVG/dgx7jb06tWrV29zbxYL0lQP5FbHyp86jvFRpV69evXqPR/P4iO7qR7IHftOQ69evXr1tvdmsSBN9UCuXr169erNpzebBWmKB3L16tWrV28+vVk8GJuDMX/mrlevXr16zy28UXr16tWrN4fehTdIr169evXm0DsPAAAAAAAAAAAAAAAAAAD4Av4CGFycNgkqv10AAAAASUVORK5CYII=" width="840" height="132" fetchpriority="high" alt=""></div>
+        <div class="loading-farmer" aria-hidden="true"><div class="farmer-body">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADcAAAA2CAYAAABjhwHjAAABp0lEQVR42mNgGAWjYBTQEzDSyuD/b/f8J9oRwi40cQcTLQy9vybkP6nqSdVDDGChVcw92D9jwJMl03DOc6OeG5GlpZG66X8GBgaGta3yDAqOGTTJl4ohaxgHvEAZDAUITWKOVuDczdOMo3mOXi0UI3XT/0uKbOB8BR0Z/Mn5yhOG/OmHUMTefmeiONaoXoljS6YPrjwZnlVBTN8Rhpi+IwPmORZqxtruHt9BledYaGn47h5fhpfP3pMdWIOmtKRGATDa/Brozuq1mYX/KSmEqJUaaJaUqNF6GbSee3d7KYbnXHwm0DUP06S0TOqbhzXW9mwpYMDmYYP0TDj/wszpg7v5hexYUgGy5yiNPZrVc3Pj5eDs5IWPBqSuG60KSA1tYc5/GOKrOg3g7LDyC3jNePudiSpJk2mwFf/ULDFZ6JVECMXWkGk4IyerYdf8ojR5UqsRTrNkKaBthFX8w9VzRMmP9gpGPTfquVHPMQz7AaJ4G1EGBobHGOIHL71n+ECE/KD23MFL7ymSH7LJklAFTc1RtGGd50bBKBgFo2AUjIJRMApGAV0BAPXBldBV+3GUAAAAAElFTkSuQmCC" width="55" height="50" fetchpriority="high" alt="">
+          <img class="farmer-hoe" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADcAAAA2CAYAAABjhwHjAAABHElEQVR42u3WvQ7BUBjG8ZdYzC7C2mhYhaSXwAVYhKUTu4HEIjGoj8FgMLgFA9YKMUkMJour8JqOxEdVtNFz6vktlQ6tf97T0xIBAAAAAAAAAAB8a7Gascz/LxammI/jVAvxPLmW2aZuNUOmZdN8t4koHZfLFm8BhqZzqDcQQ9PZ0HTejyqsQmz0VzdKJdMsdZx4zkzLpm4147pUS50xp5JpDiLM0+ScAkVMqTNmIiKtXFFjtxTTexUkfgcZ48vkHpdnIn55GybO/3p5xvy6kFPYbthXb7cc1PN3z95p0pMqzLfJmZZNg3qemmfnqO1hHVHqPSemJ44yhRERfX3T47T2tDkUGkspojzHuX2BBB0Wik8sAAAAAACAP3UFey9s4FXoQR8AAAAASUVORK5CYII=" width="55" height="50" fetchpriority="high" alt="">
+        </div></div>
+      </div>
+      <div class="boot-progress-label"><span id="boot-status" role="status">Loading artwork…</span><span id="boot-percent">0%</span></div>
+      <button class="boot-retry" id="boot-retry" hidden onclick="location.reload()">Try again</button>
+      <noscript><p>Enable JavaScript to grow your town.</p></noscript>
+    </div>
+  </div>
+  <div id="app"></div>
+
+</body>
+</html>
