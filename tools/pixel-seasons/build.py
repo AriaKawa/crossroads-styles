@@ -12,21 +12,18 @@ import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
-from brushes import thumbnail
 
 ROOT = Path(__file__).resolve().parents[2] / "hibit-art"
 OUT = ROOT / "seasons"
 SEASONS = ("Spring", "Summer", "Autumn", "Winter")
 TREES = {"oak", "pine", "birch", "willow", "cherryBlossom"}
 PLANTS = {"berries", "garden", "orchard", "undergrowth", "flowers", "strawberryYoung", "strawberryWinter"}
-SOURCE = "Crossroads published V1: assets/index-CFiK8U_8.js (embedded slots)"
+SOURCE = "AriaKawa/crossroads-source:crossroads-2/assets/slots.json"
 
 
 def treatment(key, category):
     if key.startswith("ui-tile-"):
         return "brush"
-    if category == "rat-city":
-        return "shared event animation"
     if category == "particles":
         return "season-specific weather particle"
     if category == "interface":
@@ -227,23 +224,6 @@ def main(catalog):
                 new=recolor(im,record["treatment"],key,season)
             if im.tobytes()!=new.tobytes(): entries[key]=new
             else: record[season]="base"
-        def resolve(key):
-            if key in entries:
-                return entries[key]
-            record=records[key]
-            ref=record[season]
-            if ref!="base":
-                return resolve(ref)
-            return Image.open(ROOT/record["base"]).convert("RGBA")
-        for key,record in records.items():
-            if record["treatment"]!="brush":
-                continue
-            brush=thumbnail(key,season,resolve)
-            if season=="Summer":
-                brush.save(ROOT/record["base"])
-                record[season]="base"
-            else:
-                entries[key]=brush
         if entries:
             sheet,rects=pack(entries)
             sheet.save(OUT/(season.lower()+".png"),optimize=True)
