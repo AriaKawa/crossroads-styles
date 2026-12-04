@@ -78,19 +78,15 @@ function artProbe(){
     for(const mode of Object.keys(before.traces)){
       assert.equal(digest(before.traces[mode]),digest(after.traces[mode]),mode+" changed");
     }
-    assert.equal(digest(before.layout),digest(after.layout),"woodland moved or resized");
-    let kept=0;
-    before.species.forEach((key,i)=>{
-      if(key===after.species[i])kept++;
-      else assert.ok(key==="oak"&&["birch","willow"].includes(after.species[i]));
-    });
-    assert.ok(kept>before.species.length*.8);
+    assert.ok(after.layout.length>before.layout.length*4,"denser woodland");
+    assert.ok(after.layout.every(([, ,scale])=>scale>=.60&&scale<1.28),"approved smaller crowns");
+    assert.ok(after.layout.every(([x,y])=>!(y>.15&&y<19&&x>0&&x<10)),"roots outside plot");
     for(const [count,trees] of Object.values(after.art.seasons)){
       assert.equal(count,108);assert.deepEqual(trees,["birch","oak","pine","willow"]);
     }
     assert.deepEqual(after.art.foliage,[4,4,4,1]);assert.equal(after.art.deer,3);
     assert.deepEqual(errors,[]);
-    console.log("12 matching gameplay snapshots. All "+before.layout.length+" woodland positions and sizes preserved. "+kept+" retained their original species.");
+    console.log("12 matching gameplay snapshots and "+after.layout.length+" smaller woodland trees.");
     console.log("108 building views and four woodland species in each season. Four deciduous autumn variants. Three deer. No page or asset errors.");
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

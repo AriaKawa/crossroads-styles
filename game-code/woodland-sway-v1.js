@@ -77,19 +77,30 @@ export function drawVillageCrown(ctx, sprite, bounds, x, y, width, frame, seed, 
 
 const visibleGroves = new WeakMap();
 
-function paintBand(band, frame, sunlight, season, spriteFor) {
-  const ctx = band.ctx;
-  ctx.clearRect(band.left,band.top,band.canvas.width/band.density,band.canvas.height/band.density);
-  for (const item of band.trees) {
-    if (item.sunlight !== sunlight) {
-      const t = item.tree;
-      item.sprite = spriteFor(season,t.key,t.v,(t.exposure ?? 2)*sunlight);
-      item.sunlight = sunlight;
+// Cache groups of crowns with nearby root depths. Move only strips above the
+// highest root in each group, so the trunks stay planted throughout the sway.
+function drawBand(target, band, frame, sunlight, season, spriteFor) {
+  const {canvas, ctx, left, top, density, trees} = band;
+  if (band.light !== sunlight) {
+    ctx.clearRect(left, top, canvas.width/density, canvas.height/density);
+    for (const item of trees) {
+      const tree = item.tree;
+      const sprite = spriteFor(season, tree.key, tree.v, (tree.exposure ?? 2)*sunlight);
+      if (sprite) ctx.drawImage(sprite, item.x, item.y, item.width, item.height);
     }
-    if (item.sprite) drawTreePose(ctx,item.sprite,bendAt(frame,item.seed,128),132,
-      item.x,item.y,item.width,item.height);
+    band.light = sunlight;
   }
-  band.frame=frame; band.light=sunlight;
+  const crownRows = Math.min(canvas.height,Math.max(0,Math.round((band.root-top)*density)));
+  const bend = bendAt(frame, trees[0].seed, band.scale*density);
+  const shifts = [bend, Math.round(bend*.5), Math.round(bend*.2), 0];
+  const ends = [.31,.54,.75].map(r => Math.round(crownRows*r)).concat(canvas.height);
+  let start = 0;
+  for (let i=0; i<ends.length; i++) {
+    const height = ends[i]-start;
+    if (height>0) target.drawImage(canvas,0,start,canvas.width,height,left+shifts[i]/density,
+      top+start/density,canvas.width/density,height/density);
+    start = ends[i];
+  }
 }
 
 export function drawWoodland(ctx, forest, view, left, top, chunkSize, frame, light, spriteFor) {
@@ -121,9 +132,10 @@ export function drawWoodland(ctx, forest, view, left, top, chunkSize, frame, lig
     // Each band owns entire trees with consecutive root depths. Crowns can
     // overhang the next band without seams or a change in their overlap order.
     const bands=[];
-    const size=Math.max(1,Math.ceil(trees.length/8));
-    for(let i=0;i<trees.length;i+=size){
-      const group=trees.slice(i,i+size);
+    for(let i=0;i<trees.length;){
+      const first=i++, depth=trees[first].tree.y;
+      while(i<trees.length && trees[i].tree.y<depth+.44)i++;
+      const group=trees.slice(first,i);
       const x=Math.max(0,Math.floor(Math.min(...group.map(t=>t.x-t.width*.1))));
       const y=Math.max(0,Math.min(...group.map(t=>t.y)));
       const right=Math.min(view.w,Math.ceil(Math.max(...group.map(t=>t.x+t.width*1.1))));
@@ -134,26 +146,23 @@ export function drawWoodland(ctx, forest, view, left, top, chunkSize, frame, lig
       const paint=canvas.getContext("2d");
       paint.setTransform(density,0,0,density,-x*density,-y*density);
       paint.imageSmoothingEnabled=false;
-      bands.push({trees:group,canvas,ctx:paint,left:x,top:y,density,frame:-1,light:-1});
+      bands.push({trees:group,canvas,ctx:paint,left:x,top:y,density,root:top+depth*scale,scale,light:-1});
     }
-    visible={key,bands,next:0};
+    const composite=document.createElement("canvas");
+    composite.width=Math.ceil(view.w*density);composite.height=Math.ceil(view.h*density);
+    const paint=composite.getContext("2d");paint.setTransform(density,0,0,density,0,0);paint.imageSmoothingEnabled=false;
+    visible={key,bands,composite,paint,frame:-1,light:-1};
     visibleGroves.set(forest,visible);
   }
   const {bands}=visible;
   if (!bands.length) return;
   const sunlight=Math.round(Math.min(1,light/.69)*12)/12;
-  // Spread pose work across redraws of the board. Always populate a new view
-  // before presenting it. Round-robin scheduling also works at low frame rates.
-  let painted=0;
-  const budget=bands[0].frame<0?bands.length:Math.ceil(bands.length/3);
-  for(let i=0;i<bands.length&&painted<budget;i++){
-    const band=bands[visible.next];
-    visible.next=(visible.next+1)%bands.length;
-    if(band.frame===frame&&band.light===sunlight)continue;
-    paintBand(band,frame,sunlight,forest.season,spriteFor);painted++;
+  if(visible.frame!==frame || visible.light!==sunlight){
+    visible.paint.clearRect(0,0,view.w,view.h);
+    for(const band of bands)drawBand(visible.paint,band,frame,sunlight,forest.season,spriteFor);
+    visible.frame=frame;visible.light=sunlight;
   }
-  for(const band of bands)ctx.drawImage(band.canvas,band.left,band.top,
-    band.canvas.width/density,band.canvas.height/density);
+  ctx.drawImage(visible.composite,0,0,visible.composite.width/density,visible.composite.height/density);
 }
 
 // The static ground and interpolated shadows are independent of treetop motion.

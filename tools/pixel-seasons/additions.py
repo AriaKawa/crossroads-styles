@@ -81,7 +81,43 @@ def back(view,key):
     tile.paste(patch,(x,y));tile.putalpha(alpha)
     return sprite_at(ImageOps.mirror(tile),view)
 
+def winter_birch(variant):
+    tree=Image.new("RGBA",(128,140));d=ImageDraw.Draw(tree)
+    shade="#55534e";bark="#c8c2ac";light="#e1dbc4"
+    # The two asymmetric leaders taper into finer, upward-curving branches.
+    limbs=[
+        [(63,108),(57,95),(44,87),(36,70),(31,65)],
+        [(62,96),(71,82),(85,74),(94,58),(98,54)],
+        [(62,85),(53,75),(47,59),(36,47),(33,38)],
+        [(65,72),(76,60),(81,45),(91,34),(93,25)],
+        [(63,66),(59,52),(51,39),(50,26),(45,19)],
+        [(65,52),(68,40),(64,29),(67,16),(65,10)],
+        [(57,96),(49,92),(35,91),(27,83)],
+        [(44,87),(44,75),(38,62)],[(85,74),(86,63),(83,56)],
+        [(47,59),(45,48),(48,42)],[(81,45),(80,34),(83,24)],
+        [(59,52),(59,39),(56,32)],[(76,60),(86,53),(92,43)],
+        [(51,39),(41,34),(37,26)],[(68,40),(75,29),(76,20)],
+    ]
+    def pt(x,y):
+        if variant: x=128-x+round((128-y)*.045);y=round(131-(131-y)*.91)
+        return (x,y)
+    for i,path in enumerate(limbs):
+        for j,(a,b) in enumerate(zip(path,path[1:])):
+            width=max(1,(4 if i<6 else 2)-j)
+            d.line([pt(*a),pt(*b)],fill=shade if j>1 else bark,width=width)
+            if width>1:d.line([pt(a[0]-1,a[1]),pt(b[0]-1,b[1])],fill=light,width=1)
+    def polygon(points,color):d.polygon([pt(*xy) for xy in points],fill=color)
+    polygon([(58,133),(61,126),(61,113),(59,101),(60,90),(62,79),(61,68),
+             (64,55),(65,47),(67,40),(66,57),(64,69),(65,80),(63,94),
+             (63,103),(66,117),(65,127),(69,133),(64,131)],shade)
+    polygon([(60,131),(62,124),(62,114),(60,101),(61,90),(63,79),(62,68),
+             (65,54),(63,70),(64,80),(62,94),(62,102),(65,116),(64,127),(66,131)],bark)
+    for x,y in [(62,124),(63,117),(61,109),(60,100),(62,92),(63,81),(63,72)]:
+        d.line([pt(x,y),pt(x+2,y-1)],fill=shade)
+    return tree
+
 def woodland(sources,kind,variant,season):
+    if kind=="birch" and season=="Winter":return winter_birch(variant)
     index=([1,3] if kind=="birch" else [2,6])[variant]
     if season=="Winter":index=([1,3] if kind=="birch" else [5,7])[variant]
     x,y=index%4*128,index//4*140
@@ -89,13 +125,31 @@ def woodland(sources,kind,variant,season):
     yy,xx=np.indices((140,128))
     if kind=="birch":
         data=np.asarray(src).copy()
-        bark=(yy>87)&(np.abs(xx-64)<11)&(data[:,:,3]>100)
-        v=data[:,:,:3].mean(2)
-        for c,offset in enumerate((8,8,-2)):
-            data[:,:,c]=np.where(bark,np.clip(102+v*.73+offset,0,239),data[:,:,c])
-        marks=bark&((yy+xx//4)%9<2)&((xx//4+yy//6)%3!=0)
-        data[marks,:3]=(83,76,70)
-        out=Image.new("RGBA",(128,140));out.paste(Image.fromarray(data).resize((89,140),NEAREST),(19,0));return out
+        # Follow the original tree's bark colors and silhouette. A rectangular
+        # selection across the crown used to paint leaves the same white as wood.
+        red,green,blue=[data[:,:,i].astype(float) for i in range(3)]
+        # The two crowns fork at different heights. Trace the woody center
+        # below that fork so autumn foliage never becomes a patch of white bark.
+        fork = 103 if variant==0 else 95
+        axis = 64 + (yy-128)*(.035 if variant==0 else .12)
+        radius = 6 + np.clip((119-yy)*.28,0,5)
+        bark=(data[:,:,3]>100)&(yy>fork)&(yy<135)&(np.abs(xx-axis)<radius)
+        bark &= (red>=green*.98)&(blue<red*1.12)
+        value=.30*red+.59*green+.11*blue
+        shade=np.clip(108+value*.76+(xx-62)*1.2,82,226)
+        for channel,shift in enumerate([5,4,-6]):
+            data[:,:,channel]=np.where(bark,shade+shift,data[:,:,channel])
+        marks=bark&((yy+xx//3)%11<2)&((xx//4+yy//8)%3!=0)
+        data[marks,:3]=(91,87,79)
+        out=Image.new("RGBA",(128,140));out.paste(Image.fromarray(data).resize((89,140),NEAREST),(19,0))
+        # Retain the original crown and upper branches, taper the exposed base into roots.
+        d=ImageDraw.Draw(out);d.rectangle((50,126,78,139),fill=(0,0,0,0))
+        shift=1 if variant else 0
+        silhouette=[(61,125),(66,125),(65,130),(68,134),(64,132),(59,135),(61,130)]
+        d.polygon([(x+shift,y) for x,y in silhouette],fill="#57554e")
+        d.polygon([(x+shift,y) for x,y in [(61,125),(64,125),(63,131),(60,133),(62,129)]],fill="#c4bfae")
+        d.point((62+shift,128),fill="#6a655a")
+        return out
     # Extend small overlapping clusters sampled from the current crown into pendulous boughs.
     out=Image.new("RGBA",(128,140))
     rng=random.Random(860+variant);a=np.asarray(src)

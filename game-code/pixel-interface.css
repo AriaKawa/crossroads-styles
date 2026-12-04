@@ -200,3 +200,170 @@ html[data-look=hibit] #coin-popups .coin-popup::before {
 #app .rat-game .rat-queue>div {border-bottom:1px solid #b4c6a62b}
 #app .rat-game .rat-moves button {color:#edc490;font-weight:750}
 #app .rat-game .rat-skip {background:#25382ff2}
+
+/* Pixel V2 menu materials: oiled timber, moss and the painted village skyline. */
+html[data-look=hibit] #app #overlay {
+  --timber: url("../hibit-art/ui/ui-walnut-grain.png");
+  --plank: linear-gradient(180deg,#51604be8,#35473ded),var(--timber);
+  --amber-plank: linear-gradient(180deg,#dcb47bea,#be935eeb),var(--timber);
+  --sheet: var(--menu-grain),linear-gradient(145deg,#304338,#233329 60%,#1d2c25);
+  --edge: #bdc49b36;
+}
+html[data-look=hibit] #app #overlay .panel-sheet,
+html[data-look=hibit] #app #overlay .panel-sheet.style-shop {
+  box-sizing:border-box; border:1px solid var(--edge); border-image:none;
+  background:var(--sheet); background-size:192px 192px,cover; background-color:#25372c;
+  color:#f7f1df; border-radius:10px; box-shadow:0 8px 30px #07140ec9;
+  padding:clamp(16px,2.5vw,30px); max-height:calc(100dvh - 34px); overflow:auto;
+  scrollbar-color:#71816a #293a2e; scrollbar-width:thin;
+}
+html[data-look=hibit] #app #overlay .sheet :is(button,.btn,.keycap,.tab,.icon-btn,.toggle,.style-option,.block-purchase) {
+  box-sizing:border-box; font-family:Figtree,system-ui,sans-serif;
+  background:var(--plank)!important; background-size:auto,144px 80px!important;
+  border:0!important; border-radius:5px; color:#faf2de!important;
+  box-shadow:inset 0 1px #dce2b52e,inset 0 -2px #111e1a88!important;
+  text-shadow:none!important; transition:filter 100ms,box-shadow 100ms;
+}
+html[data-look=hibit] #app #overlay .sheet button:is(:hover,:focus-visible):enabled {filter:brightness(1.15)}
+html[data-look=hibit] #app #overlay .sheet button:active:enabled {filter:brightness(.92)}
+html[data-look=hibit] #app #overlay .sheet button:focus-visible {
+  outline:2px solid #f1d59a!important; outline-offset:2px; text-decoration:none!important;
+}
+html[data-look=hibit] #app #overlay .sheet :is(.btn.primary,.tab[aria-pressed=true],.style-option[aria-pressed=true],.shop-season-labels button[aria-pressed=true]) {
+  background:var(--amber-plank)!important; color:#2b271d!important;
+}
+html[data-look=hibit] #app #overlay .sheet button:disabled {opacity:.63;filter:saturate(.55)}
+html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .actions {align-items:stretch;width:min(260px,100%);gap:7px}
+html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .btn {
+  width:100%;padding:4px 14px 5px 8px;min-height:44px;gap:10px;font-size:16px;letter-spacing:0;
+}
+html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .btn.primary {font-size:19px}
+html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .btn::before {
+  content:"";position:static;width:37px;height:36px;flex:none;display:block;
+  background:var(--menu-emblem) no-repeat center/contain;image-rendering:pixelated;
+}
+html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .btn .art-icon {display:none}
+html[data-look=hibit] #app #overlay [data-action=start] {--menu-emblem:url("../hibit-art/scene/cottage2.png")}
+html[data-look=hibit] #app #overlay [data-action=guild] {--menu-emblem:url("../hibit-art/scene/architect.png")}
+html[data-look=hibit] #app #overlay [data-action=shop] {--menu-emblem:url("../hibit-art/scene/market.png")}
+html[data-look=hibit] #app #overlay [data-action=leaderboard] {--menu-emblem:url("../hibit-art/scene/wizard.png")}
+html[data-look=hibit] #app #overlay [data-action=settings] {--menu-emblem:url("../hibit-art/scene/roadwright.png")}
+html[data-look=hibit] #app #overlay .mode-sheet .actions {align-items:stretch;gap:5px}
+html[data-look=hibit] #app #overlay .mode-sheet .mode-choice {width:min(395px,100%);padding:8px 14px;text-align:left;align-content:center}
+html[data-look=hibit] #app #overlay .mode-sheet .mode-choice.primary small {color:#3a392a}
+html[data-look=hibit] #app #overlay .mode-sheet .btn:not(.mode-choice) {padding-inline:16px}
+html[data-look=hibit] #app #overlay :is(.shop-heading,.guild-header,.settings-sheet .panel-content>h2,.controls-sheet .panel-content>h2) {
+  margin:0 0 14px; min-height:76px; padding:13px 14px; box-sizing:border-box;
+  display:flex; align-items:center; justify-content:flex-start;text-align:left;
+  border:0;border-bottom:1px solid var(--edge);border-radius:5px;
+  background:linear-gradient(90deg,#273a2f 17%,#273a2f00 68%),url("../hibit-art/interface/village-strip.png") right bottom/auto 86% no-repeat,#354937;
+  image-rendering:pixelated;
+}
+html[data-look=hibit] #app #overlay :is(.guild-header,.shop-heading) h2 {margin:0;color:#f8eed9;text-shadow:0 2px #233428}
+html[data-look=hibit] #app #overlay .guild-header {gap:16px;justify-content:flex-start;padding-right:44px}
+html[data-look=hibit] #app #overlay .guild-header .bank-line {background:#24382ded;padding:6px 9px;border:0;border-radius:4px}
+html[data-look=hibit] #app #overlay .shop-heading {justify-content:space-between}
+html[data-look=hibit] #app #overlay .settings-sheet .panel-content>.eyebrow,html[data-look=hibit] #app #overlay .controls-sheet .panel-content>.eyebrow {text-align:left;margin:0 0 5px 2px}
+html[data-look=hibit] #app #overlay .menu-close {z-index:3;top:5px;right:5px;width:32px;height:32px}
+html[data-look=hibit] #app #overlay .settings-sheet .actions {justify-content:flex-start;margin:6px 0}
+html[data-look=hibit] #app #overlay .settings-sheet .panel-content>.actions:last-child {justify-content:flex-end}
+html[data-look=hibit] #app #overlay .settings-sheet .toggles {gap:10px;align-items:stretch}
+html[data-look=hibit] #app #overlay .settings-sheet .style-picker {background:transparent;border:none;box-shadow:none}
+html[data-look=hibit] #app #overlay .settings-sheet .style-picker[role=group] {padding:10px 0;border-block:1px solid var(--edge)}
+html[data-look=hibit] #app #overlay .settings-sheet .style-picker>span {display:block;font-size:14px;font-weight:700;color:#e5ddc8;margin-bottom:5px}
+html[data-look=hibit] #app #overlay .settings-sheet [data-action=style] {display:flex;justify-content:space-between;align-items:center}
+html[data-look=hibit] #app #overlay .settings-sheet .toggle[aria-pressed=true] {color:#ffdfa6!important}
+html[data-look=hibit] #app #overlay .settings-sheet .toggle[aria-pressed=true]::before {background:#f6cb7b;border-color:#f6cb7b}
+html[data-look=hibit] #app #overlay .settings-sheet .style-option[aria-pressed=true]::before {background:#3c513e;border-color:#3c513e}
+html[data-look=hibit] #app #overlay .style-status:empty {display:none}
+html[data-look=hibit] #app #overlay .sheet :is(.tree,.node-detail,.binds,.bind-row,.block-tree,.style-picker,.offer,.lb-row,.board,.keycap,.shop-frame,.shop-film,.shop-stage,.post-form,.stats-section) {
+  border-image:none!important;
+}
+html[data-look=hibit] #app #overlay .sheet :is(.tree,.node-detail,.offer,.lb-row,.bind-row) {
+  background:var(--menu-grain),#283b30;border:1px solid var(--edge);box-shadow:none;color:var(--menu-paper);
+}
+html[data-look=hibit] #app #overlay .tree {border-radius:7px}
+html[data-look=hibit] #app #overlay .tree .node {border-radius:7px;background:var(--plank)!important}
+html[data-look=hibit] #app #overlay .tree .node.selected {box-shadow:0 0 0 2px #e6bb7c!important}
+html[data-look=hibit] #app #overlay .tree .node.locked {filter:saturate(.55)}
+html[data-look=hibit] #app #overlay .node-detail {border-radius:6px}
+html[data-look=hibit] #app #overlay .bind-row {border-width:0 0 1px;border-radius:0;padding:7px 10px}
+html[data-look=hibit] #app #overlay .bind-keys button {min-width:30px;min-height:30px}
+html[data-look=hibit] #app #overlay .block-tree {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:10px;
+  background:none;border:0;box-shadow:none;padding:10px 0;text-align:left;
+}
+html[data-look=hibit] #app #overlay .block-tree :is(.block-branch,.block-children) {display:contents}
+html[data-look=hibit] #app #overlay .block-tree :is(.block-branch,.block-children,.block-unit)::before,
+html[data-look=hibit] #app #overlay .block-tree :is(.block-branch,.block-children,.block-unit)::after {content:none}
+html[data-look=hibit] #app #overlay .block-tree .block-unit {
+  display:flex;flex-direction:column;position:relative;align-items:stretch;gap:5px;
+  width:auto;min-width:0;min-height:0;padding:7px;background:#324438;border:1px solid var(--edge);border-radius:7px;
+}
+html[data-look=hibit] #app #overlay .block-tree .block-node {
+  display:flex;align-items:center;width:100%;min-height:102px;padding:4px;gap:3px;justify-content:center;color:#fff3de!important;
+}
+html[data-look=hibit] #app #overlay .block-tree .block-node img {
+  width:78px;height:65px;object-fit:contain;image-rendering:pixelated;filter:none;opacity:1;
+  border:0;background:none!important;box-shadow:none!important;
+}
+html[data-look=hibit] #app #overlay .block-tree .block-node.selected {box-shadow:inset 0 0 0 2px #c4a778!important}
+html[data-look=hibit] #app #overlay .block-tree .block-switch {position:absolute;top:12px;right:12px;margin:0}
+html[data-look=hibit] #app #overlay .block-tree .block-purchase {position:static;margin:auto 0 0;width:100%;min-height:28px}
+html[data-look=hibit] #app #overlay .block-parent {font:500 11px/1.2 Figtree,system-ui,sans-serif;color:#d4dbc8;text-align:center}
+html[data-look=hibit] #app #overlay .style-shop :is(.shop-frame,.shop-feature,.shop-browser,.shop-collection,.shop-viewport,.shop-stage,.shop-film,.shop-season,.shop-actions) {
+  border:0;border-image:none;background:transparent;box-shadow:none;
+}
+html[data-look=hibit] #app #overlay .style-shop .shop-frame {padding:0;border-radius:5px;overflow:hidden}
+html[data-look=hibit] #app #overlay .style-shop .shop-frame img {display:block;object-fit:cover;image-rendering:pixelated;border:0;border-radius:4px}
+html[data-look=hibit] #app #overlay .style-shop .shop-style {padding:6px;gap:4px;max-width:100%}
+html[data-look=hibit] #app #overlay .style-shop .shop-style.selected {box-shadow:inset 0 0 0 2px #dec18a!important}
+html[data-look=hibit] #app #overlay .style-shop .shop-style-name {color:#f3e8cb;text-shadow:none}
+html[data-look=hibit] #app #overlay .style-shop .shop-feature h3 {color:#eee4ce;text-shadow:none}
+html[data-look=hibit] #app #overlay .style-shop .shop-status:empty {display:none}
+@media(max-width:620px){
+  html[data-look=hibit] #app #overlay .panel-sheet {padding:14px;max-height:calc(100dvh - 22px)}
+  html[data-look=hibit] #app #overlay :is(.shop-heading,.guild-header,.controls-sheet .panel-content>h2,.settings-sheet .panel-content>h2) {min-height:60px;padding:9px;background-size:auto,auto 66%;margin-bottom:8px}
+  html[data-look=hibit] #app #overlay .block-tree {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  html[data-look=hibit] #app #overlay .guild-header {gap:6px}
+}
+html[data-look=hibit] #app #overlay .sheet .tree-lines {background:none}
+html[data-look=hibit] #app #overlay .sheet .tree-lines line {stroke-width:1.8;stroke-opacity:.58}
+html[data-look=hibit] #app #overlay .sheet .node-detail :is(h3,p,small),
+html[data-look=hibit] #app #overlay .sheet :is(.help-item,.offer,.levy-result,.over-stats,.lede,.entry,.lb-row,.node-name) {color:#e6e6d6}
+html[data-look=hibit] #app #overlay .sheet :is(.help-item,.levy-result,.over-stats div) {
+  background:var(--menu-grain),#2c3d32;border:1px solid var(--edge);border-image:none;box-shadow:none;
+}
+html[data-look=hibit] #app #overlay .sheet .tabs {gap:5px}
+html[data-look=hibit] #app #overlay .style-shop .shop-frame img {aspect-ratio:336/212;object-fit:contain}
+html[data-look=hibit] #app #overlay .style-shop .shop-feature>.shop-frame {max-width:100%;width:100%}
+html[data-look=hibit] #app #overlay .style-shop .shop-feature {align-self:center}
+html[data-look=hibit] #app #overlay .style-shop .shop-style {display:flex;align-items:stretch}
+html[data-look=hibit] #app #overlay .style-shop .shop-style .shop-frame {width:100%;max-width:none}
+html[data-look=hibit] #app #overlay .node-detail h3 {color:#ffe1a6!important}
+html[data-look=hibit] #app #overlay .node-detail p {color:#e7e7d8!important}
+html[data-look=hibit] #app #overlay .sheet :is(.block-parent,.shop-style-name,.block-node>span) {color:#eee6ce}
+html[data-look=hibit] #app #overlay .sheet .style-picker:not([role=group]) .style-options {margin-top:5px}
+@media(min-width:621px){
+  html[data-look=hibit] #app #overlay .sheet .shop-collection {gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  html[data-look=hibit] #app #overlay .style-shop .shop-feature>.shop-frame {width:min(100%,285px);margin:auto}
+  html[data-look=hibit] #app #overlay .style-shop .shop-style {padding:3px}
+}
+html[data-look=hibit] .look-picker {background:#101e19cc}
+html[data-look=hibit] .look-picker-sheet {background:var(--menu-grain),#25382d;color:#eee8d5;border:1px solid #8b9a793d;border-radius:9px}
+html[data-look=hibit] .look-picker-sheet :is(.look-card,button),
+html[data-look=hibit] #app :is(#touch,.mobile-tools,#overview,#sandbox-controls) button {
+  background:linear-gradient(#52634deb,#304339f5),url("../hibit-art/ui/ui-walnut-grain.png")!important;
+  color:#f8f1da!important;border:0!important;border-image:none!important;border-radius:5px;box-shadow:inset 0 -2px #17241d70!important;
+}
+html[data-look=hibit] .look-picker-sheet .look-card[aria-pressed=true],
+html[data-look=hibit] #app #sandbox-controls button[aria-pressed=true] {outline:2px solid #dcb67e;outline-offset:-2px}
+html[data-look=hibit] .look-picker-sheet .look-swatch[data-swatch=hibit] {
+  background: url("../hibit-art/interface/village-strip.png") center bottom/contain no-repeat,#344e36;
+}
+html[data-look=hibit] #app #overlay .tree button.selected .node-name {
+  display:block!important;bottom:-16px;padding:2px 4px;max-width:min(130px,23vw);width:max-content;
+  background:#24352cef;color:#ffe1a6;font:650 10px/1.1 Figtree,sans-serif;z-index:1;pointer-events:none;
+}
