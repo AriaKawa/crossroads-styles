@@ -1,5 +1,6 @@
 import {drawFlyover} from "./forest-wildlife.js?v=woodland-scale-3";
-import {paintRiver, siegeSprite} from "./rat-battlefield.js?v=stone-banks-1";
+import {createStream, riverReady} from "./woodland-stream.js?v=1";
+import {siegeSprite} from "./rat-battlefield.js?v=stone-banks-1";
 
 import {crossingReady, paintBattleCrossing, riverCenter} from "./siege-crossing.js?v=stone-2";
 
@@ -19,27 +20,25 @@ export function roadProjection(view, posts) {
   };
 }
 
-function fieldLayout(road) {
+function fieldLayout(road, spriteFor) {
+  const stream = createStream((view,y) => view.bx + riverCenter((y - view.by) / view.s,road) * view.s, spriteFor);
   return {
+    current:stream.current,
     plotX: index => 13 * index,
     reserve: (x, y) => Math.abs(y - road) < 1.7 || Math.abs(x - riverCenter(y, road)) < 1.17,
     paintWater(ctx, view, season) {
-      const center = y => view.bx + riverCenter((y - view.by) / view.s, road) * view.s;
-      paintRiver(ctx, view.h, view.s, center, noise);
-      paintBattleCrossing(ctx, view, view.by + road * view.s, season);
+      const roadY = view.by + road * view.s;
+      stream.paint(ctx,view,season,roadY);
+      paintBattleCrossing(ctx, view, roadY, season);
     }
   };
-}
-function noise(id) {
-  const value = Math.sin(id * 127.1 + 311.7) * 43758.5453;
-  return value - Math.floor(value);
 }
 
 // Use the Tycoon world and its normal canopy, wildlife and shadow passes on a two-city map.
 // Composite at a steady resolution so the cinematic camera can zoom without rebuilding the forest.
-export function createBattlefield(buildWorld, drawWorld, releaseChunk, drawWoodlandShadows) {
+export function createBattlefield(buildWorld, drawWorld, releaseChunk, drawWoodlandShadows, spriteFor) {
   let foreground, origin, sunlight;
-  let world, canvas, layer, stamp, lastSeason, lastRoad, lastGrass, lastCrossing, lastMatch;
+  let world, canvas, layer, stamp, lastSeason, lastRoad, lastGrass, lastArt, lastMatch;
   function releaseWorld() {
     if (world) for (const chunk of world.chunks.values()) releaseChunk(chunk);
     world = undefined;
@@ -48,14 +47,15 @@ export function createBattlefield(buildWorld, drawWorld, releaseChunk, drawWoodl
     const road = Math.round((roadY - view.by) / view.s * 100) / 100;
     if (!world || season !== lastSeason || road !== lastRoad || grass !== lastGrass) {
       releaseWorld();
-      const layout = fieldLayout(road);
+      const layout = fieldLayout(road,spriteFor);
       world = buildWorld(1, season, true, layout);
       world.paintWater = layout.paintWater;
+      world.current = layout.current;
       lastSeason = season; lastRoad = road; lastGrass = grass; stamp = undefined;
     }
-    const ready = crossingReady();
-    if (ready !== lastCrossing) {
-      lastCrossing = ready;
+    const ready = Number(crossingReady()) + 2 * Number(riverReady());
+    if (ready !== lastArt) {
+      lastArt = ready;
       world.floorKey = stamp = undefined;
     }
     if (!canvas) {
@@ -82,6 +82,7 @@ export function createBattlefield(buildWorld, drawWorld, releaseChunk, drawWoodl
       stamp = key; lastMatch = match;
     }
     ctx.drawImage(canvas,0,0,view.w,view.h);
+    if (!reduced) world.current(ctx,view,roadY,time,season);
   }
   // Called inside the plot clip after roads and before its buildings and workers.
   paint.shadows = ctx => drawWoodlandShadows(ctx, world, origin, 0, sunlight);
@@ -90,7 +91,7 @@ export function createBattlefield(buildWorld, drawWorld, releaseChunk, drawWoodl
     releaseWorld();
     if (canvas) { canvas.width = 0; canvas.height = 0; }
     if (foreground) { foreground.canvas.width = 0; foreground.canvas.height = 0; }
-    foreground = origin = sunlight = layer = canvas = lastMatch = lastGrass = lastCrossing = stamp = undefined;
+    foreground = origin = sunlight = layer = canvas = lastMatch = lastGrass = lastArt = stamp = undefined;
   };
   return paint;
 }
