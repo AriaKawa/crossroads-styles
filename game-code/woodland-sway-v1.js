@@ -194,7 +194,11 @@ export function drawForestBackdrop(ctx,forest,view,left,top,chunkSize,frame,ligh
   const animated=frame>=0 && now>=forest.settledAt;
   const key=[layout,Math.round(light.intensity*48),Math.round(light.length*48),animated].join(",");
   const floor=forest.floor ??= document.createElement("canvas");
-  if(dirty||forest.floorKey!==key){
+  const repaintFloor = dirty || forest.floorKey !== key;
+  // A siege draws both towns between the forest floor and the overhanging crowns.
+  const foreground = forest.foreground;
+  if (foreground && (animated || repaintFloor)) foreground.clearRect(0, 0, view.w, view.h);
+  if(repaintFloor){
     if(floor.width!==width||floor.height!==height){floor.width=width;floor.height=height}
     const paint=floor.getContext("2d",{alpha:false});
     paint.setTransform(density,0,0,density,0,0);paint.imageSmoothingEnabled=false;
@@ -205,18 +209,20 @@ export function drawForestBackdrop(ctx,forest,view,left,top,chunkSize,frame,ligh
     drawRoad(paint,view,forest.season,light);
     for(const {ch,sx,sy} of chunks)shadowFor(paint,ch,sx,sy,size,light);
     if(!animated){
-      drawDeer(paint,forest,view,left,top,time,true);
-      for(const {ch,sx,sy} of chunks)paint.drawImage(ch.canopy,sx,sy,size+.5,size+.5);
-      paint.globalAlpha=Math.min(1,light.intensity/daylightShadow);
-      for(const {ch,sx,sy} of chunks)if(ch.litCanopy)paint.drawImage(ch.litCanopy,sx,sy,size+.5,size+.5);
-      paint.globalAlpha=1;
+      const crowns = foreground ?? paint;
+      drawDeer(crowns,forest,view,left,top,time,true);
+      for(const {ch,sx,sy} of chunks)crowns.drawImage(ch.canopy,sx,sy,size+.5,size+.5);
+      crowns.globalAlpha=Math.min(1,light.intensity/daylightShadow);
+      for(const {ch,sx,sy} of chunks)if(ch.litCanopy)crowns.drawImage(ch.litCanopy,sx,sy,size+.5,size+.5);
+      crowns.globalAlpha=1;
     }
     forest.floorKey=key;
   }
   ctx.drawImage(floor,0,0,width/density,height/density);
   if(animated){
-    drawDeer(ctx,forest,view,left,top,time,false);
-    drawWoodland(ctx,forest,view,left,top,chunkSize,frame,light.intensity,spriteFor);
+    const crowns = foreground ?? ctx;
+    drawDeer(crowns,forest,view,left,top,time,false);
+    drawWoodland(crowns,forest,view,left,top,chunkSize,frame,light.intensity,spriteFor);
   }
 }
 
