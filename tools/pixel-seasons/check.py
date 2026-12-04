@@ -31,8 +31,16 @@ assert all(records[k]["Summer"] == "base" for k in records)
 extras = json.loads((root/"additions/manifest.json").read_text())["seasons"]
 sides = [key for key in slots if key.endswith(("_E","_W"))]
 assert len(sides) == 54
-# The independently authored market and chimney-free cottage silhouettes.
+# Independently authored orthographic profiles use their own accepted silhouettes.
 authored_alpha = {
+    "gatherer_W": "0b733d5f413f8ec6ab7cde7e40effbefcb3f2f02c78fd09ac11be9cfa97cd866",
+    "gatherer_E": "9463873ebf121c05d1d0f6aaf752dce332e86b0d2e5b6f93ec2b5a79497a5397",
+    "gatherer2_W": "53f54175bd053ca471d967449c95cecb0e24dab95b757eeb90be85033b0fe3fc",
+    "gatherer2_E": "b2510b9f86a543c46e808e66f68c800692206a024f503cd6e629d46efd924bd3",
+    "gatherer3_W": "b70c4b19b8ef929fcab6f048ee25407ebb2d745623bdcc332c74101a4227b5d9",
+    "gatherer3_E": "6c5ebeafcc07515adcac4167eaeefc523c761879af9b9fc93dfe0ef8a480dc35",
+    "roadwright_W": "37fb6501aa48fb0fd1d080ca2e0cd906c04c99e0c16145f4c9f34e8b71851996",
+    "roadwright_E": "c4fd90f48e80e28d6439b3c60be38506d854a47cce914cf13dca1fc9c1424cca",
     "market_W": "3cda58c90621bba8374323c86208eba92b235b938d6bca872980dcd5c3b0f89b",
     "market_E": "29673fa1e8863416a0ffa2fcbad0ed507fba398e025d625d7701936e15998964",
     "cottage_W": "01a626f8b54b2f18cb0fa0aa071a2a1a719d9eff9af4ae60e9d5be9d7a23d5ff",

@@ -182,7 +182,7 @@ def make():
         get=season_art(season);parts={}
         for k in buildings:
             front=get(k)
-            parts[k+"_N"]=get("market_N") if k=="market" else back(front,k)
+            parts[k+"_N"]=get(k+"_N") if k in {"market","gatherer","gatherer2","gatherer3","roadwright"} else back(front,k)
         atlas=get("forest-canopies")
         for species in ("birch","willow"):
             for i in (0,1):parts[f"woodland-{species}-{i}"]=woodland(atlas,species,i,season)

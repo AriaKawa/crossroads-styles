@@ -1,4 +1,4 @@
-import {addition, additionUrl} from "./pixel-additions.js?v=village-roofs-1";
+import {addition, additionUrl} from "./pixel-additions.js?v=workshops-2";
 // Resolve each Pixel V2 slot against the same seasonal catalog used by the pack builder.
 const packRoot = new URL("../hibit-art/seasons/", import.meta.url);
 let loading;
@@ -11,13 +11,13 @@ const brushUrls = new Map();
 
 export function loadPixelSeasons() {
   if (!loading) loading = (async () => {
-    const response = await fetch(new URL("manifest.json?v=village-roofs-1", packRoot));
+    const response = await fetch(new URL("manifest.json?v=workshops-2", packRoot));
     if (!response.ok) throw new Error("Could not load the Pixel V2 season catalog");
     const manifest = await response.json();
     const seasons = manifest.seasons.filter(name => name !== "Summer");
     const images = await Promise.all(seasons.map(async name => {
       const image = new Image();
-      image.src = new URL(name.toLowerCase() + ".png?v=village-roofs-1", packRoot);
+      image.src = new URL(name.toLowerCase() + ".png?v=workshops-2", packRoot);
       await image.decode();
       return [name, image];
     }));
