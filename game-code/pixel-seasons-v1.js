@@ -1,4 +1,4 @@
-import {addition, additionUrl} from "./pixel-additions.js?v=copper-woodland-1";
+import {addition, additionUrl} from "./pixel-additions.js?v=tree-light-1";
 // Resolve each Pixel V2 slot against the same seasonal catalog used by the pack builder.
 const packRoot = new URL("../hibit-art/seasons/", import.meta.url);
 let loading;
