@@ -1,4 +1,4 @@
-import {grazingSites,drawForestWildlife,drawFlyover} from "./forest-wildlife.js?v=seasonal-2";
+import {grazingSites,drawForestWildlife,drawFlyover} from "./forest-wildlife.js?v=woodland-scale-3";
 import {showFairRows} from "./fair-rows.js?v=2";
 import {paintRiver,paintPlot,bridgePosts,siegeSprite} from "./rat-battlefield.js?v=1";
 import {addPixelImpact,drawPixelImpact,ratFeedback} from "./pixel-feedback.js?v=1";
@@ -4030,7 +4030,7 @@ function bottomRoad(view) {
   return [[[-view.s, y], [view.w + view.s, y]]];
 }
 function paintForestWildlife(ctx, forest, view, left, top, time, still) {
-  drawForestWildlife(ctx, forest, view, left, top, time, still, Hr, hd);
+  drawForestWildlife(ctx, forest, view, left, top, time, still, hd);
 }
 function drawWoodlandRoad(ctx, view, season, light) {
   Pc(ctx, light.intensity, light.length);

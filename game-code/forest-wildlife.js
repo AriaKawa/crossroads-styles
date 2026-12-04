@@ -29,81 +29,108 @@ const seasons = {
   Winter: {ground:["hare","doe"], bird:"chickadee", flock:2, gap:43, eagle:.048}
 };
 
-// Hand-pixelled at a fixed resolution. Opaque borders keep the feet and ears
-// readable against both leaf litter and snow.
-const rabbit = [
-  "..........oo.oo..","..........oloolo.","..........oplopl.","..........obobbo.",
-  "......ooooobbboo.","....oobbbbbbbcxo.","...obbbbbbhhbbcco","..obbhhhbbbccco..",
-  ".otbbhhbbbbbbo...","otttbbbbbbccbo...",".oocbbboooccco...","..ooooo...oooo..."
-];
-const colors = {
-  rabbit:{o:"#49392e",l:"#dcc2a0",p:"#c58b76",b:"#a87c53",h:"#ceaa79",c:"#ebd1aa",x:"#211c1a",t:"#f6e6c5"},
-  kit:{o:"#50372c",l:"#efc295",p:"#d79278",b:"#bd8b57",h:"#e5b57b",c:"#f5ddb2",x:"#211c1a",t:"#fff0cf"},
-  hare:{o:"#5d6367",l:"#f9f7e6",p:"#c3aaa2",b:"#e1e3db",h:"#fff9e8",c:"#c5cbc8",x:"#242b30",t:"#fffbea"}
+// Sizes are in tiles so flight and ground sprites shrink with the forest when zoomed out.
+const widthInTiles = {
+  doe:.45, rabbit:.22, hare:.25, kit:.15,
+  bluebird:.23, swallow:.25, chickadee:.20, goose:.40, eagle:.60
 };
-const rabbitSprites = new Map();
-function rabbitSprite(kind) {
-  if (rabbitSprites.has(kind)) return rabbitSprites.get(kind);
-  const sprite=document.createElement("canvas");
-  sprite.width=17; sprite.height=12;
-  const brush=sprite.getContext("2d");
-  rabbit.forEach((row,y)=>[...row].forEach((code,x)=>{
-    if (code!==".") {brush.fillStyle=colors[kind][code];brush.fillRect(x,y,1,1);}
+
+const pelts = {
+  doe: {d:"#654334",b:"#a26740",h:"#c18c5a",c:"#eee1bb",n:"#392d28"},
+  winterDoe: {d:"#584a3d",b:"#937d65",h:"#ad9780",c:"#e4dac2",n:"#342f2a"},
+  rabbit: {d:"#665043",b:"#94795d",h:"#b99d79",c:"#e2d4b6",n:"#392f28"},
+  kit: {d:"#75543d",b:"#ac835a",h:"#c9a87b",c:"#ead9b6",n:"#423328"},
+  hare: {d:"#736f66",b:"#c3c1b0",h:"#e2e0d0",c:"#f2eedb",n:"#47433d"}
+};
+const sprites = new Map();
+
+function paintRows(brush,x,y,rows,palette) {
+  rows.forEach((row,dy)=>[...row].forEach((code,dx)=>{
+    if(code!=="."){brush.fillStyle=palette[code];brush.fillRect(x+dx,y+dy,1,1);}
   }));
-  rabbitSprites.set(kind,sprite);
-  return sprite;
 }
-function drawRabbit(ctx,kind,x,y,width,t,still,dir) {
-  const hop=still?0:Math.max(0,Math.sin(t*.011))*Math.max(0,Math.sin(t*.0014));
-  const height=width*12/17;
-  ctx.save();
-  ctx.translate(Math.round(x),Math.round(y));
-  ctx.fillStyle="#2b251c65";ctx.beginPath();ctx.ellipse(0,-1,width*.34,width*.08,0,0,Math.PI*2);ctx.fill();
-  ctx.scale(dir,1);
-  ctx.drawImage(rabbitSprite(kind),-width/2,-height-Math.round(width*.15*hop),width,height);
-  ctx.restore();
+function groundSprite(kind,pose) {
+  const key=kind+pose;
+  if(sprites.has(key))return sprites.get(key);
+  const deer=kind==="doe"||kind==="winterDoe";
+  const sprite=document.createElement("canvas");
+  sprite.width=deer?22:12;sprite.height=deer?16:9;
+  const ctx=sprite.getContext("2d"),p=pelts[kind];
+  if(deer){
+    // Far legs first, then the lean barrel, long neck and pointed ears.
+    const stride=pose==="step"?1:0;
+    paintRows(ctx,5-stride,9,["d......d","d......d",".d.....d",".d....d",".n....n"],p);
+    paintRows(ctx,2,5,["...hhhhhh....","c.hbbbbbbhhb.","ccbbbhhhbbbbb",".hbbbbbcccbbd","..bbbbcc..bd.","..db......bd."],p);
+    paintRows(ctx,4+stride,10,["b.......b","b.......b","d.......b","d.......d","n.......n"],p);
+    if(pose==="graze"){
+      paintRows(ctx,13,7,["bh..b...","bbh.hb..",".bbhhb..","..bbbnb.","...bccc.","....bc.n"],p);
+    }else{
+      paintRows(ctx,12,0,["...d..b...","...bh.h...","....bhb...","....bbbh..","...bbhnbbn","...bh..cc.","..bbh.....",".bbh......","bbh......."],p);
+    }
+  }else{
+    const ears=kind==="kit"?[".......d....","......bb...."]:[".....d..d...",".....bh.b..."];
+    paintRows(ctx,0,0,[...ears,"......bhb...","...hhbbbbb..","..hbbbbbnb..","cbbbbhbcccn.",".hbbbbbcc...","..bbdd..b...","..dcc...dc.."],p);
+  }
+  sprites.set(key,sprite);return sprite;
 }
-export function drawForestWildlife(ctx,forest,view,left,top,time,still,drawAnimal,movement) {
-  const config=seasons[forest.season], s=view.s;
-  const fits=site=>{const x=left+site.x*s, y=top+site.y*s;
-    return x-s*.87>=0 && x+s*.87<=view.w && y-s*.85>=0 && y<=view.h;};
+function drawGroundAnimal(ctx,kind,x,y,width,dir,pose,hop=0){
+  const im=groundSprite(kind,pose);
+  const w=Math.max(1,Math.round(width)), h=Math.max(1,Math.round(w*im.height/im.width));
+  ctx.save();ctx.imageSmoothingEnabled=false;ctx.translate(Math.round(x),Math.round(y));
+  ctx.fillStyle="#29231748";ctx.beginPath();ctx.ellipse(0,0,w*.32,Math.max(.6,w*.065),0,0,Math.PI*2);ctx.fill();
+  ctx.scale(dir,1);ctx.drawImage(im,-Math.floor(w/2),-h-Math.round(hop),w,h);ctx.restore();
+}
+export function drawForestWildlife(ctx,forest,view,left,top,time,still,movement) {
+  const config=seasons[forest.season],s=view.s;
   let visible=0;
   for(const [i,site] of forest.grazingSites.entries()){
-    if((i===2 && visible>0) || !fits(site))continue;
+    if(i===2&&visible)break;
+    const cx=left+site.x*s,y=top+site.y*s;
+    if(cx-s*.72<0||cx+s*.72>view.w||y-s*.40<0||y+s*.16>view.h)continue;
     visible++;
-    const t=still?7200:time, pose=movement(t,site.seed);
-    const x=left+(site.x+pose.offset*6)*s, y=top+site.y*s;
-    const kind=config.ground[i%2];
-    if(kind==="doe") drawAnimal(ctx,"deer",x,y,s*1.04,pose.facing,0,pose,true);
-    else{
-      drawRabbit(ctx,kind==="hare"?"hare":"rabbit",x,y,s*.76,t,still,pose.facing);
-      if(kind==="family")drawRabbit(ctx,"kit",x-pose.facing*s*.39,y+s*.24,s*.50,t+370,still,pose.facing);
+    const t=still?7200:time,move=movement(t,site.seed),dir=move.facing;
+    const x=cx+move.offset*6*s,kind=config.ground[i%2];
+    if(kind==="doe"){
+      const frame=move.graze>.52?"graze":move.walk>.12&&Math.sin(move.stride)>0?"step":"alert";
+      drawGroundAnimal(ctx,forest.season==="Winter"?"winterDoe":"doe",x,y,s*widthInTiles.doe,dir,frame);
+    }else{
+      const adult=kind==="hare"?"hare":"rabbit";
+      const hop=still?0:Math.max(0,Math.sin(t*.011))*move.walk*s*.06;
+      drawGroundAnimal(ctx,adult,x,y,s*widthInTiles[adult],dir,"rest",hop);
+      if(kind==="family")drawGroundAnimal(ctx,"kit",x-dir*s*.25,y+s*.12,s*widthInTiles.kit,dir,"rest",hop*.6);
     }
   }
 }
 
-const birdColors={
-  bluebird:["#34628c","#e7a875","#85bad4"],swallow:["#253d50","#efd4a1","#477389"],
-  goose:["#584b40","#dbd3bb","#9a8974"],chickadee:["#414850","#e5ddca","#8e9490"],
-  eagle:["#4c3729","#fff3cf","#91613b"]
+const plumage={
+  bluebird:{d:"#344b59",b:"#557993",h:"#96b3bb",c:"#cb996f",n:"#574c3e"},
+  swallow:{d:"#344047",b:"#475b65",h:"#75868b",c:"#e1d0ad",n:"#4c4538"},
+  goose:{d:"#49453c",b:"#817c68",h:"#aaa48f",c:"#dbd5bc",n:"#504234"},
+  chickadee:{d:"#424448",b:"#83898b",h:"#abaea7",c:"#e1dac4",n:"#464237"},
+  eagle:{d:"#473c36",b:"#6f5845",h:"#93775a",c:"#f0e5ca",n:"#c1a054"}
 };
+function birdSprite(kind,up){
+  const key=kind+(up?"up":"glide");if(sprites.has(key))return sprites.get(key);
+  const im=document.createElement("canvas");im.width=20;im.height=13;
+  const ctx=im.getContext("2d"),p=plumage[kind];
+  const wing=up?["..d........",".dbd....d..","..hbd...bd.","...hbddbb..","....hbbb...",".....hbb..."]:
+    ["d..........",".hb........","..hbbd.....","....hbbbd.."];
+  paintRows(ctx,3,up?0:2,wing,p);
+  paintRows(ctx,0,5,[".......hhbb....","....bbbdbbbb...","..bbbbbbhbbbbb.","ddddd...bbbcc.."],p);
+  if(kind==="eagle"){
+    paintRows(ctx,0,7,[".cc","cc."],p);paintRows(ctx,13,5,[".cc..","ccccn",".cc.."],p);
+  }else if(kind==="goose"){
+    paintRows(ctx,12,4,[".....dd.","....ddcn","..ddd...","bbd....."],p);
+  }else{paintRows(ctx,12,5,[".db..","bdccn"],p);}
+  paintRows(ctx,5,8,up?[".bbd","bd.."]:["..hbbd.",".hbbd..",".bbd...","bd.....","d......"],p);
+  sprites.set(key,im);return im;
+}
 function bird(ctx,kind,x,y,span,t,dir){
-  const eagle=kind==="eagle", goose=kind==="goose", c=birdColors[kind];
-  const beat=Math.sin(t*(eagle?.0026:goose?.005:.012)), tip=eagle&&beat<.68?-2:Math.round(beat*4)-2;
-  const unit=span/20;
-  ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(dir*unit,unit);
-  function bar(color,bx,by,w,h){ctx.fillStyle=color;ctx.fillRect(bx,by,w,h);}
-  // Stepped primary feathers, two wings, tail, body and a separate head.
-  for(const side of [-1,1])for(let i=0;i<4;i++){
-    const wx=side<0?-3-i*2:1+i*2, wy=Math.round(i*tip/3)-2;
-    bar("#342d2a",wx,wy,3,Math.max(2,5-i));bar(c[2],wx,wy,2,Math.max(1,3-i));
-    if(eagle&&i===3)bar(c[0],wx+side,wy-1,1,3);
-  }
-  bar(eagle?"#f4e5c0":c[0],-7,2,4,2);bar(c[0],-4,0,8,4);bar(c[1],1,2,4,2);
-  if(goose)bar(c[0],3,-1,5,2);
-  const hx=goose?7:3;bar(eagle?c[1]:c[0],hx,-2,eagle?4:3,3);
-  bar(eagle?"#ecc355":"#ad895b",hx+(eagle?4:3),-1,2,1);
-  ctx.restore();
+  const beat=Math.sin(t*(kind==="eagle"?.0026:kind==="goose"?.005:.012));
+  const im=birdSprite(kind,beat>(kind==="eagle"?.78:0));
+  const w=Math.max(1,Math.round(span)),h=Math.max(1,Math.round(w*im.height/im.width));
+  ctx.save();ctx.imageSmoothingEnabled=false;ctx.translate(Math.round(x),Math.round(y));
+  ctx.scale(dir,1);ctx.drawImage(im,-Math.floor(w/2),-Math.floor(h/2),w,h);ctx.restore();
 }
 const sessionRoll=Math.random();
 function roll(slot,salt){const n=Math.sin((slot+sessionRoll*921+salt)*78.233)*43758.5453;return n-Math.floor(n);}
@@ -134,7 +161,7 @@ export function drawFlyover(ctx,view,game,season,dt,reduced,audio) {
       }
     }
   }
-  const span=Math.max(16,view.s*(f.kind==="eagle"?1.65:f.kind==="goose"?.84:.62));
+  const span=view.s*widthInTiles[f.kind];
   const x=(f.dir===1?p:1-p)*(view.w+span*5)-span*2.5;
   for(let i=0;i<f.count;i++){
     bird(ctx,f.kind,x-i*span*.8*f.dir,view.h*f.alt+Math.sin(p*Math.PI*2)*view.s*.42+
