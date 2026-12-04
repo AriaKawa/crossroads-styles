@@ -166,7 +166,7 @@ export function drawWoodland(ctx, forest, view, left, top, chunkSize, frame, lig
 }
 
 // The static ground and interpolated shadows are independent of treetop motion.
-export function drawForestBackdrop(ctx,forest,view,left,top,chunkSize,frame,light,chunks,dirty,spriteFor,shadowFor){
+export function drawForestBackdrop(ctx,forest,view,left,top,chunkSize,frame,light,chunks,dirty,spriteFor,shadowFor,drawRoad){
   const density=ctx.getTransform().a || 1;
   const width=Math.ceil(view.w*density),height=Math.ceil(view.h*density);
   const layout=[left,top,view.s,width,height,density].join(",");
@@ -185,6 +185,8 @@ export function drawForestBackdrop(ctx,forest,view,left,top,chunkSize,frame,ligh
     paint.fillStyle=forest.meadow;paint.fillRect(0,0,view.w,view.h);
     const size=chunkSize*view.s;
     for(const {ch,sx,sy} of chunks)paint.drawImage(ch.groundBitmap??ch.ground,sx,sy,size+.5,size+.5);
+    // Paint the road on the ground so shadows and overhanging crowns cover it.
+    drawRoad(paint,view,forest.season,light);
     for(const {ch,sx,sy} of chunks)shadowFor(paint,ch,sx,sy,size,light);
     if(!animated){
       for(const {ch,sx,sy} of chunks)paint.drawImage(ch.canopy,sx,sy,size+.5,size+.5);
