@@ -1,7 +1,7 @@
 import {drawFlyover} from "./forest-wildlife.js?v=woodland-scale-3";
-import {paintRiver, siegeSprite} from "./rat-battlefield.js?v=1";
+import {paintRiver, siegeSprite} from "./rat-battlefield.js?v=stone-banks-1";
 
-import {crossingReady, paintBattleCrossing} from "./siege-crossing.js?v=1";
+import {crossingReady, paintBattleCrossing, riverCenter} from "./siege-crossing.js?v=stone-2";
 
 // Keep the bridge aligned with the river while the outer sections reach both strongholds.
 export function roadProjection(view, posts) {
@@ -17,10 +17,6 @@ export function roadProjection(view, posts) {
     const t = (distance - inner) / (outer - inner);
     return middle + Math.sign(offset) * (inner * laneWidth + t * (middle - inset - inner * laneWidth));
   };
-}
-
-function riverCenter(y, road) {
-  return 11.5 + .35 * Math.sin((y - road) / 2.6);
 }
 
 function fieldLayout(road) {

@@ -1,8 +1,12 @@
 // Paint the river into the static battlefield cache. All measurements are in board cells.
+export function riverHalfWidth(y, scale) {
+  return scale * (.7 + .14 * Math.sin(y / (2 * scale)));
+}
+
 export function paintRiver(ctx,height,scale,center,noise){
   const dot=Math.max(1,Math.round(scale*.055));
   for(let y=0;y<height;y+=dot){
-    const middle=center(y), width=scale*(.7+.14*Math.sin(y/(2*scale)));
+    const middle=center(y), width=riverHalfWidth(y,scale);
     const left=Math.round(middle-width),right=Math.round(middle+width);
     ctx.fillStyle="#66563c";ctx.fillRect(left-3*dot,y,right-left+6*dot,dot);
     ctx.fillStyle="#94845b";ctx.fillRect(left-2*dot,y,right-left+4*dot,dot);
