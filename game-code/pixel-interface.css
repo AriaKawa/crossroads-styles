@@ -1,0 +1,163 @@
+/* Menus are typeset over the woodland. The small paper grain tiles at native size. */
+html[data-look=hibit] {
+  --menu-paper: #f5f0df;
+  --menu-muted: #c2c9ba;
+  --menu-accent: #e1b68a;
+  --menu-grain: url("../hibit-art/interface/paper-grain.png");
+}
+html[data-look=hibit] #app #overlay:not(.clear):not([hidden]) {
+  background: radial-gradient(ellipse at 50% 44%, #12251c75, #0c1714cc);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+html[data-look=hibit] #app #overlay.clear {
+  background: linear-gradient(90deg, #12221cf5 0, #14241edb 20%, #14241e95 34%, transparent 61%),
+              linear-gradient(180deg,#101c1996,transparent 21%,transparent 80%,#13211d40);
+}
+html[data-look=hibit] #app #overlay .title-sheet {
+  background:none; border:0; border-image:none; box-shadow:none;
+  width:min(440px,90vw); max-width:100%; text-align:left;
+}
+html[data-look=hibit] #app #overlay .title-sheet .logo {
+  font:italic 800 clamp(48px,5.1vw,76px)/1.03 Fraunces,Georgia,serif;
+  letter-spacing:-.055em; color:var(--menu-paper); text-shadow:0 2px 10px #06130f70;
+  margin:0 0 clamp(16px,3vh,34px);
+}
+html[data-look=hibit] #app #overlay .title-sheet .actions {
+  display:flex; flex-direction:column; align-items:flex-start; gap:3px;
+}
+html[data-look=hibit] #app #overlay :is(.btn,.toggle,.style-option,.menu-close,.tab,.icon-btn),
+html[data-look=hibit] #app .global-help {
+  background:none!important; border:0!important; border-image:none!important;
+  box-shadow:none!important; text-shadow:none!important; color:var(--menu-paper)!important;
+  border-radius:3px; font-family:Figtree,system-ui,sans-serif; line-height:1.25;
+}
+html[data-look=hibit] #app #overlay .title-sheet .btn::before,
+html[data-look=hibit] #app #overlay .title-sheet .btn::after {content:none}
+html[data-look=hibit] #app #overlay .title-sheet .btn {
+  display:flex; align-items:center; gap:.62em; min-width:0; width:auto; max-width:100%;
+  min-height:42px; padding:7px 6px; justify-content:flex-start; text-align:left; font-size:17px;
+}
+html[data-look=hibit] #app #overlay .title-sheet .btn.primary {
+  color:#ffdcaa!important; font-weight:800; font-size:22px;
+}
+html[data-look=hibit] #app #overlay .title-sheet .mode-choice {
+  display:grid; gap:2px; padding:5px 6px;
+}
+html[data-look=hibit] #app #overlay .mode-choice small {color:var(--menu-muted)}
+html[data-look=hibit] #app #overlay :is(.btn,.toggle,.style-option,.tab,.menu-close,.icon-btn):hover:not(:disabled),
+html[data-look=hibit] #app .global-help:hover {
+  color:#fff3d8!important; background-color:#e8ead414!important;
+}
+html[data-look=hibit] #app #overlay :is(button,a):focus-visible,
+html[data-look=hibit] :is(.global-help,.look-bar button):focus-visible {
+  outline:2px solid #b8d7be!important; outline-offset:2px;
+}
+html[data-look=hibit] #app #overlay button:disabled {opacity:.48}
+html[data-look=hibit] #app #overlay .panel-sheet:not(.style-shop) {
+  color:var(--menu-paper); background-color:#202c27;
+  background-image:var(--menu-grain),linear-gradient(132deg,#304037,#202d28 54%,#1d2925);
+  background-repeat:repeat,no-repeat; background-size:192px 192px,cover;
+  border:0; border-image:none; border-radius:14px;
+  box-shadow:0 14px 48px #050e0c5e; padding:clamp(22px,3.2vw,42px);
+  max-height:calc(100dvh - 30px); overflow:auto;
+}
+html[data-look=hibit] #app #overlay .panel-sheet h2 {
+  color:var(--menu-paper);font:700 clamp(28px,3vw,40px)/1.12 Fraunces,Georgia,serif;
+  letter-spacing:-.035em;text-shadow:none;
+}
+html[data-look=hibit] #app #overlay .eyebrow {
+  color:var(--menu-accent);font:700 11px/1.4 Figtree,system-ui,sans-serif;letter-spacing:.16em;
+}
+html[data-look=hibit] #app #overlay .panel-sheet :is(.btn,.toggle,.style-option,.tab) {
+  min-height:40px; padding:8px 12px;font-size:15px;font-weight:650;
+}
+html[data-look=hibit] #app #overlay .btn.primary {color:#ffdaab!important}
+html[data-look=hibit] #app #overlay .panel-content {background:none;border:0;box-shadow:none}
+html[data-look=hibit] #app #overlay .settings-sheet .toggles {
+  text-align:left; gap:10px 16px; margin-top:12px;
+}
+html[data-look=hibit] #app #overlay .settings-sheet .style-picker {
+  background:none;border:0;box-shadow:none;padding:0;
+}
+html[data-look=hibit] #app #overlay .settings-sheet .style-picker[role=group] {
+  padding:14px 0; border-block:1px solid #d6dfc527;
+}
+html[data-look=hibit] #app #overlay .settings-sheet .style-picker>span,
+html[data-look=hibit] #app #overlay .settings-sheet .style-picker>small {color:var(--menu-muted)}
+html[data-look=hibit] #app #overlay .settings-sheet [data-action=style] {width:100%;text-align:left}
+html[data-look=hibit] #app #overlay .settings-sheet :is(.style-option,.toggle)[aria-pressed=true] {color:#ffdaab!important}
+html[data-look=hibit] #app #overlay .settings-sheet :is([data-action=sound],[data-action=music],[data-action=motion],[data-action=vfx-sound]) {
+  display:flex;align-items:center;justify-content:flex-start;gap:.6em;
+}
+html[data-look=hibit] #app #overlay .settings-sheet :is([data-action=sound],[data-action=music],[data-action=motion],[data-action=vfx-sound])::before {
+  content:""; display:inline-block; position:static; flex:0 0 9px; width:9px;height:9px;
+  border-radius:50%;border:1px solid #a7b3a7;background:transparent; box-sizing:border-box;
+}
+html[data-look=hibit] #app #overlay .settings-sheet [aria-pressed=true]::before {
+  background:#e1b68a;border-color:#e1b68a;
+}
+html[data-look=hibit] #app #overlay .menu-close {top:9px;right:9px;width:40px;height:40px;padding:10px}
+html[data-look=hibit] #app #overlay .close-mark {
+  display:block;position:relative;width:16px;height:16px;margin:auto;background:none;mask:none;
+}
+html[data-look=hibit] #app #overlay .close-mark::before,
+html[data-look=hibit] #app #overlay .close-mark::after {
+  content:"";position:absolute;left:0;top:7px;width:16px;height:2px;border-radius:2px;background:currentColor;transform:rotate(45deg);
+}
+html[data-look=hibit] #app #overlay .close-mark::after {transform:rotate(-45deg)}
+html[data-look=hibit] #app #overlay .over-score {color:#f3ce9b;font-variant-numeric:tabular-nums;text-shadow:none}
+html[data-look=hibit] #app #overlay .over-best,html[data-look=hibit] #app #overlay .over-reason {color:var(--menu-muted)}
+html[data-look=hibit] #app #overlay .menu-account-bar {
+  border:0;border-image:none;border-radius:0;box-shadow:none; background:none;
+  color:var(--menu-paper);padding:4px 0;gap:0;top:18px;right:max(22px,env(safe-area-inset-right));bottom:auto;left:auto;
+}
+html[data-look=hibit] #app #overlay .menu-account-bar>span {padding-inline:14px}
+html[data-look=hibit] #app #overlay .menu-account-bar>span+span {border-left:1px solid #e2e8cf38}
+html[data-look=hibit] #app #overlay .menu-account-bar small {color:#e1e6d4;font-size:11px;letter-spacing:.02em;text-shadow:0 1px 4px #07100c}
+html[data-look=hibit] #app #overlay .menu-account-bar b {color:#fff3d9;font-size:18px;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #07100c}
+html[data-look=hibit] #app .global-help {background-color:#14251ee6!important;border-radius:50%}
+html[data-look=hibit] .look-bar {background:#14251ef2;box-shadow:none;backdrop-filter:none}
+html[data-look=hibit] .look-bar button[aria-pressed=true] {background:#e9eddd;color:#1b2822}
+@media(max-width:1000px) {
+  html[data-look=hibit] #app #overlay .menu-account-bar {top:auto;bottom:max(15px,env(safe-area-inset-bottom))}
+  html[data-look=hibit] #app #overlay.clear {background:linear-gradient(90deg,#11221dee, #11221da6 45%, #11221d26),linear-gradient(0deg,#101e19da,transparent 16%)}
+}
+@media(max-width:620px) {
+  html[data-look=hibit] #app #overlay .menu-account-bar {left:12px;right:auto;max-width:calc(100% - 24px)}
+  html[data-look=hibit] #app #overlay .menu-account-bar>span {padding-inline:9px}
+  html[data-look=hibit] #app #overlay .settings-sheet .toggles {gap:4px 6px}
+  html[data-look=hibit] #app #overlay .panel-sheet:not(.style-shop) {padding:26px 18px 18px}
+}
+@media(max-height:640px) {
+  html[data-look=hibit] #app #overlay.clear {overflow-y:auto;align-items:safe center}
+  html[data-look=hibit] #app #overlay .title-sheet .actions {gap:0}
+  html[data-look=hibit] #app #overlay .mode-sheet {margin-block:auto;padding-block:50px}
+}
+/* A text focus cue keeps keyboard navigation visible without framing the action. */
+html[data-look=hibit] #app #overlay :is(.btn,.toggle,.style-option,.tab):focus-visible {
+  outline:none!important;text-decoration:underline;text-underline-offset:.27em;text-decoration-thickness:2px;
+}
+@media(min-width:1001px) {
+  html[data-look=hibit] #app #overlay.clear {
+    background:linear-gradient(90deg,#12221cf5 0,#14241edb 20%,#14241e95 34%,transparent 61%),
+      radial-gradient(ellipse 520px 115px at 100% 0%,#101d18f2 20%,#101d18ae 58%,transparent),
+      linear-gradient(180deg,#101c1959,transparent 21%);
+  }
+}
+/* Keep the board HUD legible over every season with the same paper as the menus. */
+html[data-look=hibit][data-art-style=hibit][data-card-artwork] #app :is(.panel .card,.tip,.toast) {
+  color:var(--menu-paper);
+  background:var(--menu-grain) repeat 0 0 / 192px 192px,linear-gradient(135deg,#2a3a31f7,#1d2924f7);
+  border:0; border-radius:7px; box-shadow:0 2px 8px #0d1c1640;
+}
+html[data-look=hibit][data-art-style=hibit][data-card-artwork] #app .panel .card::before {
+  content:none;
+}
+html[data-look=hibit][data-art-style=hibit] #app :is(.row-sale,.ov-harvest) {
+  background:#1e3027f2!important; border:0; border-radius:4px;
+  color:#fae3bf; box-shadow:none; text-shadow:none;
+}
+html[data-look=hibit][data-art-style=hibit] #app :is(.row-sale,.ov-harvest):is(:hover,:focus-visible) {
+  background:#334b3c!important; color:#fff2d8; text-decoration:underline; text-underline-offset:2px;
+}
