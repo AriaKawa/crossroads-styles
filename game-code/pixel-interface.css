@@ -5,7 +5,7 @@ html[data-look=hibit] {
   --menu-accent: #e1b68a;
   --menu-grain: url("../hibit-art/interface/paper-grain.png");
 }
-html[data-look=hibit] #app #overlay:not(.clear):not([hidden]) {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay:not(.clear):not([hidden]) {
   background: radial-gradient(ellipse at 50% 44%, #12251c75, #0c1714cc);
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
@@ -26,7 +26,7 @@ html[data-look=hibit] #app #overlay .title-sheet .logo {
 html[data-look=hibit] #app #overlay .title-sheet .actions {
   display:flex; flex-direction:column; align-items:flex-start; gap:3px;
 }
-html[data-look=hibit] #app #overlay :is(.btn,.toggle,.style-option,.menu-close,.tab,.icon-btn),
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay :is(.btn,.toggle,.style-option,.menu-close,.tab,.icon-btn),
 html[data-look=hibit] #app .global-help {
   background:none!important; border:0!important; border-image:none!important;
   box-shadow:none!important; text-shadow:none!important; color:var(--menu-paper)!important;
@@ -45,16 +45,16 @@ html[data-look=hibit] #app #overlay .title-sheet .mode-choice {
   display:grid; gap:2px; padding:5px 6px;
 }
 html[data-look=hibit] #app #overlay .mode-choice small {color:var(--menu-muted)}
-html[data-look=hibit] #app #overlay :is(.btn,.toggle,.style-option,.tab,.menu-close,.icon-btn):hover:not(:disabled),
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay :is(.btn,.toggle,.style-option,.tab,.menu-close,.icon-btn):hover:not(:disabled),
 html[data-look=hibit] #app .global-help:hover {
   color:#fff3d8!important; background-color:#e8ead414!important;
 }
-html[data-look=hibit] #app #overlay :is(button,a):focus-visible,
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay :is(button,a):focus-visible,
 html[data-look=hibit] :is(.global-help,.look-bar button):focus-visible {
   outline:2px solid #b8d7be!important; outline-offset:2px;
 }
-html[data-look=hibit] #app #overlay button:disabled {opacity:.48}
-html[data-look=hibit] #app #overlay .panel-sheet:not(.style-shop) {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay button:disabled {opacity:.48}
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .panel-sheet:not(.style-shop) {
   color:var(--menu-paper); background-color:#202c27;
   background-image:var(--menu-grain),linear-gradient(132deg,#304037,#202d28 54%,#1d2925);
   background-repeat:repeat,no-repeat; background-size:192px 192px,cover;
@@ -62,17 +62,17 @@ html[data-look=hibit] #app #overlay .panel-sheet:not(.style-shop) {
   box-shadow:0 14px 48px #050e0c5e; padding:clamp(22px,3.2vw,42px);
   max-height:calc(100dvh - 30px); overflow:auto;
 }
-html[data-look=hibit] #app #overlay .panel-sheet h2 {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .panel-sheet h2 {
   color:var(--menu-paper);font:700 clamp(28px,3vw,40px)/1.12 Fraunces,Georgia,serif;
   letter-spacing:-.035em;text-shadow:none;
 }
-html[data-look=hibit] #app #overlay .eyebrow {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .eyebrow {
   color:var(--menu-accent);font:700 11px/1.4 Figtree,system-ui,sans-serif;letter-spacing:.16em;
 }
-html[data-look=hibit] #app #overlay .panel-sheet :is(.btn,.toggle,.style-option,.tab) {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .panel-sheet :is(.btn,.toggle,.style-option,.tab) {
   min-height:40px; padding:8px 12px;font-size:15px;font-weight:650;
 }
-html[data-look=hibit] #app #overlay .btn.primary {color:#ffdaab!important}
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .btn.primary {color:#ffdaab!important}
 html[data-look=hibit] #app #overlay .panel-content {background:none;border:0;box-shadow:none}
 html[data-look=hibit] #app #overlay .settings-sheet .toggles {
   text-align:left; gap:10px 16px; margin-top:12px;
@@ -127,7 +127,7 @@ html[data-look=hibit] .look-bar button[aria-pressed=true] {background:#e9eddd;co
   html[data-look=hibit] #app #overlay .menu-account-bar {left:12px;right:auto;max-width:calc(100% - 24px)}
   html[data-look=hibit] #app #overlay .menu-account-bar>span {padding-inline:9px}
   html[data-look=hibit] #app #overlay .settings-sheet .toggles {gap:4px 6px}
-  html[data-look=hibit] #app #overlay .panel-sheet:not(.style-shop) {padding:26px 18px 18px}
+  html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .panel-sheet:not(.style-shop) {padding:26px 18px 18px}
 }
 @media(max-height:640px) {
   html[data-look=hibit] #app #overlay.clear {overflow-y:auto;align-items:safe center}
@@ -135,7 +135,7 @@ html[data-look=hibit] .look-bar button[aria-pressed=true] {background:#e9eddd;co
   html[data-look=hibit] #app #overlay .mode-sheet {margin-block:auto;padding-block:50px}
 }
 /* A text focus cue keeps keyboard navigation visible without framing the action. */
-html[data-look=hibit] #app #overlay :is(.btn,.toggle,.style-option,.tab):focus-visible {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay :is(.btn,.toggle,.style-option,.tab):focus-visible {
   outline:none!important;text-decoration:underline;text-underline-offset:.27em;text-decoration-thickness:2px;
 }
 @media(min-width:1001px) {
@@ -148,7 +148,7 @@ html[data-look=hibit] #app #overlay :is(.btn,.toggle,.style-option,.tab):focus-v
 /* Copper nine-slice from the woodland concept, around the live HUD values. */
 html[data-look=hibit][data-art-style=hibit][data-card-artwork] #app :is(.panel .card,.tip,.toast) {
   color:#fff2d5;
-  background:linear-gradient(128deg,#302735ee,#1e1b25f2 72%);
+  background:linear-gradient(128deg,#302735f6,#1e1b25fa 72%);
   border:1px solid #4b322b; border-radius:6px;
   box-shadow:0 2px 2px #17141685;
 }
@@ -228,30 +228,30 @@ html[data-look=hibit] #app #overlay {
   --sheet: var(--menu-grain),linear-gradient(145deg,#304338,#233329 60%,#1d2c25);
   --edge: #bdc49b36;
 }
-html[data-look=hibit] #app #overlay .panel-sheet,
-html[data-look=hibit] #app #overlay .panel-sheet.style-shop {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .panel-sheet,
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .panel-sheet.style-shop {
   box-sizing:border-box; border:1px solid var(--edge); border-image:none;
   background:var(--sheet); background-size:192px 192px,cover; background-color:#25372c;
   color:#f7f1df; border-radius:10px; box-shadow:0 8px 30px #07140ec9;
   padding:clamp(16px,2.5vw,30px); max-height:calc(100dvh - 34px); overflow:auto;
   scrollbar-color:#71816a #293a2e; scrollbar-width:thin;
 }
-html[data-look=hibit] #app #overlay .sheet :is(button,.btn,.keycap,.tab,.icon-btn,.toggle,.style-option,.block-purchase) {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .sheet :is(button,.btn,.keycap,.tab,.icon-btn,.toggle,.style-option,.block-purchase) {
   box-sizing:border-box; font-family:Figtree,system-ui,sans-serif;
   background:var(--plank)!important; background-size:auto,144px 80px!important;
   border:0!important; border-radius:5px; color:#faf2de!important;
   box-shadow:inset 0 1px #dce2b52e,inset 0 -2px #111e1a88!important;
   text-shadow:none!important; transition:filter 100ms,box-shadow 100ms;
 }
-html[data-look=hibit] #app #overlay .sheet button:is(:hover,:focus-visible):enabled {filter:brightness(1.15)}
-html[data-look=hibit] #app #overlay .sheet button:active:enabled {filter:brightness(.92)}
-html[data-look=hibit] #app #overlay .sheet button:focus-visible {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .sheet button:is(:hover,:focus-visible):enabled {filter:brightness(1.15)}
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .sheet button:active:enabled {filter:brightness(.92)}
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .sheet button:focus-visible {
   outline:2px solid #f1d59a!important; outline-offset:2px; text-decoration:none!important;
 }
-html[data-look=hibit] #app #overlay .sheet :is(.btn.primary,.tab[aria-pressed=true],.style-option[aria-pressed=true],.shop-season-labels button[aria-pressed=true]) {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .sheet :is(.btn.primary,.tab[aria-pressed=true],.style-option[aria-pressed=true],.shop-season-labels button[aria-pressed=true]) {
   background:var(--amber-plank)!important; color:#2b271d!important;
 }
-html[data-look=hibit] #app #overlay .sheet button:disabled {opacity:.63;filter:saturate(.55)}
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .sheet button:disabled {opacity:.63;filter:saturate(.55)}
 html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .actions {align-items:stretch;width:min(260px,100%);gap:7px}
 html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .actions .btn {
   width:100%;padding:4px 14px 5px 8px;min-height:44px;gap:10px;font-size:17px;letter-spacing:0;
@@ -303,10 +303,10 @@ html[data-look=hibit] #app #overlay .settings-sheet .toggle[aria-pressed=true] {
 html[data-look=hibit] #app #overlay .settings-sheet .toggle[aria-pressed=true]::before {background:#f6cb7b;border-color:#f6cb7b}
 html[data-look=hibit] #app #overlay .settings-sheet .style-option[aria-pressed=true]::before {background:#3c513e;border-color:#3c513e}
 html[data-look=hibit] #app #overlay .style-status:empty {display:none}
-html[data-look=hibit] #app #overlay .sheet :is(.tree,.node-detail,.binds,.bind-row,.block-tree,.style-picker,.offer,.lb-row,.board,.keycap,.shop-frame,.shop-film,.shop-stage,.post-form,.stats-section) {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .sheet :is(.tree,.node-detail,.binds,.bind-row,.block-tree,.style-picker,.offer,.lb-row,.board,.keycap,.shop-frame,.shop-film,.shop-stage,.post-form,.stats-section) {
   border-image:none!important;
 }
-html[data-look=hibit] #app #overlay .sheet :is(.tree,.node-detail,.offer,.lb-row,.bind-row) {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .sheet :is(.tree,.node-detail,.offer,.lb-row,.bind-row) {
   background:var(--menu-grain),#283b30;border:1px solid var(--edge);box-shadow:none;color:var(--menu-paper);
 }
 html[data-look=hibit] #app #overlay .tree {border-radius:7px}
@@ -349,7 +349,7 @@ html[data-look=hibit] #app #overlay .style-shop .shop-style-name {color:#f3e8cb;
 html[data-look=hibit] #app #overlay .style-shop .shop-feature h3 {color:#eee4ce;text-shadow:none}
 html[data-look=hibit] #app #overlay .style-shop .shop-status:empty {display:none}
 @media(max-width:620px){
-  html[data-look=hibit] #app #overlay .panel-sheet {padding:14px;max-height:calc(100dvh - 22px)}
+  html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .panel-sheet {padding:14px;max-height:calc(100dvh - 22px)}
   html[data-look=hibit] #app #overlay :is(.shop-heading,.guild-header,.controls-sheet .panel-content>h2,.settings-sheet .panel-content>h2) {min-height:60px;padding:9px;background-size:auto,auto 66%;margin-bottom:8px}
   html[data-look=hibit] #app #overlay .block-tree {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   html[data-look=hibit] #app #overlay .guild-header {gap:6px}
@@ -357,8 +357,8 @@ html[data-look=hibit] #app #overlay .style-shop .shop-status:empty {display:none
 html[data-look=hibit] #app #overlay .sheet .tree-lines {background:none}
 html[data-look=hibit] #app #overlay .sheet .tree-lines line {stroke-width:1.8;stroke-opacity:.58}
 html[data-look=hibit] #app #overlay .sheet .node-detail :is(h3,p,small),
-html[data-look=hibit] #app #overlay .sheet :is(.help-item,.offer,.levy-result,.over-stats,.lede,.entry,.lb-row,.node-name) {color:#e6e6d6}
-html[data-look=hibit] #app #overlay .sheet :is(.help-item,.levy-result,.over-stats div) {
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .sheet :is(.help-item,.offer,.levy-result,.over-stats,.lede,.entry,.lb-row,.node-name) {color:#e6e6d6}
+html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .sheet :is(.help-item,.levy-result,.over-stats div) {
   background:var(--menu-grain),#2c3d32;border:1px solid var(--edge);border-image:none;box-shadow:none;
 }
 html[data-look=hibit] #app #overlay .sheet .tabs {gap:5px}
@@ -393,4 +393,8 @@ html[data-look=hibit] .look-picker-sheet .look-swatch[data-swatch=hibit] {
 html[data-look=hibit] #app #overlay .tree button.selected .node-name {
   display:block!important;bottom:-16px;padding:2px 4px;max-width:min(130px,23vw);width:max-content;
   background:#24352cef;color:#ffe1a6;font:650 10px/1.1 Figtree,sans-serif;z-index:1;pointer-events:none;
+}
+
+html[data-look=hibit] body[data-screen=fair] #overlay .sheet {
+  --ui-button-image:var(--asset-ui-walnut-grain),linear-gradient(180deg,#ffffff0e,transparent 45%,#24170d50);
 }

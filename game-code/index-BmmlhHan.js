@@ -4177,7 +4177,19 @@ if(t.chunks.size>54)for(const[k,ch]of t.chunks)r-ch.used>1200&&(t.chunks.delete(
         <div><div class="bank"><i class="coin-icon"></i>${nt(e.treasury)}</div><div class="next-levy">Next levy ${nt(va(e,e.season+1))} · ${oh[i].text}</div></div>
         <div class="actions"><button class="btn primary" data-action="continue">${cf(e)?"Choose next year":`Begin ${i}`} →</button></div>
       </div>
-    </div>`}function qC(){const e=we,t=Wy(e),i=e.treasury>=mo(e),n=dt(e.grid),r=n.filter(o=>o.tile.profession),a=r.filter(o=>_t(o).some(s=>e.grid[s.y]?.[s.x]?.road)).length;at.innerHTML=`
+    </div>`;
+  if (Qe() === "hibit") {
+    // Resolve the same UI slots as Tycoon within this sheet only. A builtin
+    // slot must clear the inherited V2 texture so the shared CSS can paint it.
+    const sheet = at.firstElementChild;
+    for (const slot of ty("ui")) {
+      const original = Ec(ul, "original2", slot);
+      if (original.hotspot) sheet.style.setProperty("--cursor-" + slot.slice("ui-cursor-".length) + "-hotspot", original.hotspot.join(" "));
+      sheet.style.setProperty("--asset-" + slot, "builtin" in original
+        ? "initial" : 'url("' + new URL(In("original2", slot), document.baseURI).href + '")');
+    }
+  }
+}function qC(){const e=we,t=Wy(e),i=e.treasury>=mo(e),n=dt(e.grid),r=n.filter(o=>o.tile.profession),a=r.filter(o=>_t(o).some(s=>e.grid[s.y]?.[s.x]?.road)).length;at.innerHTML=`
     <div class="sheet panel-sheet" style="max-width:540px;margin:auto">
       <div class="eyebrow">Year ${Dr(e)} complete</div><h2>Another year, a new beginning</h2>
       <p class="lede">Stay here for free, or buy another plot and found ${t}. Founded villages keep earning, and a new plot's first levy is ${Math.round((1-O.plotGrace[0])*100)}% lower. The price rises only when you buy a plot.</p>
