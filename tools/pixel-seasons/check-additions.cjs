@@ -38,6 +38,26 @@ function artProbe(){
   for(const season of ["Spring","Summer","Autumn","Winter"]){
     selectPixelSeason(season);
     const facades=Object.keys(Xt()).filter(k=>k.endsWith("_N")).map(k=>k.slice(0,-2));
+    // A unique sprite can still jump in height when its facade changes.
+    for(const base of ["gatherer","gatherer2","gatherer3","roadwright"]){
+      const tops=[],feet=[];
+      for(const face of ["S","W","N","E"]){
+        const canvas=document.createElement("canvas");canvas.width=canvas.height=80;
+        const ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=false;
+        N2(ctx,Jd(base,face),season,40,64,48*jo(base));
+        const data=ctx.getImageData(0,0,80,80).data;
+        let top=80,foot=-1;
+        for(let pixel=0;pixel<data.length/4;pixel++){
+          if(data[pixel*4+3]<192)continue; // exclude the translucent ground shadow
+          const row=Math.floor(pixel/80);
+          top=Math.min(top,row);foot=Math.max(foot,row);
+        }
+        if(foot<top)throw Error(base+" has no painted facade");
+        tops.push(top);feet.push(foot);
+      }
+      if(Math.max(...tops)-Math.min(...tops)>1||Math.max(...feet)-Math.min(...feet)>1)
+        throw Error(base+" changes height or ground contact on rotation in "+season);
+    }
     const directions=facades.flatMap(k=>["S","W","N","E"].map(f=>spriteHash(Ci(Jd(k,f),season,"building"))));
     const trees=new Set([...CR(0,season,true).trees.values()].flat().map(t=>t.key));
     output[season]=[new Set(directions).size,[...trees].sort()];
