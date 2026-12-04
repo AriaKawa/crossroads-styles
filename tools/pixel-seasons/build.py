@@ -166,9 +166,15 @@ def recolor(image, kind, key, season):
 
 def forest_atlas(source,season):
     atlas=Image.new("RGBA",source.size)
-    for idx in range(12):
+    for idx in range(16):
         ox,oy=idx%4*128,idx//4*140
         cell=source.crop((ox,oy,ox+128,oy+140))
+        if idx >= 12:
+            kind = "outdoor prop" if idx == 12 else "plant"
+            if season == "Winter" and idx >= 14:
+                continue
+            atlas.paste(recolor(cell,kind,"forest understory",season),(ox,oy))
+            continue
         name="pine" if idx>=8 else "oak"
         if season=="Winter" and idx in (1,3,5,7):
             cell=bare_tree(cell,391+idx,132)

@@ -145,21 +145,40 @@ html[data-look=hibit] #app #overlay :is(.btn,.toggle,.style-option,.tab):focus-v
       linear-gradient(180deg,#101c1959,transparent 21%);
   }
 }
-/* Keep the board HUD legible over every season with the same paper as the menus. */
+/* Copper nine-slice from the woodland concept, around the live HUD values. */
 html[data-look=hibit][data-art-style=hibit][data-card-artwork] #app :is(.panel .card,.tip,.toast) {
-  color:var(--menu-paper);
-  background:var(--menu-grain) repeat 0 0 / 192px 192px,linear-gradient(135deg,#2a3a31f7,#1d2924f7);
-  border:0; border-radius:7px; box-shadow:0 2px 8px #0d1c1640;
+  color:#fff2d5;
+  background:linear-gradient(128deg,#302735ee,#1e1b25f2 72%);
+  border:1px solid #4b322b; border-radius:6px;
+  box-shadow:0 2px 2px #17141685;
 }
 html[data-look=hibit][data-art-style=hibit][data-card-artwork] #app .panel .card::before {
-  content:none;
+  content:""; position:absolute; inset:-1px; z-index:1; pointer-events:none;
+  border:9px solid transparent;
+  border-image:url("../hibit-art/interface/copper-hud-frame.png") 18 / 9px stretch;
+  background:none;
+}
+html[data-look=hibit] #app .panel .season-name,
+html[data-look=hibit] #app .panel .hv-text b {
+  font-family:Georgia,serif; font-weight:700; color:#fff3d3;
+}
+html[data-look=hibit][data-art-style=hibit] #app .panel .rate {color:#bbed80}
+html[data-look=hibit] #app .panel .clock-face {z-index:3}
+html[data-look=hibit] #app .panel .treasury>.label {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+}
+html[data-look=hibit] body:not(.mobile) #app .panel .treasury {
+  height:auto; min-height:0; padding-block:15px;
+}
+html[data-look=hibit] #app .panel .harvest-btn[aria-pressed=true] {
+  background:linear-gradient(130deg,#4c392b,#30262a);
 }
 html[data-look=hibit][data-art-style=hibit] #app :is(.row-sale,.ov-harvest) {
-  background:#1e3027f2!important; border:0; border-radius:4px;
-  color:#fae3bf; box-shadow:none; text-shadow:none;
+  background:linear-gradient(#754631,#432824)!important; border:1px solid #c18a59; border-radius:4px;
+  color:#fff1d4; box-shadow:inset 0 0 0 1px #502e30,0 2px #241b1b; text-shadow:0 1px #241b1b;
 }
 html[data-look=hibit][data-art-style=hibit] #app :is(.row-sale,.ov-harvest):is(:hover,:focus-visible) {
-  background:#334b3c!important; color:#fff2d8; text-decoration:underline; text-underline-offset:2px;
+  background:#764c34!important; color:#fff2d8; text-decoration:underline; text-underline-offset:2px;
 }
 html[data-look=hibit] #coin-popups .coin-popup {
   padding:0; border:0; background:none; color:#ffe2a2; box-shadow:none;

@@ -85,7 +85,7 @@ function drawBand(target, band, frame, sunlight, season, spriteFor) {
     ctx.clearRect(left, top, canvas.width/density, canvas.height/density);
     for (const item of trees) {
       const tree = item.tree;
-      const sprite = spriteFor(season, tree.key, tree.v, (tree.exposure ?? 2)*sunlight);
+      const sprite = spriteFor(season, tree.cover ?? tree.key, tree.v, (tree.exposure ?? 2)*sunlight);
       if (sprite) ctx.drawImage(sprite, item.x, item.y, item.width, item.height);
     }
     band.light = sunlight;
@@ -196,4 +196,31 @@ export function drawForestBackdrop(ctx,forest,view,left,top,chunkSize,frame,ligh
   }
   ctx.drawImage(floor,0,0,width/density,height/density);
   if(animated)drawWoodland(ctx,forest,view,left,top,chunkSize,frame,light.intensity,spriteFor);
+}
+
+
+// Small breaks in the canopy reveal patches of rock, ferns and flowers.
+// Coordinates are in board tiles so these patches stay put across seasons.
+export function woodlandCover(x, y, roll, kind) {
+  const hollow = Math.sin(x*1.58 + y*.67) + Math.sin(y*1.31 - x*.45);
+  if (roll > (hollow > .94 ? .77 : .09)) return;
+  if (kind < .16) return "stone";
+  if (kind < .64) return "fern";
+  return kind < .83 ? "pinkFlowers" : "whiteFlowers";
+}
+
+export const understoryCells = {stone:12, fern:13, pinkFlowers:14, whiteFlowers:15};
+
+// Shade the low-value foliage most strongly, leaving the sunlit leaf tips intact.
+export function shadeWoodland(data, winter) {
+  for (let i=0; i<data.length; i+=4) {
+    if (!data[i+3]) continue;
+    const red=data[i], green=data[i+1], blue=data[i+2];
+    const luminance = red*.27 + green*.64 + blue*.09;
+    const shadow = Math.max(0, Math.min(1, (183-luminance)/144)) * (winter ? .55 : 1);
+    const sun = winter ? 0 : Math.max(0, (luminance-112)/143);
+    data[i] = red*(1-.46*shadow+.15*sun);
+    data[i+1] = green*(1-.31*shadow+.10*sun);
+    data[i+2] = blue*(1-.27*shadow) + 3*shadow;
+  }
 }
