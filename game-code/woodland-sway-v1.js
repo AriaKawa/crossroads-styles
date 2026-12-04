@@ -166,7 +166,7 @@ export function drawWoodland(ctx, forest, view, left, top, chunkSize, frame, lig
 }
 
 // The static ground and interpolated shadows are independent of treetop motion.
-export function drawForestBackdrop(ctx,forest,view,left,top,chunkSize,frame,light,chunks,dirty,spriteFor,shadowFor,drawRoad){
+export function drawForestBackdrop(ctx,forest,view,left,top,chunkSize,frame,light,chunks,dirty,spriteFor,shadowFor,drawRoad,time,drawDeer){
   const density=ctx.getTransform().a || 1;
   const width=Math.ceil(view.w*density),height=Math.ceil(view.h*density);
   const layout=[left,top,view.s,width,height,density].join(",");
@@ -189,6 +189,7 @@ export function drawForestBackdrop(ctx,forest,view,left,top,chunkSize,frame,ligh
     drawRoad(paint,view,forest.season,light);
     for(const {ch,sx,sy} of chunks)shadowFor(paint,ch,sx,sy,size,light);
     if(!animated){
+      drawDeer(paint,forest,view,left,top,time,true);
       for(const {ch,sx,sy} of chunks)paint.drawImage(ch.canopy,sx,sy,size+.5,size+.5);
       paint.globalAlpha=Math.min(1,light.intensity/.69);
       for(const {ch,sx,sy} of chunks)if(ch.litCanopy)paint.drawImage(ch.litCanopy,sx,sy,size+.5,size+.5);
@@ -197,7 +198,10 @@ export function drawForestBackdrop(ctx,forest,view,left,top,chunkSize,frame,ligh
     forest.floorKey=key;
   }
   ctx.drawImage(floor,0,0,width/density,height/density);
-  if(animated)drawWoodland(ctx,forest,view,left,top,chunkSize,frame,light.intensity,spriteFor);
+  if(animated){
+    drawDeer(ctx,forest,view,left,top,time,false);
+    drawWoodland(ctx,forest,view,left,top,chunkSize,frame,light.intensity,spriteFor);
+  }
 }
 
 
