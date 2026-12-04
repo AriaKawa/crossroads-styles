@@ -1,0 +1,113 @@
+import {drawFlyover} from "./forest-wildlife.js?v=woodland-scale-3";
+import {paintRiver, siegeSprite} from "./rat-battlefield.js?v=1";
+
+// Keep the bridge aligned with the river while the outer sections reach both strongholds.
+export function roadProjection(view, posts) {
+  const middle = view.bx + 11.5 * view.s;
+  const laneWidth = 23 * view.s;
+  const inset = Math.min(view.w * .11, Math.max(12, 1.66 * view.s));
+  const inner = .18;
+  const outer = .5 - posts.rat;
+  return position => {
+    const offset = position - .5;
+    const distance = Math.abs(offset);
+    if (distance <= inner) return middle + offset * laneWidth;
+    const t = (distance - inner) / (outer - inner);
+    return middle + Math.sign(offset) * (inner * laneWidth + t * (middle - inset - inner * laneWidth));
+  };
+}
+
+function riverCenter(y, road) {
+  return 11.5 + .35 * Math.sin((y - road) / 2.6);
+}
+
+function fieldLayout(road) {
+  return {
+    plotX: index => 13 * index,
+    reserve: (x, y) => Math.abs(y - road) < 1.7 || Math.abs(x - riverCenter(y, road)) < 1.17,
+    paintWater(ctx, view) {
+      const center = y => view.bx + riverCenter((y - view.by) / view.s, road) * view.s;
+      paintRiver(ctx, view.h, view.s, center, noise);
+    }
+  };
+}
+function noise(id) {
+  const value = Math.sin(id * 127.1 + 311.7) * 43758.5453;
+  return value - Math.floor(value);
+}
+
+// Use the Tycoon world and its normal canopy, wildlife and shadow passes on a two-city map.
+// Composite at a steady resolution so the cinematic camera can zoom without rebuilding the forest.
+export function createBattlefield(buildWorld, drawWorld, releaseChunk) {
+  let world, canvas, layer, stamp, lastSeason, lastRoad, lastGrass, lastMatch;
+  function releaseWorld() {
+    if (world) for (const chunk of world.chunks.values()) releaseChunk(chunk);
+    world = undefined;
+  }
+  function paint(ctx, match, view, roadY, season, time, reduced, light, grass) {
+    const road = Math.round((roadY - view.by) / view.s * 100) / 100;
+    if (!world || season !== lastSeason || road !== lastRoad || grass !== lastGrass) {
+      releaseWorld();
+      const layout = fieldLayout(road);
+      world = buildWorld(1, season, true, layout);
+      world.paintWater = layout.paintWater;
+      lastSeason = season; lastRoad = road; lastGrass = grass; stamp = undefined;
+    }
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      layer = canvas.getContext("2d", {alpha:false});
+    }
+    const density = Math.min(1.5, window.devicePixelRatio || 1);
+    const width = Math.round(view.w * density), height = Math.round(view.h * density);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width; canvas.height = height; stamp = undefined;
+    }
+    const key = [view.bx,view.by,view.s,reduced ? -1 : Math.floor(time/83),
+      Math.round(light.intensity*24),Math.round(light.length*24)].join("/");
+    if (stamp !== key || match !== lastMatch) {
+      layer.setTransform(density,0,0,density,0,0);
+      drawWorld(layer,world,view,0,time,reduced ? 0 : 1,light);
+      stamp = key; lastMatch = match;
+    }
+    ctx.drawImage(canvas,0,0,view.w,view.h);
+  }
+  paint.release = () => {
+    releaseWorld();
+    if (canvas) { canvas.width = 0; canvas.height = 0; }
+    layer = canvas = lastMatch = lastGrass = stamp = undefined;
+  };
+  return paint;
+}
+
+// Flyovers advance with the battle clock so a paused siege holds its sky still.
+const skyClock = new WeakMap();
+export function paintBattleSky(ctx, match, view, season, reduced, sound) {
+  if (match.occupied || match.winner || reduced) return;
+  const dt = match.time - (skyClock.get(match) ?? match.time);
+  skyClock.set(match, match.time);
+  drawFlyover(ctx, view, match.player, season, dt, reduced, sound);
+}
+
+let king, loadingKing;
+export function loadCityKing() {
+  return loadingKing ??= (async () => {
+    const image = new Image();
+    image.src = new URL("../rat-city/city-king.webp", import.meta.url);
+    await image.decode();
+    king = image;
+  })().catch(error => { loadingKing = undefined; throw error; });
+}
+
+export function drawCityKing(ctx, x, foot, size, time, fleeing) {
+  if (!king) return;
+  const stride = fleeing ? Math.abs(Math.sin(time / 78)) : 0;
+  const height = size * 1.22 + Math.round(size * .029 * Math.sin(time / 420));
+  const width = height * king.naturalWidth / king.naturalHeight;
+  ctx.save();
+  ctx.translate(Math.round(x), Math.round(foot));
+  ctx.fillStyle = "#1b20176b";
+  ctx.beginPath(); ctx.ellipse(0, 0, size * .35, size * .09, 0, 0, Math.PI * 2); ctx.fill();
+  if (fleeing) ctx.rotate(.09);
+  siegeSprite(ctx, king, 1, 1, 0, 0, 0, -Math.round(size * .14 * stride), width, height, fleeing);
+  ctx.restore();
+}
