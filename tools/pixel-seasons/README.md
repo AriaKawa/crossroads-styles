@@ -12,3 +12,9 @@ python tools/pixel-seasons/check.py /path/to/crossroads-2/assets/slots.json
 ```
 
 The check compares the catalog revision and exact slot set, resolves aliases, decodes the base files and sheets, and verifies bounds, dimensions, transparency and anchors. Within the woodland atlas, four deciduous crowns use winter branch silhouettes fitted around the original trunk roots.
+
+## Additional Pixel V2 views
+
+The [additional view catalog](../../hibit-art/additions/manifest.json) names just the supplemental rectangles for each season. The renderer resolves a requested frame here first, then in the base seasonal catalog. It also lists the five Rat City event sheets and V2's keep, with their current game paths for every season. The four atlas images are built from V2's own painted pixels. The front buildings, original woodland atlas, and grass textures are the source artwork.
+
+After building the base season sheets, run `python tools/pixel-seasons/additions.py`. To check the result, serve the repository root with `python -m http.server 8183` and run `node tools/pixel-seasons/check-additions.cjs` with Playwright and Chromium installed. The test compares the woodland layout and seeded gameplay with the pre-addition V2 revision and checks seasonal views and herd sizes in the renderer.

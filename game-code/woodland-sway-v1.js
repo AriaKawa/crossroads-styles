@@ -100,7 +100,7 @@ export function drawWoodland(ctx, forest, view, left, top, chunkSize, frame, lig
   function layer(lit) {
     for (const item of trees) {
       const tree = item.tree;
-      const sprite = spriteFor(forest.season, tree.key === "pine", tree.v, lit ? tree.exposure ?? 2 : 0);
+      const sprite = spriteFor(forest.season, tree.key, tree.v, lit ? tree.exposure ?? 2 : 0);
       if (sprite) drawTreePose(ctx, sprite, item.bend, 132, item.x, item.y, item.width, item.height);
     }
   }

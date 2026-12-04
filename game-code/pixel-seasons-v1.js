@@ -1,3 +1,4 @@
+import {addition, additionUrl} from "./pixel-additions.js?v=1";
 // Resolve each Pixel V2 slot against the same seasonal catalog used by the pack builder.
 const packRoot = new URL("../hibit-art/seasons/", import.meta.url);
 let loading;
@@ -39,6 +40,8 @@ function crop(key, season, rect) {
 }
 
 function worldSlot(key, season, base) {
+  const extra = addition(key, season);
+  if (extra) return extra;
   const ref = catalog.slots[key][season];
   if (ref === "base") return base[key];
   if (typeof ref === "string") return worldSlot(ref, season, base);
@@ -82,6 +85,8 @@ export function pixelExtra(key, season, base) {
 
 export function pixelBrushUrl(key, fallback) {
   if (!current || !uiSeason) return fallback;
+  const added = additionUrl(key, uiSeason);
+  if (added) return added;
   const rect = catalog.slots[key]?.[uiSeason];
   if (!Array.isArray(rect)) return fallback;
   const id = uiSeason + "/" + key;
