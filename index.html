@@ -28,8 +28,18 @@
     @keyframes farmer-bob{50%{transform:translateY(2px)}}@keyframes farmer-hoe{0%,100%{transform:rotate(-22deg)}55%{transform:rotate(20deg)}}
     @media(prefers-reduced-motion:reduce){.farmer-body,.farmer-hoe{animation:none}#boot-loader,.loading-crops,.loading-farmer{transition:none}}
   </style>
-  <script type="module" crossorigin src="./game-code/index-BmmlhHan.js?v=pixel-seasons-1"></script>
-  <link rel="stylesheet" crossorigin href="./game-code/index-CmUO5xAq.css">
+  <script type="module" crossorigin src="./game-code/site-entry.js?v=original-rules-1"></script>
+  <style>
+    html[data-look=hibit][data-art-style=original2][data-card-artwork=image] #app .card {
+      color:#fff0cf;background:#26232e;border:2px solid transparent;border-radius:5px;
+    }
+    html[data-look=hibit][data-art-style=original2][data-card-artwork=image] #app .card:before {
+      inset:-2px;border:10px solid transparent;border-image:var(--asset-ui-card) 10 / 10px;
+    }
+    .gallery-look{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:8px;z-index:90}
+    .gallery-look select{font:600 13px system-ui;color:#f4eddb;background:#26372e;border:1px solid #988c69;border-radius:5px;padding:4px}
+    body[data-screen="play"] .gallery-look{display:none}
+  </style>
 </head>
 <body class="booting">
   <div id="boot-loader" data-ui-surface="ui-loading-screen" aria-label="Loading Crossroads">

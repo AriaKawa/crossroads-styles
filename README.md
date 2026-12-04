@@ -1,10 +1,10 @@
 # Crossroads — style demo
 
-Playable demo of Crossroads in six art styles (Pixel, Blocks, Sunny, Diorama, Neon, Paper).
+Pixel V2 and Pixel V1 use the same released Crossroads game. The style gallery also includes Blocks, Sunny, Diorama, Neon and Paper.
 Play: https://ariakawa.github.io/crossroads-styles/
 
 This repo also hosts the shop demo clips (`assets/shop-demos/`) used by https://ariakawa.github.io/crossroads/.
-Built output only; source lives elsewhere.
+The Pixel release adapter and art build are documented in [tools/pixel-seasons](tools/pixel-seasons/README.md).
 
 ## RAT CITY
 

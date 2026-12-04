@@ -1,0 +1,2036 @@
+{
+  "slots": {
+    "ambLeafMaple": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambLeafMaple.webp",
+      "description": "ambLeafMaple: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambLeafOak": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambLeafOak.webp",
+      "description": "ambLeafOak: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambLeafBirch": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambLeafBirch.webp",
+      "description": "ambLeafBirch: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambLeafRed": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambLeafRed.webp",
+      "description": "ambLeafRed: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambPetalPink": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambPetalPink.webp",
+      "description": "ambPetalPink: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambPetalPair": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambPetalPair.webp",
+      "description": "ambPetalPair: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambBlossom": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambBlossom.webp",
+      "description": "ambBlossom: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambSeed": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambSeed.webp",
+      "description": "ambSeed: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambButterflyWhiteA": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambButterflyWhiteA.webp",
+      "description": "ambButterflyWhiteA: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambButterflyWhiteB": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambButterflyWhiteB.webp",
+      "description": "ambButterflyWhiteB: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambButterflyYellowA": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambButterflyYellowA.webp",
+      "description": "ambButterflyYellowA: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambButterflyYellowB": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambButterflyYellowB.webp",
+      "description": "ambButterflyYellowB: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambSnowSmall": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambSnowSmall.webp",
+      "description": "ambSnowSmall: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambSnowLarge": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambSnowLarge.webp",
+      "description": "ambSnowLarge: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "ambFirefly": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ambFirefly.webp",
+      "description": "ambFirefly: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "paver": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/paver.webp",
+      "description": "paver: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "packedRoad": {
+      "group": "scene",
+      "category": "terrain",
+      "file": "scene/packedRoad.webp",
+      "description": "packedRoad: seamless ground texture"
+    },
+    "cobbleRoad": {
+      "group": "scene",
+      "category": "terrain",
+      "file": "scene/cobbleRoad.webp",
+      "description": "cobbleRoad: seamless ground texture"
+    },
+    "wizard": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/wizard.webp",
+      "description": "wizard: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "bench": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/bench.webp",
+      "description": "bench: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "wheat0": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/wheat0.webp",
+      "description": "wheat0: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "wheat1": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/wheat1.webp",
+      "description": "wheat1: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "wheat2": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/wheat2.webp",
+      "description": "wheat2: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "wheat3": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/wheat3.webp",
+      "description": "wheat3: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "lamp": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/lamp.webp",
+      "description": "lamp: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "orchard": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/orchard.webp",
+      "description": "orchard: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "fisher": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/fisher.webp",
+      "description": "fisher: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "oakWinter": {
+      "group": "scene",
+      "category": "nature",
+      "file": "scene/oakWinter.webp",
+      "description": "oakWinter: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "birchWinter": {
+      "group": "scene",
+      "category": "nature",
+      "file": "scene/birchWinter.webp",
+      "description": "birchWinter: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "pineWinter": {
+      "group": "scene",
+      "category": "nature",
+      "file": "scene/pineWinter.webp",
+      "description": "pineWinter: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "willowWinter": {
+      "group": "scene",
+      "category": "nature",
+      "file": "scene/willowWinter.webp",
+      "description": "willowWinter: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "farm": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/farm.webp",
+      "description": "farm: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "farm2": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/farm2.webp",
+      "description": "farm2: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "farm3": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/farm3.webp",
+      "description": "farm3: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "hunter": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/hunter.webp",
+      "description": "hunter: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "hunter2": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/hunter2.webp",
+      "description": "hunter2: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "hunter3": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/hunter3.webp",
+      "description": "hunter3: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "gatherer": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/gatherer.webp",
+      "description": "gatherer: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "gatherer2": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/gatherer2.webp",
+      "description": "gatherer2: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "gatherer3": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/gatherer3.webp",
+      "description": "gatherer3: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "market": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/market.webp",
+      "description": "market: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "well": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/well.webp",
+      "description": "well: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "garden": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/garden.webp",
+      "description": "garden: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "cart": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/cart.webp",
+      "description": "cart: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "rock": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/rock.webp",
+      "description": "rock: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "lumber": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/lumber.webp",
+      "description": "lumber: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "lumber2": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/lumber2.webp",
+      "description": "lumber2: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "lumber3": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/lumber3.webp",
+      "description": "lumber3: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "wolves": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/wolves.webp",
+      "description": "wolves: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "wolves2": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/wolves2.webp",
+      "description": "wolves2: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "wolves3": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/wolves3.webp",
+      "description": "wolves3: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "cookhouse": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/cookhouse.webp",
+      "description": "cookhouse: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "tannery": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/tannery.webp",
+      "description": "tannery: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "architect": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/architect.webp",
+      "description": "architect: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "roadwright": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/roadwright.webp",
+      "description": "roadwright: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "woodpile": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/woodpile.webp",
+      "description": "woodpile: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "vats": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/vats.webp",
+      "description": "vats: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "wolf": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/wolf.webp",
+      "description": "wolf: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "cottage": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/cottage.webp",
+      "description": "cottage: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "cottage2": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/cottage2.webp",
+      "description": "cottage2: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "cottage3": {
+      "group": "scene",
+      "category": "buildings",
+      "file": "scene/cottage3.webp",
+      "description": "cottage3: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "oak": {
+      "group": "scene",
+      "category": "nature",
+      "file": "scene/oak.webp",
+      "description": "oak: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "birch": {
+      "group": "scene",
+      "category": "nature",
+      "file": "scene/birch.webp",
+      "description": "birch: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "pine": {
+      "group": "scene",
+      "category": "nature",
+      "file": "scene/pine.webp",
+      "description": "pine: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "willow": {
+      "group": "scene",
+      "category": "nature",
+      "file": "scene/willow.webp",
+      "description": "willow: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "wheat": {
+      "group": "scene",
+      "category": "nature",
+      "file": "scene/wheat.webp",
+      "description": "wheat: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "berries": {
+      "group": "scene",
+      "category": "nature",
+      "file": "scene/berries.webp",
+      "description": "berries: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "undergrowth": {
+      "group": "scene",
+      "category": "nature",
+      "file": "scene/undergrowth.webp",
+      "description": "undergrowth: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "flowers": {
+      "group": "scene",
+      "category": "nature",
+      "file": "scene/flowers.webp",
+      "description": "flowers: transparent sprite; keep existing visible scale and bottom anchor"
+    },
+    "grass": {
+      "group": "scene",
+      "category": "terrain",
+      "file": "scene/grass.webp",
+      "description": "grass: seamless ground texture"
+    },
+    "earth": {
+      "group": "scene",
+      "category": "terrain",
+      "file": "scene/earth.webp",
+      "description": "earth: seamless ground texture"
+    },
+    "forestFloor": {
+      "group": "scene",
+      "category": "terrain",
+      "file": "scene/forestFloor.webp",
+      "description": "forestFloor: seamless ground texture"
+    },
+    "road": {
+      "group": "scene",
+      "category": "terrain",
+      "file": "scene/road.webp",
+      "description": "road: seamless ground texture"
+    },
+    "cottage_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/cottage_W.webp",
+      "description": "cottage, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "cottage_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/cottage_N.webp",
+      "description": "cottage, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "cottage_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/cottage_E.webp",
+      "description": "cottage, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "cottage2_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/cottage2_W.webp",
+      "description": "cottage2, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "cottage2_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/cottage2_N.webp",
+      "description": "cottage2, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "cottage2_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/cottage2_E.webp",
+      "description": "cottage2, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "cottage3_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/cottage3_W.webp",
+      "description": "cottage3, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "cottage3_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/cottage3_N.webp",
+      "description": "cottage3, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "cottage3_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/cottage3_E.webp",
+      "description": "cottage3, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "market_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/market_W.webp",
+      "description": "market, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "market_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/market_N.webp",
+      "description": "market, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "market_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/market_E.webp",
+      "description": "market, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "well_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/well_W.webp",
+      "description": "well, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "well_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/well_N.webp",
+      "description": "well, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "well_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/well_E.webp",
+      "description": "well, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "cookhouse_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/cookhouse_W.webp",
+      "description": "cookhouse, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "cookhouse_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/cookhouse_N.webp",
+      "description": "cookhouse, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "cookhouse_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/cookhouse_E.webp",
+      "description": "cookhouse, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "tannery_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/tannery_W.webp",
+      "description": "tannery, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "tannery_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/tannery_N.webp",
+      "description": "tannery, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "tannery_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/tannery_E.webp",
+      "description": "tannery, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "architect_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/architect_W.webp",
+      "description": "architect, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "architect_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/architect_N.webp",
+      "description": "architect, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "architect_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/architect_E.webp",
+      "description": "architect, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "roadwright_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/roadwright_W.webp",
+      "description": "roadwright, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "roadwright_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/roadwright_N.webp",
+      "description": "roadwright, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "roadwright_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/roadwright_E.webp",
+      "description": "roadwright, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "paver_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/paver_W.webp",
+      "description": "paver, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "paver_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/paver_N.webp",
+      "description": "paver, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "paver_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/paver_E.webp",
+      "description": "paver, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "wizard_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/wizard_W.webp",
+      "description": "wizard, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "wizard_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/wizard_N.webp",
+      "description": "wizard, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "wizard_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/wizard_E.webp",
+      "description": "wizard, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "farm_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/farm_W.webp",
+      "description": "farm, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "farm_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/farm_N.webp",
+      "description": "farm, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "farm_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/farm_E.webp",
+      "description": "farm, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "farm2_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/farm2_W.webp",
+      "description": "farm2, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "farm2_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/farm2_N.webp",
+      "description": "farm2, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "farm2_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/farm2_E.webp",
+      "description": "farm2, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "farm3_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/farm3_W.webp",
+      "description": "farm3, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "farm3_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/farm3_N.webp",
+      "description": "farm3, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "farm3_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/farm3_E.webp",
+      "description": "farm3, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "fisher_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/fisher_W.webp",
+      "description": "fisher, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "fisher_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/fisher_N.webp",
+      "description": "fisher, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "fisher_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/fisher_E.webp",
+      "description": "fisher, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "hunter_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/hunter_W.webp",
+      "description": "hunter, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "hunter_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/hunter_N.webp",
+      "description": "hunter, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "hunter_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/hunter_E.webp",
+      "description": "hunter, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "hunter2_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/hunter2_W.webp",
+      "description": "hunter2, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "hunter2_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/hunter2_N.webp",
+      "description": "hunter2, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "hunter2_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/hunter2_E.webp",
+      "description": "hunter2, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "hunter3_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/hunter3_W.webp",
+      "description": "hunter3, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "hunter3_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/hunter3_N.webp",
+      "description": "hunter3, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "hunter3_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/hunter3_E.webp",
+      "description": "hunter3, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "gatherer_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/gatherer_W.webp",
+      "description": "gatherer, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "gatherer_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/gatherer_N.webp",
+      "description": "gatherer, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "gatherer_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/gatherer_E.webp",
+      "description": "gatherer, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "gatherer2_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/gatherer2_W.webp",
+      "description": "gatherer2, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "gatherer2_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/gatherer2_N.webp",
+      "description": "gatherer2, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "gatherer2_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/gatherer2_E.webp",
+      "description": "gatherer2, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "gatherer3_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/gatherer3_W.webp",
+      "description": "gatherer3, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "gatherer3_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/gatherer3_N.webp",
+      "description": "gatherer3, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "gatherer3_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/gatherer3_E.webp",
+      "description": "gatherer3, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "lumber_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/lumber_W.webp",
+      "description": "lumber, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "lumber_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/lumber_N.webp",
+      "description": "lumber, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "lumber_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/lumber_E.webp",
+      "description": "lumber, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "lumber2_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/lumber2_W.webp",
+      "description": "lumber2, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "lumber2_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/lumber2_N.webp",
+      "description": "lumber2, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "lumber2_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/lumber2_E.webp",
+      "description": "lumber2, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "lumber3_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/lumber3_W.webp",
+      "description": "lumber3, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "lumber3_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/lumber3_N.webp",
+      "description": "lumber3, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "lumber3_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/lumber3_E.webp",
+      "description": "lumber3, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "wolves_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/wolves_W.webp",
+      "description": "wolves, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "wolves_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/wolves_N.webp",
+      "description": "wolves, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "wolves_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/wolves_E.webp",
+      "description": "wolves, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "wolves2_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/wolves2_W.webp",
+      "description": "wolves2, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "wolves2_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/wolves2_N.webp",
+      "description": "wolves2, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "wolves2_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/wolves2_E.webp",
+      "description": "wolves2, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "wolves3_W": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/wolves3_W.webp",
+      "description": "wolves3, facing W; same scale as south-facing base; visible ground-level entrance"
+    },
+    "wolves3_N": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/wolves3_N.webp",
+      "description": "wolves3, facing N; same scale as south-facing base; visible ground-level entrance"
+    },
+    "wolves3_E": {
+      "group": "scene",
+      "category": "directions",
+      "file": "scene/wolves3_E.webp",
+      "description": "wolves3, facing E; same scale as south-facing base; visible ground-level entrance"
+    },
+    "benchN": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/benchN.webp",
+      "description": "benchN: transparent sprite"
+    },
+    "benchW": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/benchW.webp",
+      "description": "benchW: transparent sprite"
+    },
+    "benchE": {
+      "group": "scene",
+      "category": "props",
+      "file": "scene/benchE.webp",
+      "description": "benchE: transparent sprite"
+    },
+    "ash0": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ash0.webp",
+      "description": "ash0: transparent sprite"
+    },
+    "ash1": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ash1.webp",
+      "description": "ash1: transparent sprite"
+    },
+    "ash2": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ash2.webp",
+      "description": "ash2: transparent sprite"
+    },
+    "ash3": {
+      "group": "scene",
+      "category": "particles",
+      "file": "scene/ash3.webp",
+      "description": "ash3: transparent sprite"
+    },
+    "worker-lumberjack-body": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/lumberjack-body.webp",
+      "description": "lumberjack body; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "worker-lumberjack-tool": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/lumberjack-tool.webp",
+      "description": "lumberjack tool; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "worker-farmer-body": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/farmer-body.webp",
+      "description": "farmer body; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "worker-farmer-tool": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/farmer-tool.webp",
+      "description": "farmer tool; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "worker-hunter-body": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/hunter-body.webp",
+      "description": "hunter body; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "worker-hunter-tool": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/hunter-tool.webp",
+      "description": "hunter tool; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "worker-fisherman-body": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/fisherman-body.webp",
+      "description": "fisherman body; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "worker-fisherman-tool": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/fisherman-tool.webp",
+      "description": "fisherman tool; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "worker-fisherman-rod": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/fisherman-rod.webp",
+      "description": "fisherman rod; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "worker-wolf-den-worker-body": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/wolf-den-worker-body.webp",
+      "description": "wolf-den-worker body; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "worker-wolf-den-worker-tool": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/wolf-den-worker-tool.webp",
+      "description": "wolf-den-worker tool; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "worker-berry-gatherer-body": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/berry-gatherer-body.webp",
+      "description": "berry-gatherer body; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "worker-berry-gatherer-tool": {
+      "group": "worker",
+      "category": "workers",
+      "file": "workers/berry-gatherer-tool.webp",
+      "description": "berry-gatherer tool; preserve original canvas dimensions and rig pivots from worker-art.ts; layers must align"
+    },
+    "animal-deer": {
+      "group": "animal",
+      "category": "animals",
+      "file": "animals/deer.webp",
+      "description": "deer; transparent sprite, matching living/fallen scale and baseline"
+    },
+    "animal-wolf": {
+      "group": "animal",
+      "category": "animals",
+      "file": "animals/wolf.webp",
+      "description": "wolf; transparent sprite, matching living/fallen scale and baseline"
+    },
+    "animal-deer-fallen": {
+      "group": "animal",
+      "category": "animals",
+      "file": "animals/deer-fallen.webp",
+      "description": "deer-fallen; transparent sprite, matching living/fallen scale and baseline"
+    },
+    "animal-wolf-fallen": {
+      "group": "animal",
+      "category": "animals",
+      "file": "animals/wolf-fallen.webp",
+      "description": "wolf-fallen; transparent sprite, matching living/fallen scale and baseline"
+    },
+    "ui-icon-pause": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/pause.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-up": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/up.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-sun": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/sun.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-axe": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/axe.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-house": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/house.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-paw": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/paw.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-pot": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/pot.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-sickle": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/sickle.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-gear": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/gear.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-play": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/play.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-sound": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/sound.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-mute": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/mute.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-music": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/music.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-help": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/help.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-value": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/value.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-left": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/left.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-right": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/right.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-rotate": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/rotate.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-down": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/down.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-drop": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/drop.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-hold": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/hold.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-restart": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/restart.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-wheat": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/wheat.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-antler": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/antler.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-berry": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/berry.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-road": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/road.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-sprout": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/sprout.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-coin": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/coin.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-scroll": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/scroll.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-feather": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/feather.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-hammer": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/hammer.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-lantern": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/lantern.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-boot": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/boot.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-stall": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/stall.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-crown": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/crown.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-sign": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/sign.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-chest": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/chest.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-shield": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/shield.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-eye": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/eye.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-spring": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/spring.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-summer": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/summer.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-autumn": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/autumn.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-winter": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/winter.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-wood": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/wood.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-hides": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/hides.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-harvest": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/harvest.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-next": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/next.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-settings": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/settings.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-levy": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/levy.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-icon-star": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icons/star.svg",
+      "description": "Monochrome mask icon, 24x24 viewBox; color comes from the control.",
+      "builtin": false
+    },
+    "ui-primary-normal": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/primary-normal.webp",
+      "description": "primary control, normal; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-primary-hover": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/primary-hover.webp",
+      "description": "primary control, hover; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-primary-pressed": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/primary-pressed.webp",
+      "description": "primary control, pressed; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-primary-focus": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/primary-focus.webp",
+      "description": "primary control, focus; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-primary-disabled": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/primary-disabled.webp",
+      "description": "primary control, disabled; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-primary-selected": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/primary-selected.webp",
+      "description": "primary control, selected; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-secondary-normal": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/secondary-normal.webp",
+      "description": "secondary control, normal; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-secondary-hover": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/secondary-hover.webp",
+      "description": "secondary control, hover; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-secondary-pressed": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/secondary-pressed.webp",
+      "description": "secondary control, pressed; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-secondary-focus": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/secondary-focus.webp",
+      "description": "secondary control, focus; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-secondary-disabled": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/secondary-disabled.webp",
+      "description": "secondary control, disabled; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-secondary-selected": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/secondary-selected.webp",
+      "description": "secondary control, selected; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-icon-normal": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icon-normal.webp",
+      "description": "icon control, normal; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-icon-hover": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icon-hover.webp",
+      "description": "icon control, hover; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-icon-pressed": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icon-pressed.webp",
+      "description": "icon control, pressed; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-icon-focus": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icon-focus.webp",
+      "description": "icon control, focus; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-icon-disabled": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icon-disabled.webp",
+      "description": "icon control, disabled; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-icon-selected": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/icon-selected.webp",
+      "description": "icon control, selected; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-tab-normal": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tab-normal.webp",
+      "description": "tab control, normal; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-tab-hover": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tab-hover.webp",
+      "description": "tab control, hover; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-tab-pressed": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tab-pressed.webp",
+      "description": "tab control, pressed; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-tab-focus": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tab-focus.webp",
+      "description": "tab control, focus; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-tab-disabled": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tab-disabled.webp",
+      "description": "tab control, disabled; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-tab-selected": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tab-selected.webp",
+      "description": "tab control, selected; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-toggle-normal": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/toggle-normal.webp",
+      "description": "toggle control, normal; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-toggle-hover": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/toggle-hover.webp",
+      "description": "toggle control, hover; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-toggle-pressed": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/toggle-pressed.webp",
+      "description": "toggle control, pressed; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-toggle-focus": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/toggle-focus.webp",
+      "description": "toggle control, focus; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-toggle-disabled": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/toggle-disabled.webp",
+      "description": "toggle control, disabled; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-toggle-selected": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/toggle-selected.webp",
+      "description": "toggle control, selected; optional scalable surface image over native CSS.",
+      "builtin": true
+    },
+    "ui-panel": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/panel.webp",
+      "description": "panel: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-card": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/card.webp",
+      "description": "card: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-tooltip": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tooltip.webp",
+      "description": "tooltip: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-toast": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/toast.webp",
+      "description": "toast: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-inset": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/inset.webp",
+      "description": "inset: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-divider": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/divider.webp",
+      "description": "divider: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-corner": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/corner.webp",
+      "description": "corner: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-coin": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/coin.webp",
+      "description": "coin: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-checkbox-off": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/checkbox-off.webp",
+      "description": "checkbox-off: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-checkbox-on": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/checkbox-on.webp",
+      "description": "checkbox-on: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-checkbox-disabled": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/checkbox-disabled.webp",
+      "description": "checkbox-disabled: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-checkbox-focus": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/checkbox-focus.webp",
+      "description": "checkbox-focus: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-loading-field": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/loading-field.webp",
+      "description": "loading-field: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-loading-screen": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/loading-screen.webp",
+      "description": "loading-screen: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-style-swatch": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/style-swatch.webp",
+      "description": "style-swatch: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-day-progress": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/day-progress.webp",
+      "description": "day-progress: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-upgrade-links": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/upgrade-links.webp",
+      "description": "upgrade-links: native CSS/dynamic geometry by default; image overlay when assigned.",
+      "builtin": true
+    },
+    "ui-cursor-arrow": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/cursor-arrow.png",
+      "description": "Filled arrow cursor, at most 32px; hotspot supplied by the pack entry.",
+      "builtin": false
+    },
+    "ui-cursor-hand": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/cursor-hand.png",
+      "description": "Filled hand cursor, at most 32px; hotspot supplied by the pack entry.",
+      "builtin": false
+    },
+    "ui-walnut-grain": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/walnut-grain.svg",
+      "description": "walnut-grain; cursor hotspots: arrow 3,3 and hand 13,3; cursor canvas maximum 128px.",
+      "builtin": false
+    },
+    "ui-tile-grass": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/grass.webp",
+      "description": "Sandbox brush thumbnail: grass. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-pasture": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/pasture.webp",
+      "description": "Sandbox brush thumbnail: pasture. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-forest": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/forest.webp",
+      "description": "Sandbox brush thumbnail: forest. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-timber": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/timber.webp",
+      "description": "Sandbox brush thumbnail: timber. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-wheat": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/wheat.webp",
+      "description": "Sandbox brush thumbnail: wheat. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-orchard": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/orchard.webp",
+      "description": "Sandbox brush thumbnail: orchard. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-pond": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/pond.webp",
+      "description": "Sandbox brush thumbnail: pond. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-road": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/road.webp",
+      "description": "Sandbox brush thumbnail: road. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-empty": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/empty.webp",
+      "description": "Sandbox brush thumbnail: empty. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-farm": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/farm.webp",
+      "description": "Sandbox brush thumbnail: farm. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-gatherer": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/gatherer.webp",
+      "description": "Sandbox brush thumbnail: gatherer. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-hunter": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/hunter.webp",
+      "description": "Sandbox brush thumbnail: hunter. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-fisher": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/fisher.webp",
+      "description": "Sandbox brush thumbnail: fisher. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-lumber": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/lumber.webp",
+      "description": "Sandbox brush thumbnail: lumber. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-wolves": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/wolves.webp",
+      "description": "Sandbox brush thumbnail: wolves. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-house": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/house.webp",
+      "description": "Sandbox brush thumbnail: house. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-market": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/market.webp",
+      "description": "Sandbox brush thumbnail: market. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-well": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/well.webp",
+      "description": "Sandbox brush thumbnail: well. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-paver": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/paver.webp",
+      "description": "Sandbox brush thumbnail: paver. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-wizard": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/wizard.webp",
+      "description": "Sandbox brush thumbnail: wizard. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-cookhouse": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/cookhouse.webp",
+      "description": "Sandbox brush thumbnail: cookhouse. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-tannery": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/tannery.webp",
+      "description": "Sandbox brush thumbnail: tannery. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-architect": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/architect.webp",
+      "description": "Sandbox brush thumbnail: architect. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-tile-roadwright": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/tiles/roadwright.webp",
+      "description": "Sandbox brush thumbnail: roadwright. Can alias a scene slot.",
+      "builtin": false
+    },
+    "ui-loading-farmer-body": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/loading-farmer-body.webp",
+      "description": "Boot farmer layer; same rig alignment as farmer worker.",
+      "builtin": false
+    },
+    "ui-loading-farmer-tool": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/loading-farmer-tool.webp",
+      "description": "Boot farmer layer; same rig alignment as farmer worker.",
+      "builtin": false
+    },
+    "ui-loading-crops": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/loading-crops.svg",
+      "description": "Repeating boot progress crop texture.",
+      "builtin": false
+    },
+    "ui-favicon": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/favicon.svg",
+      "description": "Browser tab icon, square SVG or PNG.",
+      "builtin": false
+    },
+    "cherryBlossom": {
+      "group": "scene",
+      "category": "trees",
+      "file": "scene/cherryBlossom.webp",
+      "description": "Broad pale-pink Japanese cherry blossom tree"
+    },
+    "cherryBlossomWinter": {
+      "group": "scene",
+      "category": "trees",
+      "file": "scene/cherryBlossomWinter.webp",
+      "description": "Broad pale-pink Japanese cherry blossom tree in winter"
+    },
+    "strawberryYoung": {
+      "group": "scene",
+      "category": "foliage",
+      "file": "scene/strawberryYoung.webp",
+      "description": "Low strawberry plant, flowering growth stage; bottom anchored"
+    },
+    "strawberryWinter": {
+      "group": "scene",
+      "category": "foliage",
+      "file": "scene/strawberryWinter.webp",
+      "description": "Low strawberry plant, dormant winter stage; bottom anchored"
+    },
+    "ui-clock-frame": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/clock-frame.png",
+      "description": "Painted sunburst rim over recolorable morning/day/evening/night sectors and one moving hand.",
+      "builtin": false
+    },
+    "ui-night-fair-card": {
+      "group": "ui",
+      "category": "interface",
+      "file": "ui/night-fair-card.svg",
+      "description": "Night Fair upgrade card: 240x360 edge-safe frame with a quiet dark center for live perk text, icon and buttons. Theme the border and materials to the style; no baked-in text. Rendered as a nine-slice with 24px corners.",
+      "builtin": false
+    },
+    "rat-army": {
+      "group": "event",
+      "category": "rat-city",
+      "file": "rat-city/army.webp",
+      "description": "Rat City troops and rat workers: 6x4 grid (grunt, slinger, brute, worker); frames 1-4 walk, 5-6 attack; faces right, feet on each frame bottom"
+    },
+    "rat-heroes": {
+      "group": "event",
+      "category": "rat-city",
+      "file": "rat-city/heroes.webp",
+      "description": "Rat City mercenaries: 6x3 grid (pikeman, archer, knight); frames 1-4 walk, 5-6 attack; faces right, feet on each frame bottom"
+    },
+    "rat-king": {
+      "group": "event",
+      "category": "rat-city",
+      "file": "rat-city/king.webp",
+      "description": "Rat King: 6x1 strip; frames 1-4 walk carrying his banner, 5-6 roar; faces right"
+    },
+    "rat-banner": {
+      "group": "event",
+      "category": "rat-city",
+      "file": "rat-city/banner.webp",
+      "description": "Rat King war banner: 2 flapping frames, pole foot on frame bottom"
+    },
+    "rat-trash": {
+      "group": "event",
+      "category": "rat-city",
+      "file": "rat-city/trash.webp",
+      "description": "Rat City litter: 8x2 grid; row 1 small rubbish props, row 2 starts with rubble heaps"
+    }
+  }
+}
