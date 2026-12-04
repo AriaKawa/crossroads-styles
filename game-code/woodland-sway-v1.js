@@ -1,3 +1,19 @@
+export const daylightShadow = .86;
+
+// Keep the mockup's blue-green reflected light below the warm, sunlit leaves.
+export function lightSummerCrown(pixels, exposure) {
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (!pixels[i + 3]) continue;
+    const red = pixels[i], green = pixels[i + 1], blue = pixels[i + 2];
+    const luminance = .25 * red + .65 * green + .10 * blue;
+    const shade = Math.max(0, Math.min(1, (180 - luminance) / 140));
+    const foliage = green >= red * .91;
+    pixels[i] = red * (.60 + .40 * exposure) * (1 - shade * (foliage ? .43 : .15));
+    pixels[i + 1] = green * (.69 + .31 * exposure) * (1 - shade * .24);
+    pixels[i + 2] = blue * (.87 + .13 * exposure) + (foliage ? 11 * shade : 0);
+  }
+}
+
 // Pixel V2 uses the same six-second motion on woodland and village trees.
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const framesPerCycle = 72;
@@ -156,7 +172,7 @@ export function drawWoodland(ctx, forest, view, left, top, chunkSize, frame, lig
   }
   const {bands}=visible;
   if (!bands.length) return;
-  const sunlight=Math.round(Math.min(1,light/.69)*12)/12;
+  const sunlight=Math.round(Math.min(1,light/daylightShadow)*12)/12;
   if(visible.frame!==frame || visible.light!==sunlight){
     visible.paint.clearRect(0,0,view.w,view.h);
     for(const band of bands)drawBand(visible.paint,band,frame,sunlight,forest.season,spriteFor);
@@ -196,7 +212,7 @@ export function drawForestBackdrop(ctx,forest,view,left,top,chunkSize,frame,ligh
       const crowns = foreground ?? paint;
       drawDeer(crowns,forest,view,left,top,time,true);
       for(const {ch,sx,sy} of chunks)crowns.drawImage(ch.canopy,sx,sy,size+.5,size+.5);
-      crowns.globalAlpha=Math.min(1,light.intensity/.69);
+      crowns.globalAlpha=Math.min(1,light.intensity/daylightShadow);
       for(const {ch,sx,sy} of chunks)if(ch.litCanopy)crowns.drawImage(ch.litCanopy,sx,sy,size+.5,size+.5);
       crowns.globalAlpha=1;
     }
