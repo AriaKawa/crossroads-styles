@@ -1,5 +1,5 @@
 import {drawFlyover} from "./forest-wildlife.js?v=woodland-scale-3";
-import {createStream, riverReady} from "./woodland-stream.js?v=1";
+import {createStream, riverReady} from "./woodland-stream.js?v=2";
 import {siegeSprite} from "./rat-battlefield.js?v=stone-banks-1";
 
 import {crossingReady, paintBattleCrossing, riverCenter} from "./siege-crossing.js?v=stone-2";

@@ -5,7 +5,7 @@ const seasons = ["Spring","Summer","Autumn","Winter"];
 let atlas, pending;
 
 export const riverReady = () => Boolean(atlas);
-export function loadRiverArt() {
+function loadRiverArt() {
   return pending ??= (async () => {
     const image = new Image();
     image.src = source;
@@ -139,13 +139,14 @@ function drawCurrent(ctx, view, roadY, time, centerAt, season) {
 }
 
 export function createStream(centerAt, spriteFor) {
+  loadRiverArt().catch(error => console.warn("Using the base stream artwork",error));
   let key, raster;
   return {
     paint(ctx, view, season, roadY) {
       const density = ctx.getTransform().a;
       const next = [view.s,view.bx,view.by,view.h,density,season,riverReady()].join("/");
-      const stone = spriteFor(season,"stone",0,2);
-      const fern = spriteFor(season,"fern",0,2);
+      const stone = spriteFor?.(season,"stone",0,2);
+      const fern = spriteFor?.(season,"fern",0,2);
       if (next !== key || raster.stone !== stone || raster.fern !== fern) {
         raster = paintBed(view,density,season,centerAt,roadY,stone,fern);
         key = next;
