@@ -38,7 +38,8 @@ function noise(id) {
 
 // Use the Tycoon world and its normal canopy, wildlife and shadow passes on a two-city map.
 // Composite at a steady resolution so the cinematic camera can zoom without rebuilding the forest.
-export function createBattlefield(buildWorld, drawWorld, releaseChunk) {
+export function createBattlefield(buildWorld, drawWorld, releaseChunk, drawWoodlandShadows) {
+  let foreground, origin, sunlight;
   let world, canvas, layer, stamp, lastSeason, lastRoad, lastGrass, lastMatch;
   function releaseWorld() {
     if (world) for (const chunk of world.chunks.values()) releaseChunk(chunk);
@@ -56,25 +57,36 @@ export function createBattlefield(buildWorld, drawWorld, releaseChunk) {
     if (!canvas) {
       canvas = document.createElement("canvas");
       layer = canvas.getContext("2d", {alpha:false});
+      foreground = document.createElement("canvas").getContext("2d");
     }
     const density = Math.min(1.5, window.devicePixelRatio || 1);
     const width = Math.round(view.w * density), height = Math.round(view.h * density);
     if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width; canvas.height = height; stamp = undefined;
+      canvas.width = foreground.canvas.width = width;
+      canvas.height = foreground.canvas.height = height;
+      stamp = undefined;
     }
     const key = [view.bx,view.by,view.s,reduced ? -1 : Math.floor(time/83),
       Math.round(light.intensity*24),Math.round(light.length*24)].join("/");
     if (stamp !== key || match !== lastMatch) {
       layer.setTransform(density,0,0,density,0,0);
+      foreground.setTransform(density,0,0,density,0,0);
+      foreground.imageSmoothingEnabled = false;
+      world.foreground = foreground;
+      origin = view; sunlight = light;
       drawWorld(layer,world,view,0,time,reduced ? 0 : 1,light);
       stamp = key; lastMatch = match;
     }
     ctx.drawImage(canvas,0,0,view.w,view.h);
   }
+  // Called inside the plot clip after roads and before its buildings and workers.
+  paint.shadows = ctx => drawWoodlandShadows(ctx, world, origin, 0, sunlight);
+  paint.crowns = ctx => ctx.drawImage(foreground.canvas, 0, 0, origin.w, origin.h);
   paint.release = () => {
     releaseWorld();
     if (canvas) { canvas.width = 0; canvas.height = 0; }
-    layer = canvas = lastMatch = lastGrass = stamp = undefined;
+    if (foreground) { foreground.canvas.width = 0; foreground.canvas.height = 0; }
+    foreground = origin = sunlight = layer = canvas = lastMatch = lastGrass = stamp = undefined;
   };
   return paint;
 }
