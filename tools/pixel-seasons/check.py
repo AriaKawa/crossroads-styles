@@ -31,11 +31,23 @@ assert all(records[k]["Summer"] == "base" for k in records)
 extras = json.loads((root/"additions/manifest.json").read_text())["seasons"]
 sides = [key for key in slots if key.endswith(("_E","_W"))]
 assert len(sides) == 54
+# The independently authored market and chimney-free cottage silhouettes.
+authored_alpha = {
+    "market_W": "3cda58c90621bba8374323c86208eba92b235b938d6bca872980dcd5c3b0f89b",
+    "market_E": "29673fa1e8863416a0ffa2fcbad0ed507fba398e025d625d7701936e15998964",
+    "cottage_W": "01a626f8b54b2f18cb0fa0aa071a2a1a719d9eff9af4ae60e9d5be9d7a23d5ff",
+    "cottage_E": "d2689aec2b9587cbf75836ace66d73d48922d957d9c1cf8d995218086bcb1e63",
+    "cottage2_W": "11d805db8ece518219e50aad3851fce2cb3264b71f73914ecd24cc922c708072",
+    "cottage2_E": "bce67cd49510bf6716108c6f9732291b910854ac276fb75456c7ddf4eaf6f0fb",
+}
 for key in sides:
     template = Image.open(root.parent/"assets/directions-v2/current"/(key+".webp")).convert("RGBA")
     shape = template.crop(template.getbbox()).getchannel("A")
     original = base[key].crop(base[key].getbbox()).getchannel("A")
-    assert shape.resize(original.size,Image.Resampling.NEAREST).tobytes() == original.tobytes(), key
+    if key in authored_alpha:
+        assert hashlib.sha256(base[key].getchannel("A").tobytes()).hexdigest() == authored_alpha[key], key
+    else:
+        assert shape.resize(original.size,Image.Resampling.NEAREST).tobytes() == original.tobytes(), key
     assert all(key not in extras[season] for season in seasons), key
 for season in seasons:
     counts = Counter()

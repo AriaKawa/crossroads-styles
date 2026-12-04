@@ -33,6 +33,11 @@ def elevation(key, direction, front, target):
 if __name__ == "__main__":
     for side in sorted(SHAPES.glob("*_E.webp")):
         key = side.stem[:-2]
+        # These hand-finished orthographic sides are now source artwork.
+        if key in {"cottage","cottage2","market","farm","farm2","farm3","fisher",
+                   "gatherer","gatherer2","gatherer3","wolves","wolves2","wolves3",
+                   "roadwright","cookhouse"}:
+            continue
         front = Image.open(ROOT / "scene" / (key+".png")).convert("RGBA")
         for direction in ["W","E"]:
             target = ROOT / "scene" / f"{key}_{direction}.png"
