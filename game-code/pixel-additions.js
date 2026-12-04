@@ -10,11 +10,11 @@ let sheets;
 
 export function loadAdditions() {
   return loading ??= (async () => {
-    const response = await fetch(new URL("manifest.json?v=woodcraft-3", root));
+    const response = await fetch(new URL("manifest.json?v=original-workers-1", root));
     if (!response.ok) throw Error("Pixel V2 variations could not load");
     const [manifest, images] = await Promise.all([response.json(), Promise.all(seasonNames.map(async season => {
       const image = new Image();
-      image.src = new URL(season.toLowerCase() + ".png?v=woodcraft-3", root);
+      image.src = new URL(season.toLowerCase() + ".png?v=original-workers-1", root);
       await image.decode();
       return [season, image];
     }))]);
