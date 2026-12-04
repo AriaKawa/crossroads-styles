@@ -1,3 +1,5 @@
+import { mountTroopPicker } from './troop-picker.js';
+
 // Both the direct event URL and the mode picker mount into this overlay.
 const overlay = document.querySelector('#overlay');
 let mounted;
@@ -8,20 +10,17 @@ function upgrade(game, signal) {
   const action = name => find('[data-rat="' + name + '"]');
   const field = find('.rat-field');
   const pause = action('pause');
-  const standDown = action('stand-down');
   const hold = action('hold');
   const sell = action('sell');
-  const recruits = [...game.querySelectorAll('[data-rat^="order-"]')];
   const queue = [...game.querySelectorAll('.rat-queue > div')];
   const sides = [...game.querySelectorAll('.rat-side')];
-  if (!field || !pause || !standDown || !hold || !sell || recruits.length !== 3 || queue.length !== 2 || sides.length !== 2) return;
+  if (!field || !pause || !hold || !sell || queue.length !== 2 || sides.length !== 2) return;
   const timer = find('[data-status]');
   const ports = {
-    field, timer, pause, exit: action('leave'), stop: standDown, hold, next: queue[1],
+    field, timer, pause, exit: action('leave'), hold, next: queue[1],
     rotate: action('rotate'), drop: action('drop'), sell,
     left: action('left'), right: action('right'), down: action('down'),
-    rat: sides[0], player: sides[1], strength: find('[data-strength]'),
-    order: find('[data-order]'), funding: find('[data-funding]'),
+    rat: sides[0], player: sides[1],
     bridge: find('[data-bridge]'), tollRule: find('[data-bridge-rule]'),
     sent: find('[data-sent]'), tolls: find('[data-tolls]'), hint: find('[data-build-hint]'),
   };
@@ -45,11 +44,7 @@ function upgrade(game, signal) {
       </section>
     </aside>
     <aside class="rch-right" aria-label="Recruitment and construction">
-      <section class="rch-orders rch-paper">
-        <div class="rch-line"><h2>Barracks</h2>${port('strength')}</div>
-        <div class="rch-units" role="group" aria-label="Choose an automatic recruitment order"></div>
-        <div class="rch-budget">${port('order')}${port('funding')}</div>
-      </section>
+      <section class="rch-orders rch-paper" aria-label="Troop recruitment"></section>
       <section class="rch-build rch-paper" aria-label="Construction">
         <div class="rch-queue">${port('hold')}${port('next')}</div>
         <div class="rch-moves">${port('rotate')}${port('drop')}</div>
@@ -59,25 +54,13 @@ function upgrade(game, signal) {
     </aside>
     <dialog class="rch-pause rch-paper" aria-labelledby="rch-pause-title">
       <h2 id="rch-pause-title">Paused</h2>
-      <p>Tap your plot to aim, then rotate or drop. Select a mercenary to keep recruiting. Select the same portrait again to stop.</p>
+      <p>Tap your plot to aim, then rotate or drop.</p>
       <label class="rch-pref"><input type="checkbox" data-movement> Show movement arrows</label>
-      <div class="rch-dialog-actions"><button type="button" data-resume autofocus>Resume</button>${port('stop')}${port('exit')}</div>
+      <div class="rch-dialog-actions"><button type="button" data-resume autofocus>Resume</button>${port('exit')}</div>
     </dialog>`;
   // Move the original bound controls and readouts so the game retains its input,
   // preview canvases, affordability updates, pause state, and screen-reader cues.
   for (const slot of template.content.querySelectorAll('[data-port]')) slot.replaceWith(ports[slot.dataset.port]);
-  const unitGroup = template.content.querySelector('.rch-units');
-  recruits.forEach((button, i) => {
-    const name = button.querySelector('strong').textContent;
-    const cost = button.querySelector('b').textContent;
-    const role = button.querySelector('small').textContent;
-    button.title = name + ' · ' + role + ' · ' + (i+1) + ' to select or stop';
-    button.setAttribute('aria-label', name + ', ' + cost + '. ' + role + '. Select again to stop.');
-    button.innerHTML = `<i class="rch-portrait" aria-hidden="true"></i><span class="rch-unit-copy"><strong></strong><span class="rch-price"></span></span><i class="rch-pick" aria-hidden="true">✓</i>`;
-    button.querySelector('strong').textContent = name;
-    button.querySelector('.rch-price').textContent = cost;
-    unitGroup.append(button);
-  });
   hold.replaceChildren(...queue[0].childNodes);
   hold.querySelector('span').textContent = 'Hold';
   hold.title = 'Hold or swap the current piece';
@@ -114,23 +97,7 @@ function upgrade(game, signal) {
   },{signal});
   syncPause();
 
-  // Route a repeated order through the game's existing stand-down action.
-  const clearActive = button => {
-    if (!button || button.disabled || button.getAttribute('aria-pressed') !== 'true') return false;
-    standDown.click();
-    return true;
-  };
-  unitGroup.addEventListener('click', event => {
-    if (clearActive(event.target.closest('button'))) event.stopPropagation();
-  },{signal});
-  document.addEventListener('keydown', event => {
-    if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
-    const digit = /^Digit([1-3])$/.exec(event.code);
-    if (digit && clearActive(recruits[Number(digit[1])-1])) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-  },{capture:true,signal});
+  mountTroopPicker(find('.rch-orders'), game, signal);
 }
 
 function mount() {

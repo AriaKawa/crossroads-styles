@@ -8,4 +8,4 @@ Built output only; source lives elsewhere.
 
 ## RAT CITY
 
-Build your city on the right and spend its gold on a standing mercenary order. Fight across the toll bridge and bring down the Rat King’s banner. [Play RAT CITY](https://ariakawa.github.io/crossroads-styles/rat-city/)
+Build your city on the right. Tap the troop portrait to hire in Manual, slide to Auto to keep hiring your selected troop, or let Mega Auto choose when to spend and when to save. Fight across the toll bridge and bring down the Rat King’s banner. [Play RAT CITY](https://ariakawa.github.io/crossroads-styles/rat-city/)

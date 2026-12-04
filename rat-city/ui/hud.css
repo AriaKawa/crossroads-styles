@@ -1,3 +1,4 @@
+@import url("./troops.css");
 /* RAT CITY uses the woodland paper, oiled-timber controls, and type from Tycoon. */
 body[data-screen="rat-city"] #app #overlay {display:block;padding:0;overflow:auto;background:#1c3025;backdrop-filter:none}
 #app #overlay .rat-game.rat-tycoon {
@@ -47,26 +48,11 @@ body[data-screen="rat-city"] #app #overlay {display:block;padding:0;overflow:aut
 #app #overlay .rat-tycoon [data-keep=player]::-webkit-meter-optimum-value {background:#a2c888}
 #app #overlay .rat-tycoon [data-keep=rat]::-moz-meter-bar {background:#d18d74}
 #app #overlay .rat-tycoon [data-keep=player]::-moz-meter-bar {background:#a2c888}
-.rch-line [data-strength],.rch-line [data-bridge] {font-size:11px;color:var(--muted);white-space:nowrap}
+.rch-line [data-bridge] {font-size:11px;color:var(--muted);white-space:nowrap}
 .rch-line [data-bridge][data-side=rat] {color:#f4b69a}.rch-line [data-bridge][data-side=player] {color:#d1e6ae}
-.rch-bridge p,.rch-budget p,.rch-build p {margin:8px 0;color:var(--muted);font-size:13px;line-height:1.35}
+.rch-bridge p,.rch-build p {margin:8px 0;color:var(--muted);font-size:13px;line-height:1.35}
 .rch-totals {display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding-top:7px;font-size:11px;color:var(--muted)}
 .rch-totals b {color:var(--gold)}
-.rch-units {display:grid;gap:3px;margin-top:9px}
-#app #overlay .rat-tycoon .rch-units button {display:grid;grid-template-columns:54px minmax(0,1fr) 15px;align-items:center;gap:8px;
-  width:100%;padding:3px 7px 0 3px;text-align:left;min-height:54px;background:linear-gradient(90deg,#8eaa7c17,transparent);border-color:transparent}
-#app #overlay .rat-tycoon .rch-units button:hover:enabled {background-color:#cde4b518}
-#app #overlay .rat-tycoon .rch-units button[aria-pressed=true] {background:linear-gradient(90deg,#bba26f49,#9cb48a18);border-color:#ddbc7d;box-shadow:none}
-.rch-portrait {display:block;width:100%;aspect-ratio:1;background-image:url("./mercenaries.webp");background-size:300% 100%;background-repeat:no-repeat;align-self:end}
-[data-rat=order-guard] .rch-portrait {background-position:50% 0}[data-rat=order-sling] .rch-portrait {background-position:100% 0}
-.rch-unit-copy {display:grid;gap:3px}.rch-unit-copy strong {font:750 16px/1.1 Figtree,system-ui,sans-serif}
-.rch-price {font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}
-.rch-pick {visibility:hidden;color:var(--gold);font:800 14px/1 Figtree,sans-serif}
-[aria-pressed=true] .rch-pick {visibility:visible}
-.rch-budget {margin-top:9px;border-top:1px solid var(--line);padding-top:7px}
-#app #overlay .rat-tycoon .rch-budget p {margin:0 0 6px;font-size:12px;color:var(--muted)}
-.rch-budget progress {display:block;appearance:none;border:0;border-radius:4px;width:100%;height:4px;background:#14251c;overflow:hidden}
-.rch-budget progress::-webkit-progress-bar {background:#14251c}.rch-budget progress::-webkit-progress-value {background:#dfb982}.rch-budget progress::-moz-progress-bar {background:#dfb982}
 .rch-queue {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 #app #overlay .rat-tycoon .rch-queue>* {display:grid;align-content:start;grid-template-rows:auto 42px auto;justify-items:center;gap:2px;padding:5px 3px;color:var(--ink);border-radius:5px;min-width:0;text-align:center}
 #app #overlay .rat-tycoon .rch-queue button {background:var(--wood);box-shadow:inset 0 -2px #18281d60}
@@ -93,7 +79,6 @@ body[data-screen="rat-city"] #app #overlay {display:block;padding:0;overflow:aut
 .rch-pause::backdrop {background:#12271dc2}.rch-pause p {color:var(--muted);line-height:1.45}
 .rch-pref {display:flex;align-items:center;gap:7px;padding:8px 0;cursor:pointer}.rch-pref input {accent-color:#b6ce9a;width:18px;height:18px}
 .rch-dialog-actions {flex-wrap:wrap}.rch-dialog-actions button {flex:1 1 auto}
-#app #overlay .rat-tycoon .rch-dialog-actions [data-rat=stand-down]:disabled {display:none}
 #app #overlay .rat-tycoon [hidden] {display:none!important}
 
 @media (max-width:1149px), (max-aspect-ratio:3/2), (max-height:550px) {
@@ -120,18 +105,9 @@ body[data-screen="rat-city"] #app #overlay {display:block;padding:0;overflow:aut
     padding:3px max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
   .rch-right {display:contents}.rch-orders {grid-area:orders;padding:6px 8px}.rch-build {grid-area:build;padding:6px}
   #app #overlay .rat-tycoon .rch-line h2 {font-size:17px}
-  .rch-line [data-strength] {font-size:10px}
   .rch-brand {padding:3px 8px}.rch-tools [data-status] {font-size:12px}
   #app #overlay .rat-tycoon [data-rat=pause] {min-height:32px}
   .rch-scores {padding:5px 8px}
-  .rch-units {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px;gap:4px}
-  #app #overlay .rat-tycoon .rch-units button {position:relative;display:flex;justify-content:center;gap:4px;align-items:center;padding:3px 2px;min-height:45px}
-  .rch-portrait {width:clamp(23px,8.5vw,42px);align-self:center;flex-shrink:0}
-  .rch-unit-copy {gap:2px}.rch-unit-copy strong {font-size:clamp(11px,3.05vw,14px)}.rch-price {font-size:11px}
-  .rch-pick {position:absolute;bottom:2px;left:2px;display:grid;place-items:center;width:13px;height:13px;border-radius:50%;background:#27392c;color:#ffe2aa;font-size:9px}
-  .rch-budget {display:flex;align-items:center;gap:8px;margin-top:4px;padding-top:4px}
-  #app #overlay .rat-tycoon .rch-budget p {margin:0;font-size:11px;white-space:nowrap}
-  .rch-budget progress {min-width:16px;flex:1}
   .rch-build {display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:5px}
   .rch-queue,.rch-moves {margin:0;gap:4px}
   #app #overlay .rat-tycoon .rch-queue>* {display:grid;grid-template-columns:minmax(18px,32%) minmax(0,1fr);grid-template-rows:1fr 1fr;text-align:left;justify-items:start;align-items:center;gap:0 2px;padding:3px 2px}
@@ -149,10 +125,8 @@ body[data-screen="rat-city"] #app #overlay {display:block;padding:0;overflow:aut
   #app #overlay .rat-tycoon.rat-game {min-height:290px;grid-template-columns:minmax(0,1fr) clamp(165px,27vw,225px);grid-template-rows:auto auto minmax(150px,1fr) auto;padding:3px;gap:3px;grid-template-areas:"title right" "scores right" "map right" "bridge right"}
   .rch-left {display:contents}.rch-right {position:static;grid-area:right;overflow:auto;align-self:start;width:auto;max-height:100%;gap:4px}
   #app #overlay .rat-tycoon .rat-field {position:relative;grid-area:map}.rch-paper {padding:5px 7px}
-  #app #overlay .rat-tycoon .rch-units button {grid-template-columns:31px minmax(0,1fr) 12px;min-height:35px}
   .rch-queue canvas {height:28px}.rch-queue>* {grid-template-rows:auto 28px auto!important}
-  .rch-unit-copy {display:flex;align-items:baseline;justify-content:space-between}.rch-unit-copy strong {font-size:13px}
 }
-@media (prefers-reduced-motion:no-preference) { .rch-units button,.rch-moves button {transition:background-color .12s,border-color .12s} }
+@media (prefers-reduced-motion:no-preference) { .rch-moves button {transition:background-color .12s,border-color .12s} }
 
 #app #overlay .rat-tycoon .rch-build:has([data-rat=sell]:enabled) [data-build-hint] {display:none}
