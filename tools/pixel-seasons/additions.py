@@ -23,10 +23,6 @@ OPENINGS = {
 def crop_visible(im):
     return im.crop(im.getbbox())
 
-def same_art(a,b):
-    a,b=crop_visible(a),crop_visible(b)
-    return a.size==b.size and a.tobytes()==b.tobytes()
-
 def sprite_at(src, target, box=None):
     out=Image.new("RGBA",target.size)
     x,y,r,b=box or target.getbbox()
@@ -85,23 +81,6 @@ def back(view,key):
     tile.paste(patch,(x,y));tile.putalpha(alpha)
     return sprite_at(ImageOps.mirror(tile),view)
 
-def flank(view,target,mirrored):
-    art=crop_visible(view)
-    w,h=art.size
-    # Project the original gable forward and give its opposite eave depth.
-    # The roof ridge, awning, and equipment belong to this V2 building and tier.
-    depth=max(2,round(w*.21))
-    facade=art.resize((w-depth,h),NEAREST)
-    angled=Image.new("RGBA",(w,h+max(1,depth//4)))
-    for step in range(depth,0,-1):
-        height=round(step/4)
-        layer=np.array(facade)
-        layer[:,:,:3]=(layer[:,:,:3]*(.74+.10*(step/depth))).astype(np.uint8)
-        angled.alpha_composite(Image.fromarray(layer),(step,depth//4-height+1))
-    angled.alpha_composite(facade,(0,depth//4))
-    visible=crop_visible(angled)
-    return sprite_at(ImageOps.mirror(visible) if mirrored else visible,target)
-
 def woodland(sources,kind,variant,season):
     index=([1,3] if kind=="birch" else [2,6])[variant]
     if season=="Winter":index=([1,3] if kind=="birch" else [5,7])[variant]
@@ -143,23 +122,13 @@ def season_art(season):
 
 def make():
     OUT.mkdir(exist_ok=True)
-    base=season_art("Summer");coords={}
+    coords={}
     buildings=[key[:-2] for key in BASE["slots"] if key.endswith("_N")]
     for season in BASE["seasons"]:
         get=season_art(season);parts={}
         for k in buildings:
             front=get(k)
             parts[k+"_N"]=back(front,k)
-            # Keep every already-distinct side. Repair the repeated side from its
-            # counterpart, and the tier-three den from the correct tier-three art.
-            left,right=k+"_W",k+"_E"
-            if same_art(base(left),base(k)):
-                parts[left]=flank(front,get(left),False)
-            if same_art(base(left),base(right)) or k=="wolves3":
-                if left in parts or k=="wolves3":
-                    parts[right]=flank(front,get(right),True)
-                else:
-                    parts[right]=sprite_at(ImageOps.mirror(crop_visible(get(left))),get(right))
         atlas=get("forest-canopies")
         for species in ("birch","willow"):
             for i in (0,1):parts[f"woodland-{species}-{i}"]=woodland(atlas,species,i,season)

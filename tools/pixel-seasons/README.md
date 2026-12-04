@@ -17,4 +17,6 @@ The check compares the catalog revision and exact slot set, resolves aliases, de
 
 The [additional view catalog](../../hibit-art/additions/manifest.json) names just the supplemental rectangles for each season. The renderer resolves a requested frame here first, then in the base seasonal catalog. It also lists the five Rat City event sheets and V2's keep, with their current game paths for every season. The four atlas images are built from V2's own painted pixels. The front buildings, original woodland atlas, and grass textures are the source artwork.
 
+To rebuild the 54 left and right building profiles, run `python tools/pixel-seasons/cardinal.py` before building the base season sheets. This fits the authored cardinal silhouettes in `assets/directions-v2/current` to the V2 sprite anchors and maps their materials to the corresponding V2 tier palette.
+
 After building the base season sheets, run `python tools/pixel-seasons/additions.py`. To check the result, serve the repository root with `python -m http.server 8183` and run `node tools/pixel-seasons/check-additions.cjs` with Playwright and Chromium installed. The test compares the woodland layout and seeded gameplay with the pre-addition V2 revision and checks seasonal views and herd sizes in the renderer.

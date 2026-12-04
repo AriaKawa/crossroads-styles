@@ -26,6 +26,17 @@ for key, rec in records.items():
     assert all(name in rec for name in seasons), key
 assert all(records[k]["Summer"] == "base" for k in records)
 
+# A second visible wall can pass a uniqueness test. Verify both side silhouettes
+# against the authored flat elevations and ensure supplemental art cannot mask them.
+extras = json.loads((root/"additions/manifest.json").read_text())["seasons"]
+sides = [key for key in slots if key.endswith(("_E","_W"))]
+assert len(sides) == 54
+for key in sides:
+    template = Image.open(root.parent/"assets/directions-v2/current"/(key+".webp")).convert("RGBA")
+    shape = template.crop(template.getbbox()).getchannel("A")
+    original = base[key].crop(base[key].getbbox()).getchannel("A")
+    assert shape.resize(original.size,Image.Resampling.NEAREST).tobytes() == original.tobytes(), key
+    assert all(key not in extras[season] for season in seasons), key
 for season in seasons:
     counts = Counter()
     rects = set()
