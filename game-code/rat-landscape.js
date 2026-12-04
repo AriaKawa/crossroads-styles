@@ -1,6 +1,8 @@
 import {drawFlyover} from "./forest-wildlife.js?v=woodland-scale-3";
 import {paintRiver, siegeSprite} from "./rat-battlefield.js?v=1";
 
+import {crossingReady, paintBattleCrossing} from "./siege-crossing.js?v=1";
+
 // Keep the bridge aligned with the river while the outer sections reach both strongholds.
 export function roadProjection(view, posts) {
   const middle = view.bx + 11.5 * view.s;
@@ -25,9 +27,10 @@ function fieldLayout(road) {
   return {
     plotX: index => 13 * index,
     reserve: (x, y) => Math.abs(y - road) < 1.7 || Math.abs(x - riverCenter(y, road)) < 1.17,
-    paintWater(ctx, view) {
+    paintWater(ctx, view, season) {
       const center = y => view.bx + riverCenter((y - view.by) / view.s, road) * view.s;
       paintRiver(ctx, view.h, view.s, center, noise);
+      paintBattleCrossing(ctx, view, view.by + road * view.s, season);
     }
   };
 }
@@ -40,7 +43,7 @@ function noise(id) {
 // Composite at a steady resolution so the cinematic camera can zoom without rebuilding the forest.
 export function createBattlefield(buildWorld, drawWorld, releaseChunk, drawWoodlandShadows) {
   let foreground, origin, sunlight;
-  let world, canvas, layer, stamp, lastSeason, lastRoad, lastGrass, lastMatch;
+  let world, canvas, layer, stamp, lastSeason, lastRoad, lastGrass, lastCrossing, lastMatch;
   function releaseWorld() {
     if (world) for (const chunk of world.chunks.values()) releaseChunk(chunk);
     world = undefined;
@@ -53,6 +56,11 @@ export function createBattlefield(buildWorld, drawWorld, releaseChunk, drawWoodl
       world = buildWorld(1, season, true, layout);
       world.paintWater = layout.paintWater;
       lastSeason = season; lastRoad = road; lastGrass = grass; stamp = undefined;
+    }
+    const ready = crossingReady();
+    if (ready !== lastCrossing) {
+      lastCrossing = ready;
+      world.floorKey = stamp = undefined;
     }
     if (!canvas) {
       canvas = document.createElement("canvas");
@@ -86,7 +94,7 @@ export function createBattlefield(buildWorld, drawWorld, releaseChunk, drawWoodl
     releaseWorld();
     if (canvas) { canvas.width = 0; canvas.height = 0; }
     if (foreground) { foreground.canvas.width = 0; foreground.canvas.height = 0; }
-    foreground = origin = sunlight = layer = canvas = lastMatch = lastGrass = stamp = undefined;
+    foreground = origin = sunlight = layer = canvas = lastMatch = lastGrass = lastCrossing = stamp = undefined;
   };
   return paint;
 }
