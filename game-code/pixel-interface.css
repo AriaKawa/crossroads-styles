@@ -395,6 +395,48 @@ html[data-look=hibit] #app #overlay .tree button.selected .node-name {
   background:#24352cef;color:#ffe1a6;font:650 10px/1.1 Figtree,sans-serif;z-index:1;pointer-events:none;
 }
 
-html[data-look=hibit] body[data-screen=fair] #overlay .sheet {
-  --ui-button-image:var(--asset-ui-walnut-grain),linear-gradient(180deg,#ffffff0e,transparent 45%,#24170d50);
+/* The regular Tycoon carved wood box, sliced at the same 10% as its HUD. */
+html[data-look=hibit] #app #overlay .compact-fair {
+  width:min(630px,100%); max-height:100%; overflow:auto; box-sizing:border-box;
+  padding:4px; border:0; background:none; box-shadow:none; text-align:left;
+  display:grid; gap:7px; color:#fff0d4; font-family:Figtree,system-ui,sans-serif;
+}
+.compact-fair .fair-time {display:flex;align-items:center;justify-content:space-between;
+  padding:0 3px 1px 5px; font-size:14px;font-weight:700;color:#f5dfb5;text-shadow:0 1px 3px #17100d}
+.compact-fair .fair-time span {background:#211912dd;border-radius:4px;padding:4px 9px}
+.compact-fair .fair-row {
+  box-sizing:border-box;display:grid;grid-template-columns:48px minmax(0,1fr) auto;
+  gap:15px;align-items:center;min-height:89px;padding:3px 6px;
+  border:14px solid transparent;border-image:url("../assets/packs/minimal/ui/carved-panel.png") 10% fill / 14px stretch;
+  image-rendering:pixelated;filter:drop-shadow(0 3px 2px #140e0bbc);
+}
+.compact-fair .perk-picture {display:grid;place-items:center;width:48px}
+.compact-fair .perk-pixels {display:block;--size:48px;width:var(--size);height:var(--size);
+  background:url("../hibit-art/interface/fair-perks.png") no-repeat;
+  background-size:calc(15 * var(--size)) var(--size);
+  background-position:calc(-1 * var(--cell) * var(--size)) 0;image-rendering:pixelated}
+.compact-fair .perk-copy h3 {margin:0 0 3px;font:700 21px/1.18 Fraunces,Georgia,serif;color:#fff1d0}
+.compact-fair .perk-copy p {margin:0;font-size:14px;line-height:1.4;color:#e0d1ba}
+.compact-fair .perk-controls {display:flex;align-items:center;gap:4px}
+html[data-look=hibit] #app #overlay .compact-fair button {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;
+  padding:3px 8px;color:#ffda8d;background:transparent;border:1px solid transparent;border-radius:4px;
+  font:750 16px/1 Figtree,system-ui,sans-serif;cursor:pointer
+}
+html[data-look=hibit] #app #overlay .compact-fair .fair-next {width:42px;background:#271c17e8;border-color:#936b43;font-size:22px}
+html[data-look=hibit] #app #overlay .compact-fair .perk-reroll {width:42px;color:#e2c49c}
+.compact-fair .perk-controls .art-icon {width:17px;height:17px}
+html[data-look=hibit] #app #overlay .compact-fair button:is(:hover,:focus-visible):enabled {background-color:#704c31;color:#fff3cf}
+.compact-fair button:focus-visible {outline:2px solid #ffdb96;outline-offset:1px}
+html[data-look=hibit] #app #overlay .compact-fair button:disabled {opacity:.53;cursor:default}
+.compact-fair .bought .perk-picture {opacity:.62}
+.compact-fair .fair-empty {text-align:center;color:#fff2d7}
+@media(max-width:560px){
+  html[data-look=hibit] #app #overlay:has(.compact-fair) {padding:10px}
+  .compact-fair .fair-row {grid-template-columns:30px minmax(0,1fr) auto;gap:7px;padding:2px;min-height:85px;border-width:10px;border-image-width:10px}
+  .compact-fair .perk-picture {width:30px}.compact-fair .perk-pixels {--size:36px}
+  .compact-fair .perk-copy h3 {font-size:17px}.compact-fair .perk-copy p {font-size:12px}
+  .compact-fair .perk-controls {gap:0}
+  html[data-look=hibit] #app #overlay .compact-fair .perk-price {padding-inline:3px;font-size:14px}
+  html[data-look=hibit] #app #overlay .compact-fair .perk-reroll {width:34px}
 }

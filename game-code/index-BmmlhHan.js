@@ -1,3 +1,4 @@
+import {showFairRows} from "./fair-rows.js?v=1";
 import {paintRiver,paintPlot,bridgePosts,siegeSprite} from "./rat-battlefield.js?v=1";
 import {addPixelImpact,drawPixelImpact,ratFeedback} from "./pixel-feedback.js?v=1";
 import {loadAdditions,addition,additionUrl,mixedDeciduous,autumnFoliage} from "./pixel-additions.js?v=copper-woodland-1";
@@ -4160,7 +4161,18 @@ if(t.chunks.size>54)for(const[k,ch]of t.chunks)r-ch.used>1200&&(t.chunks.delete(
       </div>
       <p role="status" class="style-status" id="style-status">${Eo||(mn?"Preparing artwork · "+wc+"%":"")}</p>
       <div class="actions" style="margin-top:22px"><button class="btn primary" data-action="back">Done</button></div>
-    </div>`,Da()}let lo={due:0,seized:0};function Wd(){const e=we,t=e.fair,i=jd[e.season%4],n=t.offers.map((r,a)=>{const o=Aa.find(c=>c.id===r),s=lf(e,r),l=t.bought.includes(r);return`<div class="offer ${l?"bought":""}"><div class="glyph">${pt(o.icon)}</div><h3>${o.name}</h3><p>${o.text}</p>
+    </div>`,Da()}let lo={due:0,seized:0};function Wd(){const e=we,t=e.fair,i=jd[e.season%4];
+  if (Qe() === "hibit") {
+    const offers = t.offers.map((id, slot) => {
+      const perk = Aa.find(item => item.id === id);
+      const price = lf(e, id);
+      return {id, name:perk.name, effect:perk.text, glyph:perk.icon, price:nt(price),
+        bought:t.bought.includes(id), affordable:e.treasury >= price, reroll:Iy(e, slot)};
+    });
+    return showFairRows(at, {time:`Nightfall · ${Pt(e)}, Year ${Dr(e)}`,
+      next:cf(e) ? "Choose next year" : `Begin ${i}`, offers, icon:pt});
+  }
+  const n=t.offers.map((r,a)=>{const o=Aa.find(c=>c.id===r),s=lf(e,r),l=t.bought.includes(r);return`<div class="offer ${l?"bought":""}"><div class="glyph">${pt(o.icon)}</div><h3>${o.name}</h3><p>${o.text}</p>
       ${xt(e,r)?`<div class="owned">Owned ×${xt(e,r)}</div>`:""}
       <button class="btn ${l?"":"primary"}" data-action="buy" data-perk="${r}" ${l||e.treasury<s?"disabled":""}>${l?"Bought":`${pt("coin")} ${nt(s)}`}</button>
       <button class="btn" data-action="reroll" data-slot="${a}" ${Iy(e,a)?"":"disabled"}>${t.rerolls.includes(a)?"Reroll used":`${pt("restart")} Free reroll`}</button></div>`}).join("");at.innerHTML=`
@@ -4178,17 +4190,6 @@ if(t.chunks.size>54)for(const[k,ch]of t.chunks)r-ch.used>1200&&(t.chunks.delete(
         <div class="actions"><button class="btn primary" data-action="continue">${cf(e)?"Choose next year":`Begin ${i}`} →</button></div>
       </div>
     </div>`;
-  if (Qe() === "hibit") {
-    // Resolve the same UI slots as Tycoon within this sheet only. A builtin
-    // slot must clear the inherited V2 texture so the shared CSS can paint it.
-    const sheet = at.firstElementChild;
-    for (const slot of ty("ui")) {
-      const original = Ec(ul, "original2", slot);
-      if (original.hotspot) sheet.style.setProperty("--cursor-" + slot.slice("ui-cursor-".length) + "-hotspot", original.hotspot.join(" "));
-      sheet.style.setProperty("--asset-" + slot, "builtin" in original
-        ? "initial" : 'url("' + new URL(In("original2", slot), document.baseURI).href + '")');
-    }
-  }
 }function qC(){const e=we,t=Wy(e),i=e.treasury>=mo(e),n=dt(e.grid),r=n.filter(o=>o.tile.profession),a=r.filter(o=>_t(o).some(s=>e.grid[s.y]?.[s.x]?.road)).length;at.innerHTML=`
     <div class="sheet panel-sheet" style="max-width:540px;margin:auto">
       <div class="eyebrow">Year ${Dr(e)} complete</div><h2>Another year, a new beginning</h2>
