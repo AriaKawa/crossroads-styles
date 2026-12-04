@@ -234,10 +234,18 @@ html[data-look=hibit] #app #overlay .sheet :is(.btn.primary,.tab[aria-pressed=tr
 }
 html[data-look=hibit] #app #overlay .sheet button:disabled {opacity:.63;filter:saturate(.55)}
 html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .actions {align-items:stretch;width:min(260px,100%);gap:7px}
-html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .btn {
-  width:100%;padding:4px 14px 5px 8px;min-height:44px;gap:10px;font-size:16px;letter-spacing:0;
+html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .actions .btn {
+  width:100%;padding:4px 14px 5px 8px;min-height:44px;gap:10px;font-size:17px;letter-spacing:0;
+  background:none!important;box-shadow:none!important;color:var(--menu-paper)!important;
+  text-shadow:0 1px 2px #09170ed9,0 2px 5px #09170e80!important;
 }
-html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .btn.primary {font-size:19px}
+html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .actions .btn.primary {
+  font-size:21px;color:#ffdcaa!important;
+}
+html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .actions .btn:is(:hover,:focus-visible) {
+  color:#fff3d8!important;text-decoration:underline!important;text-underline-offset:.24em;
+}
+html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .actions .btn:focus-visible {outline:none!important}
 html[data-look=hibit] #app #overlay .title-sheet:not(.mode-sheet) .btn::before {
   content:"";position:static;width:37px;height:36px;flex:none;display:block;
   background:var(--menu-emblem) no-repeat center/contain;image-rendering:pixelated;
