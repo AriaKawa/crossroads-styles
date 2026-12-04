@@ -25,7 +25,11 @@ export function showFairRows(overlay, {time, next, offers, icon}) {
   }).join("");
   overlay.innerHTML = `<section class="sheet compact-fair" aria-label="Night Fair upgrades">
     <div class="fair-time"><span>${time}</span>
-      <button class="fair-next" type="button" data-action="continue" aria-label="${next}" title="${next}">→</button>
+      <button class="fair-next" type="button" data-action="continue" aria-label="${next}" title="${next}">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M1 8h11V6h-2V4H8V2h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H8v-2h2v-2h2v-2H1z"/>
+        </svg>
+      </button>
     </div>
     ${rows || '<p class="fair-empty">All upgrades owned.</p>'}
   </section>`;

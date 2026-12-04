@@ -1,4 +1,4 @@
-import {showFairRows} from "./fair-rows.js?v=1";
+import {showFairRows} from "./fair-rows.js?v=2";
 import {paintRiver,paintPlot,bridgePosts,siegeSprite} from "./rat-battlefield.js?v=1";
 import {addPixelImpact,drawPixelImpact,ratFeedback} from "./pixel-feedback.js?v=1";
 import {loadAdditions,addition,additionUrl,mixedDeciduous,autumnFoliage} from "./pixel-additions.js?v=copper-woodland-1";
