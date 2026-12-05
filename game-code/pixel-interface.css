@@ -451,7 +451,7 @@ html[data-look=hibit] #app #overlay .compact-fair button:disabled {opacity:.53;c
 /* Paint the frame on the box itself so it stays on every edge of a scrolling menu.
    --panel-art adds the village skyline to illustrated headers. */
 html[data-look=hibit][data-art-style=hibit] #app :is(.tip,.toast,.overview-bar,#sandbox-controls,.menu-account-bar),
-html[data-look=hibit] :is(.look-picker-sheet,.look-bar,.purchase-account,.tree-tooltip),
+html[data-look=hibit] :is(.purchase-account,.tree-tooltip),
 html[data-look=hibit] #app #overlay .panel-sheet:is(.sheet),
 html[data-look=hibit] #app #overlay .compact-fair .fair-row,
 html[data-look=hibit] #app #overlay .compact-fair .fair-time span,
@@ -484,4 +484,57 @@ html[data-look=hibit] #app #overlay .sheet :is(.shop-heading,.guild-header,
 html[data-look=hibit] #app #overlay .guild-header .bank-line {color:#efbf69}
 html[data-look=hibit] .purchase-account input:not([type=checkbox]) {
   background:#251e2b; color:#fff2d5; border-color:#94674e;
+}
+
+/* The original Tycoon panel uses an opaque RGB wood texture, sliced at 10%.
+   Border-image width is paint-only, so changing the rim does not move controls. */
+html[data-look=hibit] #app #overlay :is(.sheet.panel-sheet,.sheet.compact-fair) {
+  background:#302116;
+  border-image:url("../assets/packs/minimal/ui/carved-panel.png") 10% fill / 24px stretch;
+  border-radius:0;
+}
+html[data-look=hibit] #app #overlay .sheet.compact-fair {
+  border-style:solid; border-width:0;
+  border-image-width:10px;
+}
+html[data-look=hibit] #app #overlay .sheet:is(.panel-sheet,.compact-fair)
+  :is(.guild-header,.bank-line,.tree,.node-detail,.block-unit,.shop-heading,.shop-frame,
+      .help-item,.offer,.levy-result,.over-stats div,.bind-row,.lb-row,.fair-row,.fair-time span,
+      .style-picker,.settings-sheet .panel-content>h2,.controls-sheet .panel-content>h2,
+      button,.keycap,.node-name) {
+  background:transparent!important;
+  border-color:transparent!important;
+  border-image:none!important;
+  box-shadow:none!important;
+}
+html[data-look=hibit] #app #overlay .sheet.panel-sheet button {
+  color:#fff2d5!important;
+}
+html[data-look=hibit] #app #overlay .sheet.panel-sheet :is(button.primary,button[aria-pressed=true],
+    button.selected,.tree .node.selected,.shop-style.selected,.block-node.selected) {
+  color:#ffcf79!important;
+}
+html[data-look=hibit] #app #overlay .sheet.panel-sheet :is(.tab[aria-pressed=true],button.primary,
+    .style-option[aria-pressed=true],.shop-style.selected .shop-style-name) {
+  text-decoration:underline; text-underline-offset:.23em;
+}
+html[data-look=hibit] #app #overlay .sheet.panel-sheet .tree .node.selected .art-icon {
+  color:#ffda86; filter:drop-shadow(0 0 3px #d89e4e);
+}
+html[data-look=hibit] #app #overlay .sheet.panel-sheet .tree .node.selected .node-name {
+  color:#ffda86; border-color:transparent; outline:0;
+}
+/* Overlay the two original header slots on a centered track. Their intrinsic
+   sizes still determine the header height at both responsive breakpoints. */
+html[data-look=hibit] #app #overlay .sheet.guild .guild-header {
+  display:grid; grid-template-columns:1fr; align-items:center; justify-items:center;
+  gap:0; text-align:center;
+}
+html[data-look=hibit] #app #overlay .sheet.guild .guild-header > * {grid-area:1 / 1}
+html[data-look=hibit] #app #overlay .sheet.guild .guild-header h2 {transform:translateY(-12px)}
+html[data-look=hibit] #app #overlay .sheet.guild .guild-header .bank-line {
+  transform:translateY(22px);
+}
+html[data-look=hibit] #app #overlay .sheet.panel-sheet .tree button.selected:not(:focus-visible) {
+  outline:none!important;
 }
