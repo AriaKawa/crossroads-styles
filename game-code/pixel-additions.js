@@ -14,7 +14,7 @@ export function loadAdditions() {
     if (!response.ok) throw Error("Pixel V2 variations could not load");
     const [manifest, images] = await Promise.all([response.json(), Promise.all(seasonNames.map(async season => {
       const image = new Image();
-      image.src = new URL(season.toLowerCase() + ".png?v=matte-buck-1", root);
+      image.src = new URL(season.toLowerCase() + ".png?v=paver-front-1", root);
       await image.decode();
       return [season, image];
     }))]);

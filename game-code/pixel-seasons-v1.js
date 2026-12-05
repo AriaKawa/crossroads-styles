@@ -18,7 +18,7 @@ export function loadPixelSeasons() {
     const seasons = manifest.seasons.filter(name => name !== "Summer");
     const images = await Promise.all(seasons.map(async name => {
       const image = new Image();
-      image.src = new URL(name.toLowerCase() + ".png?v=matte-buck-1", packRoot);
+      image.src = new URL(name.toLowerCase() + ".png?v=paver-front-1", packRoot);
       await image.decode();
       return [name, image];
     }));

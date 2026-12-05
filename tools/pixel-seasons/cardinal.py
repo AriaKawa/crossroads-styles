@@ -36,7 +36,7 @@ if __name__ == "__main__":
         # These hand-finished orthographic sides are now source artwork.
         if key in {"cottage","cottage2","market","farm","farm2","farm3","fisher",
                    "gatherer","gatherer2","gatherer3","wolves","wolves2","wolves3",
-                   "roadwright","cookhouse"}:
+                   "roadwright","cookhouse","paver"}:
             continue
         front = Image.open(ROOT / "scene" / (key+".png")).convert("RGBA")
         for direction in ["W","E"]:

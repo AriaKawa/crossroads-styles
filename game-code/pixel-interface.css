@@ -592,3 +592,41 @@ html[data-look=hibit] #app #overlay .sheet.panel-sheet .ivory-tip button {displa
 }
 html[data-look=hibit] #app #overlay .guild .menu-close {position:absolute;z-index:5}
 html[data-look=hibit] #app #overlay .guild .guild-header {pointer-events:none}
+
+html[data-look=hibit] #app #overlay .block-tree .block-unit {
+  display:grid;grid-template-rows:auto minmax(14px,auto) 36px;align-content:start;
+}
+html[data-look=hibit] #app #overlay .block-tree .block-unit>:is(.block-switch,.block-purchase) {
+  grid-row:3;justify-self:center;
+}
+
+/* The shop reveals the actual scene sprite when the building is purchased. */
+html[data-look=hibit] #app #overlay .block-tree .block-node:not(.owned) img {
+  filter:brightness(0) drop-shadow(0 1px #977850);
+}
+html[data-look=hibit] #app #overlay .sheet.panel-sheet.guild .block-tree .block-purchase {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;align-self:center;
+  width:112px;max-width:100%;min-height:34px;padding:4px 8px;
+  background:#ddbd85!important;color:#302214!important;border:2px solid #a07c48!important;
+  border-radius:2px;box-shadow:inset 0 1px #fae4b5,0 2px #29180f!important;
+  font-weight:750;opacity:1;
+}
+html[data-look=hibit] #app #overlay .sheet.panel-sheet.guild .block-tree .block-purchase:enabled:hover {background:#f1d398!important}
+html[data-look=hibit] #app #overlay .sheet.panel-sheet.guild .block-tree .block-purchase:disabled {
+  background:#483424!important;color:#d8c09b!important;border-color:#745639!important;
+  box-shadow:inset 0 1px #5c4632!important;
+}
+html[data-look=hibit] #app #overlay .block-tree .block-purchase .coin-icon {width:15px;height:15px;margin:0}
+html[data-look=hibit] #app #overlay .block-tree .block-switch {
+  position:relative;inset:auto;align-self:center;margin:auto 0 0;width:auto;height:36px;
+}
+html[data-look=hibit] #app #overlay .block-tree .block-switch input {width:100%;height:100%;cursor:pointer}
+html[data-look=hibit] #app #overlay .block-tree .block-switch input+span {
+  display:grid;place-items:center;height:100%;width:auto;padding:0 10px;border:0;background:none;box-shadow:none;
+}
+html[data-look=hibit] #app #overlay .block-tree .block-switch input+span::after {
+  content:"Off";color:#c6ae8e;font:600 13px/1.2 var(--ui);
+}
+html[data-look=hibit] #app #overlay .block-tree .block-switch input:checked+span::after {
+  content:"✓ On";color:#f0cf90;
+}
