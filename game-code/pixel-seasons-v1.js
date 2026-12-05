@@ -1,9 +1,10 @@
-import {addition, additionUrl} from "./pixel-additions.js?v=tree-light-1";
+import {addition, additionUrl} from "./pixel-additions.js?v=matte-buck-1";
 // Resolve each Pixel V2 slot against the same seasonal catalog used by the pack builder.
 const packRoot = new URL("../hibit-art/seasons/", import.meta.url);
 let loading;
 let catalog;
 let sheets;
+let buckDrinking;
 let current;
 let uiSeason;
 const crops = new Map();
@@ -17,10 +18,14 @@ export function loadPixelSeasons() {
     const seasons = manifest.seasons.filter(name => name !== "Summer");
     const images = await Promise.all(seasons.map(async name => {
       const image = new Image();
-      image.src = new URL(name.toLowerCase() + ".png?v=copper-woodland-1", packRoot);
+      image.src = new URL(name.toLowerCase() + ".png?v=matte-buck-1", packRoot);
       await image.decode();
       return [name, image];
     }));
+    const buck = new Image();
+    buck.src = new URL("../scene/buck-drinking.png?v=matte-buck-1", packRoot);
+    await buck.decode();
+    buckDrinking = buck;
     sheets = new Map(images);
     catalog = manifest;
   })().catch(error => { loading = undefined; throw error; });
@@ -72,9 +77,22 @@ export function pixelView(season) {
     const key = "animal-" + species;
     fauna.set(species, worldSlot(key, season, {[key]: image}));
   }
+  addAnimalFrames(fauna, "deer", "buck-drink-", buckDrinking, catalog.seasons.indexOf(season), 3);
   const view = {scene: world, workers: seasonalWorkers, animals: fauna};
   current.views.set(season, view);
   return view;
+}
+
+function addAnimalFrames(animals, species, prefix, sheet, row, count) {
+  const {width, height} = animals.get(species);
+  for (let frame = 0; frame < count; frame++) {
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext("2d").drawImage(sheet, frame * width, row * height, width, height,
+      0, 0, width, height);
+    animals.set(prefix + frame, canvas);
+  }
 }
 
 export function pixelExtra(key, season, base) {
