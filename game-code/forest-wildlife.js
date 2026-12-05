@@ -73,14 +73,21 @@ function groundSprite(kind,pose) {
   }
   sprites.set(key,sprite);return sprite;
 }
-function drawGroundAnimal(ctx,kind,x,y,width,dir,pose,hop=0){
-  const im=groundSprite(kind,pose);
-  const w=Math.max(1,Math.round(width)), h=Math.max(1,Math.round(w*im.height/im.width));
+function drawGroundAnimal(ctx,kind,x,y,width,dir,pose,hop=0,doeSheet){
+  const im=doeSheet || groundSprite(kind,pose);
+  const frameWidth=doeSheet ? im.width/3 : im.width;
+  const frameHeight=doeSheet ? im.height/2 : im.height;
+  const w=Math.max(1,Math.round(width)), h=Math.max(1,Math.round(w*frameHeight/frameWidth));
   ctx.save();ctx.imageSmoothingEnabled=false;ctx.translate(Math.round(x),Math.round(y));
   ctx.fillStyle="#29231748";ctx.beginPath();ctx.ellipse(0,0,w*.32,Math.max(.6,w*.065),0,0,Math.PI*2);ctx.fill();
-  ctx.scale(dir,1);ctx.drawImage(im,-Math.floor(w/2),-h-Math.round(hop),w,h);ctx.restore();
+  const frame=pose==="step" ? 1 : pose==="graze" ? 2 : 0;
+  const sx=doeSheet ? frame*frameWidth : 0;
+  const sy=doeSheet && kind==="winterDoe" ? frameHeight : 0;
+  ctx.scale(dir,1);
+  ctx.drawImage(im,sx,sy,frameWidth,frameHeight,-Math.floor(w/2),-h-Math.round(hop),w,h);
+  ctx.restore();
 }
-export function drawForestWildlife(ctx,forest,view,left,top,time,still,movement) {
+export function drawForestWildlife(ctx,forest,view,left,top,time,still,movement,doeSheet) {
   const config=seasons[forest.season],s=view.s;
   let visible=0;
   for(const [i,site] of forest.grazingSites.entries()){
@@ -92,7 +99,7 @@ export function drawForestWildlife(ctx,forest,view,left,top,time,still,movement)
     const x=cx+move.offset*6*s,kind=config.ground[i%2];
     if(kind==="doe"){
       const frame=move.graze>.52?"graze":move.walk>.12&&Math.sin(move.stride)>0?"step":"alert";
-      drawGroundAnimal(ctx,forest.season==="Winter"?"winterDoe":"doe",x,y,s*widthInTiles.doe,dir,frame);
+      drawGroundAnimal(ctx,forest.season==="Winter"?"winterDoe":"doe",x,y,s*widthInTiles.doe,dir,frame,0,doeSheet);
     }else{
       const adult=kind==="hare"?"hare":"rabbit";
       const hop=still?0:Math.max(0,Math.sin(t*.011))*move.walk*s*.06;
