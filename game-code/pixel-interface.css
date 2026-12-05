@@ -145,19 +145,24 @@ html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay :is(.bt
       linear-gradient(180deg,#101c1959,transparent 21%);
   }
 }
+html[data-look=hibit], .rat-tycoon {
+  --hud-surface:linear-gradient(128deg,#302735f6,#1e1b25fa 72%);
+  --hud-frame:url("../hibit-art/interface/copper-hud-frame.png");
+  --hud-shadow:0 2px 2px #17141685;
+}
 /* Copper nine-slice from the woodland concept, around the live HUD values. */
 html[data-look=hibit][data-art-style=hibit][data-card-artwork] #app :is(.panel .card,.tip,.toast),
 #app #overlay .rat-tycoon :is(.rch-paper,.rat-end>div,.rat-scene-caption) {
   color:#fff2d5;
-  background:linear-gradient(128deg,#302735f6,#1e1b25fa 72%);
+  background:var(--hud-surface);
   border:1px solid #4b322b; border-radius:6px;
-  box-shadow:0 2px 2px #17141685;
+  box-shadow:var(--hud-shadow);
 }
 html[data-look=hibit][data-art-style=hibit][data-card-artwork] #app .panel .card::before,
 #app #overlay .rat-tycoon :is(.rch-paper,.rat-end>div,.rat-scene-caption)::before {
   content:""; position:absolute; inset:-1px; z-index:1; pointer-events:none;
   border:9px solid transparent;
-  border-image:url("../hibit-art/interface/copper-hud-frame.png") 18 / 9px stretch;
+  border-image:var(--hud-frame) 18 / 9px stretch;
   background:none;
 }
 html[data-look=hibit] #app .panel .season-name,
@@ -225,10 +230,10 @@ html[data-look=hibit] #coin-popups .coin-popup::before {
 /* Pixel V2 menu materials: oiled timber, moss and the painted village skyline. */
 html[data-look=hibit] #app #overlay {
   --timber: url("../hibit-art/ui/ui-walnut-grain.png");
-  --plank: linear-gradient(180deg,#51604be8,#35473ded),var(--timber);
+  --plank: linear-gradient(180deg,#55464fec,#39303cf5),var(--timber);
   --amber-plank: linear-gradient(180deg,#dcb47bea,#be935eeb),var(--timber);
   --sheet: var(--menu-grain),linear-gradient(145deg,#304338,#233329 60%,#1d2c25);
-  --edge: #bdc49b36;
+  --edge: #b9805d80;
 }
 html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .panel-sheet,
 html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .panel-sheet.style-shop {
@@ -285,7 +290,7 @@ html[data-look=hibit] #app #overlay :is(.shop-heading,.guild-header,.settings-sh
   margin:0 0 14px; min-height:76px; padding:13px 14px; box-sizing:border-box;
   display:flex; align-items:center; justify-content:flex-start;text-align:left;
   border:0;border-bottom:1px solid var(--edge);border-radius:5px;
-  background:linear-gradient(90deg,#273a2f 17%,#273a2f00 68%),url("../hibit-art/interface/village-strip.png?v=woodcraft-3") right bottom/auto 86% no-repeat,#354937;
+  --panel-art:url("../hibit-art/interface/village-strip.png?v=woodcraft-3") right bottom/auto 86% no-repeat;
   image-rendering:pixelated;
 }
 html[data-look=hibit] #app #overlay :is(.guild-header,.shop-heading) h2 {margin:0;color:#f8eed9;text-shadow:0 2px #233428}
@@ -306,7 +311,7 @@ html[data-look=hibit] #app #overlay .settings-sheet .toggle[aria-pressed=true]::
 html[data-look=hibit] #app #overlay .settings-sheet .style-option[aria-pressed=true]::before {background:#3c513e;border-color:#3c513e}
 html[data-look=hibit] #app #overlay .style-status:empty {display:none}
 html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .sheet :is(.tree,.node-detail,.binds,.bind-row,.block-tree,.style-picker,.offer,.lb-row,.board,.keycap,.shop-frame,.shop-film,.shop-stage,.post-form,.stats-section) {
-  border-image:none!important;
+  border-image:none;
 }
 html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .sheet :is(.tree,.node-detail,.offer,.lb-row,.bind-row) {
   background:var(--menu-grain),#283b30;border:1px solid var(--edge);box-shadow:none;color:var(--menu-paper);
@@ -352,7 +357,7 @@ html[data-look=hibit] #app #overlay .style-shop .shop-feature h3 {color:#eee4ce;
 html[data-look=hibit] #app #overlay .style-shop .shop-status:empty {display:none}
 @media(max-width:620px){
   html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay .panel-sheet {padding:14px;max-height:calc(100dvh - 22px)}
-  html[data-look=hibit] #app #overlay :is(.shop-heading,.guild-header,.controls-sheet .panel-content>h2,.settings-sheet .panel-content>h2) {min-height:60px;padding:9px;background-size:auto,auto 66%;margin-bottom:8px}
+  html[data-look=hibit] #app #overlay :is(.shop-heading,.guild-header,.controls-sheet .panel-content>h2,.settings-sheet .panel-content>h2) {min-height:60px;padding:9px;--panel-art:url("../hibit-art/interface/village-strip.png?v=woodcraft-3") right bottom/auto 66% no-repeat;margin-bottom:8px}
   html[data-look=hibit] #app #overlay .block-tree {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   html[data-look=hibit] #app #overlay .guild-header {gap:6px}
 }
@@ -397,7 +402,7 @@ html[data-look=hibit] #app #overlay .tree button.selected .node-name {
   background:#24352cef;color:#ffe1a6;font:650 10px/1.1 Figtree,sans-serif;z-index:1;pointer-events:none;
 }
 
-/* The regular Tycoon carved wood box, sliced at the same 10% as its HUD. */
+/* Compact Night Fair layout */
 html[data-look=hibit] #app #overlay .compact-fair {
   width:min(630px,100%); max-height:100%; overflow:auto; box-sizing:border-box;
   padding:4px; border:0; background:none; box-shadow:none; text-align:left;
@@ -409,7 +414,7 @@ html[data-look=hibit] #app #overlay .compact-fair {
 .compact-fair .fair-row {
   box-sizing:border-box;display:grid;grid-template-columns:48px minmax(0,1fr) auto;
   gap:15px;align-items:center;min-height:89px;padding:3px 6px;
-  border:14px solid transparent;border-image:url("../assets/packs/minimal/ui/carved-panel.png") 10% fill / 14px stretch;
+  border:14px solid transparent;
   image-rendering:pixelated;filter:drop-shadow(0 3px 2px #140e0bbc);
 }
 .compact-fair .perk-picture {display:grid;place-items:center;width:48px}
@@ -441,4 +446,42 @@ html[data-look=hibit] #app #overlay .compact-fair button:disabled {opacity:.53;c
   .compact-fair .perk-controls {gap:0}
   html[data-look=hibit] #app #overlay .compact-fair .perk-price {padding-inline:3px;font-size:14px}
   html[data-look=hibit] #app #overlay .compact-fair .perk-reroll {width:34px}
+}
+
+/* Paint the frame on the box itself so it stays on every edge of a scrolling menu.
+   --panel-art adds the village skyline to illustrated headers. */
+html[data-look=hibit][data-art-style=hibit] #app :is(.tip,.toast,.overview-bar,#sandbox-controls,.menu-account-bar),
+html[data-look=hibit] :is(.look-picker-sheet,.look-bar,.purchase-account,.tree-tooltip),
+html[data-look=hibit] #app #overlay .panel-sheet:is(.sheet),
+html[data-look=hibit] #app #overlay .compact-fair .fair-row,
+html[data-look=hibit] #app #overlay .compact-fair .fair-time span,
+html[data-look=hibit] #app #overlay .sheet :is(.guild-header,.shop-heading,.tree,.node-detail,.bank-line,
+  .block-unit,.help-item,.offer,.levy-result,.over-stats div,.bind-row,.lb-row,.shop-frame,
+  .settings-sheet .panel-content>h2,.controls-sheet .panel-content>h2) {
+  background:var(--hud-surface);
+  border:1px solid transparent;
+  border-image:var(--hud-frame) 18 / var(--frame-width,9px) stretch;
+  border-radius:5px;
+  box-shadow:var(--hud-shadow);
+  color:#fff2d5;
+}
+html[data-look=hibit] #app #overlay .sheet :is(.bank-line,.block-unit,.help-item,.offer,.levy-result,
+  .over-stats div,.bind-row,.lb-row,.shop-frame,.node-detail) {--frame-width:5px}
+html[data-look=hibit] #app #overlay .style-shop .shop-frame {padding:4px}
+html[data-look=hibit] #app #overlay .sheet .tree button.selected .node-name {background:#302735}
+html[data-look=hibit] #app #overlay .menu-account-bar {padding:7px}
+html[data-look=hibit] #app #overlay .compact-fair .fair-row {
+  padding:12px 18px;
+  filter:none;
+}
+@media(max-width:560px) {
+  html[data-look=hibit] #app #overlay .compact-fair .fair-row {padding:10px}
+}
+html[data-look=hibit] #app #overlay .sheet :is(.shop-heading,.guild-header,
+  .settings-sheet .panel-content>h2,.controls-sheet .panel-content>h2) {
+  background:var(--panel-art),var(--hud-surface);
+}
+html[data-look=hibit] #app #overlay .guild-header .bank-line {color:#efbf69}
+html[data-look=hibit] .purchase-account input:not([type=checkbox]) {
+  background:#251e2b; color:#fff2d5; border-color:#94674e;
 }
