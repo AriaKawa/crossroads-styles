@@ -4,6 +4,9 @@ import {siegeSprite} from "./rat-battlefield.js?v=stone-banks-1";
 
 import {crossingReady, paintBattleCrossing, riverCenter} from "./siege-crossing.js?v=stone-2";
 
+// All recruits traverse this stretch before reaching their home standard.
+export const approachLength = .06;
+
 // Keep the bridge aligned with the river while the outer sections reach both strongholds.
 export function roadProjection(view, posts) {
   const middle = view.bx + 11.5 * view.s;
@@ -15,6 +18,13 @@ export function roadProjection(view, posts) {
     const offset = position - .5;
     const distance = Math.abs(offset);
     if (distance <= inner) return middle + offset * laneWidth;
+    if (distance > outer) {
+      const progress = (distance - outer) / approachLength;
+      const post = offset < 0 ? inset : middle * 2 - inset;
+      const margin = Math.max(20, view.s * 2);
+      const edge = offset < 0 ? -margin : view.w + margin;
+      return post + progress * (edge - post);
+    }
     const t = (distance - inner) / (outer - inner);
     return middle + Math.sign(offset) * (inner * laneWidth + t * (middle - inset - inner * laneWidth));
   };
