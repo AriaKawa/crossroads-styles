@@ -561,7 +561,7 @@ html[data-look=hibit] #app #overlay .sheet.panel-sheet .ivory-map button.ivory-t
   border:2px solid #49382c!important;border-radius:0;outline-offset:2px;
   background:#dbc39b!important;box-shadow:inset 2px 2px #fff0c8,inset -2px -2px #b29269,0 2px #211913!important;
 }
-.ivory-tile i {display:block;width:32px;height:32px;background:url("../hibit-art/interface/upgrade-stamps.png") no-repeat;
+.ivory-tile i {display:block;width:32px;height:32px;background:url("../hibit-art/interface/upgrade-stamps.png?v=walnut-stamps-1") no-repeat;
   background-size:1700% 100%;background-position:calc(var(--stamp)*100%/16) center;image-rendering:pixelated;pointer-events:none}
 html[data-look=hibit] #app #overlay .ivory-tile[data-active],
 html[data-look=hibit] #app #overlay .ivory-tile:focus-visible {outline:2px solid #fbd48b!important}
