@@ -602,7 +602,7 @@ html[data-look=hibit] #app #overlay .block-tree .block-unit>:is(.block-switch,.b
 
 /* The shop reveals the actual scene sprite when the building is purchased. */
 html[data-look=hibit] #app #overlay .block-tree .block-node:not(.owned) img {
-  filter:brightness(0) drop-shadow(0 1px #977850);
+  filter:brightness(0);
 }
 html[data-look=hibit] #app #overlay .sheet.panel-sheet.guild .block-tree .block-purchase {
   display:inline-flex;align-items:center;justify-content:center;gap:6px;align-self:center;
