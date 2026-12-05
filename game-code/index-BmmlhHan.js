@@ -1,4 +1,4 @@
-import "./ivory-upgrades.js?v=paper-tag-1";
+import "./ivory-upgrades.js?v=gold-prices-1";
 import {loadRatVillageArt, ratVillageView, drawPondTrout} from "./rat-village-art.js?v=1";
 import {createBattlefield, approachLength, roadProjection, drawCityKing, loadCityKing, paintBattleSky} from "./rat-landscape.js?v=offscreen-recruits-1";
 import {loadCrossingArt,paintCrossingFlag} from "./siege-crossing.js?v=stone-2";

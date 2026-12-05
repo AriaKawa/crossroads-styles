@@ -556,7 +556,7 @@ ivory-upgrade-tree {display:block;padding-block:12px 20px}
 .ivory-map path {fill:none;stroke:#b79b72;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:1.7 5 2.5 5.3}
 .ivory-map path.available {stroke:#eac580;stroke-width:2}
 html[data-look=hibit] #app #overlay .sheet.panel-sheet .ivory-map button.ivory-tile {
-  position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;
+  position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;overflow:visible;
   box-sizing:border-box;width:42px;height:42px;min-height:0;margin:0;padding:0!important;
   border:2px solid #49382c!important;border-radius:0;outline-offset:2px;
   background:#dbc39b!important;box-shadow:inset 2px 2px #fff0c8,inset -2px -2px #b29269,0 2px #211913!important;
@@ -565,6 +565,17 @@ html[data-look=hibit] #app #overlay .sheet.panel-sheet .ivory-map button.ivory-t
   background-size:1700% 100%;background-position:calc(var(--stamp)*100%/16) center;image-rendering:pixelated;pointer-events:none}
 html[data-look=hibit] #app #overlay .ivory-tile[data-active],
 html[data-look=hibit] #app #overlay .ivory-tile:focus-visible {outline:2px solid #fbd48b!important}
+.ivory-price {
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  color:var(--theme-accent,var(--gold));white-space:nowrap;font:750 13px/16px Figtree,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;text-shadow:-1px -1px 1px #23160e,1px 1px 1px #23160e;
+}
+.ivory-price .compact-price {display:none}
+@media(max-width:620px){
+  .ivory-price {font-size:12px}
+  .ivory-price span:first-child {display:none}
+  .ivory-price .compact-price {display:inline}
+}
 .ivory-tile[data-state=locked] i {opacity:.72}
 .ivory-tip {
   position:absolute;z-index:4;width:max-content;max-width:min(228px,100%);box-sizing:border-box;

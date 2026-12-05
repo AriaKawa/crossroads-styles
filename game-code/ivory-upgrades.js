@@ -5,6 +5,7 @@ const grid = {
   purse:[5/6,3], tracks:[.762,2], favour:[.905,2], guild:[5/6,1], landlord:[.905,0], empire:[.762,0]
 };
 const stamps = Object.keys(grid);
+const compactCoins = new Intl.NumberFormat("en", {notation:"compact", maximumFractionDigits:2});
 
 class IvoryUpgradeTree extends HTMLElement {
   disconnectedCallback() {
@@ -33,7 +34,9 @@ class IvoryUpgradeTree extends HTMLElement {
       if (!active || tip.hidden) return;
       const left = Math.min(map.clientWidth - tip.offsetWidth, Math.max(0, active.offsetLeft - tip.offsetWidth / 2));
       const gap = 9;
-      const below = active.offsetTop + active.offsetHeight / 2 + gap;
+      const price = active.querySelector('.ivory-price');
+      const labelHeight = price ? price.offsetHeight + 4 : 0;
+      const below = active.offsetTop + active.offsetHeight / 2 + labelHeight + gap;
       const fitsBelow = below + tip.offsetHeight <= map.clientHeight;
       tip.dataset.side = fitsBelow ? 'below' : 'above';
       tip.style.setProperty('--pointer-x', Math.round(active.offsetLeft - left) + 'px');
@@ -73,11 +76,20 @@ class IvoryUpgradeTree extends HTMLElement {
       btn.className = 'ivory-tile';
       btn.dataset.upgrade = u.id;
       btn.dataset.state = state(u.id);
-      btn.setAttribute('aria-label',u.name);
+      btn.setAttribute('aria-label', btn.dataset.state === 'owned' ? u.name + ', owned' : u.name + ', ' + coins(u.cost) + ' coins');
       btn.style.left = x * 100 + '%';
       btn.style.top = (1 + y * 2) * 10 + '%';
       btn.style.setProperty('--stamp',stamps.indexOf(u.id));
       btn.innerHTML = '<i aria-hidden="true"></i>';
+      if (btn.dataset.state !== 'owned') {
+        const price = document.createElement('span');
+        price.className = 'ivory-price';
+        price.setAttribute('aria-hidden','true');
+        price.innerHTML = '<span></span><span class="compact-price"></span>';
+        price.firstElementChild.textContent = coins(u.cost);
+        price.lastElementChild.textContent = compactCoins.format(u.cost);
+        btn.append(price);
+      }
       map.append(btn);
       nodes.set(u.id,btn);
       btn.onpointerenter = e => { if (e.pointerType !== 'touch') show(u,btn); };
