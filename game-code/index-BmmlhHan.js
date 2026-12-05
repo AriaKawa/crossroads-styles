@@ -4061,7 +4061,14 @@ const j2=(e,t,i)=>(e.readyAt??0)<=i?1:Math.max(0,1-((e.readyAt??0)-i)/(e.regrowD
   if(ii())selectPixelSeason(season);
   Ho={x:bx,y:by};
   ctx.save();ctx.beginPath();ctx.rect(bx,by,bw,bh);ctx.clip();
-  Pc(ctx,ii()?daylightShadow:.69,1.1);dC(ctx,view,rats);
+  Pc(ctx,ii()?daylightShadow:.69,1.1);
+  if (rats) dC(ctx,view,true);
+  else {
+    ctx.save();
+    ctx.imageSmoothingEnabled=false;
+    pC(ctx,view,ma[season],season);
+    ctx.restore();
+  }
   const tiles=new Map(settled.map(cell=>[cell.tile.id,{...cell,yy:cell.y}]));
   s0(ctx,settled,view,ma[season],season,city.sim.time,1,reduced?Infinity:city.sim.time,E2(city.sim.workers,id=>tiles.get(id)));
   if(rats){ctx.fillStyle="#532c343f";ctx.fillRect(bx,by,bw,bh)}

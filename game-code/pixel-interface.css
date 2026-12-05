@@ -146,13 +146,15 @@ html[data-look=hibit] :where(body:not([data-screen=fair])) #app #overlay :is(.bt
   }
 }
 /* Copper nine-slice from the woodland concept, around the live HUD values. */
-html[data-look=hibit][data-art-style=hibit][data-card-artwork] #app :is(.panel .card,.tip,.toast) {
+html[data-look=hibit][data-art-style=hibit][data-card-artwork] #app :is(.panel .card,.tip,.toast),
+#app #overlay .rat-tycoon :is(.rch-paper,.rat-end>div,.rat-scene-caption) {
   color:#fff2d5;
   background:linear-gradient(128deg,#302735f6,#1e1b25fa 72%);
   border:1px solid #4b322b; border-radius:6px;
   box-shadow:0 2px 2px #17141685;
 }
-html[data-look=hibit][data-art-style=hibit][data-card-artwork] #app .panel .card::before {
+html[data-look=hibit][data-art-style=hibit][data-card-artwork] #app .panel .card::before,
+#app #overlay .rat-tycoon :is(.rch-paper,.rat-end>div,.rat-scene-caption)::before {
   content:""; position:absolute; inset:-1px; z-index:1; pointer-events:none;
   border:9px solid transparent;
   border-image:url("../hibit-art/interface/copper-hud-frame.png") 18 / 9px stretch;

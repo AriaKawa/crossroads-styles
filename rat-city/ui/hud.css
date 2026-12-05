@@ -3,18 +3,15 @@
 body[data-screen="rat-city"] #app #overlay {display:block;padding:0;overflow:auto;background:#1c3025;backdrop-filter:none}
 #app #overlay .rat-game.rat-tycoon {
   --menu-grain:url("../../hibit-art/interface/paper-grain.png"); --timber:url("../../hibit-art/ui/ui-walnut-grain.png");
-  --ink:#f5f0df; --muted:#c4cebd; --gold:#ffdb9f; --line:#adb99740;
-  --paper:var(--menu-grain,none),linear-gradient(135deg,#2c4035fa,#1d2f27fa);
+  --ink:#f5f0df; --muted:#d7cbb8; --gold:#ffdb9f; --line:#b28d6547;
   --wood:var(--plank,linear-gradient(#4f644f,#334a3d)); --amber:var(--amber-plank,linear-gradient(#e3c18c,#c39258));
   position:relative;isolation:isolate;display:grid;box-sizing:border-box;width:100%;max-width:none;height:100dvh;min-height:0;
   margin:0;padding:0;gap:0;grid-template:none;color:var(--ink);font:600 14px/1.25 Figtree,system-ui,sans-serif;
   background:var(--menu-grain,none),#25382e;
 }
 .rat-tycoon *, .rat-tycoon *::before,.rat-tycoon *::after{box-sizing:border-box}
-#app #overlay .rat-tycoon .rch-paper,#app #overlay .rat-tycoon .rat-end>div {
-  background:var(--paper);background-size:192px 192px,cover;border:1px solid var(--line);border-radius:8px;
-  box-shadow:0 2px 7px #0e1d184d,inset 0 1px #dfe4b813;
-}
+/* The shared Pixel V2 card paints the panel surface and its copper frame. */
+.rat-tycoon .rch-paper:not(dialog), .rat-tycoon .rat-end>div {position:relative}
 #app #overlay .rat-tycoon h1,#app #overlay .rat-tycoon h2 {font-family:Fraunces,Georgia,serif;color:var(--ink);text-shadow:none}
 #app #overlay .rat-tycoon h1 {font-style:italic;font-size:clamp(29px,2.7vw,44px);letter-spacing:-.065em;line-height:1;margin:0;white-space:nowrap}
 #app #overlay .rat-tycoon h2 {font-size:clamp(19px,1.75vw,27px);font-weight:750;letter-spacing:-.04em;line-height:1.1;margin:0}
@@ -68,7 +65,7 @@ body[data-screen="rat-city"] #app #overlay {display:block;padding:0;overflow:aut
 #app #overlay .rat-tycoon [data-rat=sell]:disabled {display:none}
 .rch-glyph {display:inline-block;width:16px;height:16px;background:currentColor;mask:var(--glyph) center/contain no-repeat}
 .rch-rotate {--glyph:var(--asset-ui-icon-rotate)}.rch-drop {--glyph:var(--asset-ui-icon-drop)}
-#app #overlay .rat-tycoon .rat-scene-caption {background:#273b2ff5;color:var(--ink);border:1px solid var(--line);border-radius:5px;top:14px;padding:7px 14px;box-shadow:0 2px 8px #13201754;font:italic 750 clamp(16px,1.8vw,25px)/1.1 Fraunces,Georgia,serif}
+#app #overlay .rat-tycoon .rat-scene-caption {top:14px;padding:8px 14px;font:italic 750 clamp(16px,1.8vw,25px)/1.1 Fraunces,Georgia,serif}
 #app #overlay .rat-tycoon .rat-skip {bottom:12px;right:50%;transform:translateX(50%);color:var(--ink);z-index:1}
 #app #overlay .rat-tycoon .rat-field:has(.rat-end:not([hidden])) {z-index:5}
 #app #overlay .rat-tycoon .rat-end {background:#10251cb8}
