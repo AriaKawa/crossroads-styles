@@ -32,9 +32,13 @@ class IvoryUpgradeTree extends HTMLElement {
     const place = () => {
       if (!active || tip.hidden) return;
       const left = Math.min(map.clientWidth - tip.offsetWidth, Math.max(0, active.offsetLeft - tip.offsetWidth / 2));
-      const below = active.offsetTop + active.offsetHeight / 2 + 5;
+      const gap = 9;
+      const below = active.offsetTop + active.offsetHeight / 2 + gap;
+      const fitsBelow = below + tip.offsetHeight <= map.clientHeight;
+      tip.dataset.side = fitsBelow ? 'below' : 'above';
+      tip.style.setProperty('--pointer-x', Math.round(active.offsetLeft - left) + 'px');
       tip.style.left = Math.round(left) + 'px';
-      tip.style.top = Math.round(below + tip.offsetHeight <= map.clientHeight ? below : active.offsetTop - active.offsetHeight / 2 - tip.offsetHeight - 5) + 'px';
+      tip.style.top = Math.round(fitsBelow ? below : active.offsetTop - active.offsetHeight / 2 - tip.offsetHeight - gap) + 'px';
     };
     const show = (u, btn, pin = false) => {
       clearTimeout(this.dismiss);

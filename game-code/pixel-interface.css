@@ -524,31 +524,30 @@ html[data-look=hibit] #app #overlay .sheet.panel-sheet .tree .node.selected .art
 html[data-look=hibit] #app #overlay .sheet.panel-sheet .tree .node.selected .node-name {
   color:#ffda86; border-color:transparent; outline:0;
 }
-/* Overlay the two original header slots on a centered track. Their intrinsic
-   sizes still determine the header height at both responsive breakpoints. */
+/* The pair of tabs shares the center line with the map. The balance occupies
+   the independent right slot, so its digit count cannot shift the buttons. */
 html[data-look=hibit] #app #overlay .sheet.guild .guild-header {
-  display:grid; grid-template-columns:1fr; align-items:center; justify-items:center;
-  gap:0; text-align:center;
+  position:relative;display:grid;grid-template-columns:1fr;align-items:center;
+  justify-items:center;min-height:76px;padding:0;text-align:center;
 }
 html[data-look=hibit] #app #overlay .sheet.guild .guild-header > * {grid-area:1 / 1}
-html[data-look=hibit] #app #overlay .sheet.guild .guild-header h2 {transform:translateY(-12px)}
 html[data-look=hibit] #app #overlay .sheet.guild .guild-header .bank-line {
-  transform:translateY(22px);
-}
-html[data-look=hibit] #app #overlay .sheet.panel-sheet .tree button.selected:not(:focus-visible) {
-  outline:none!important;
-}
-
-html[data-look=hibit] #app #overlay .guild:has(ivory-upgrade-tree) .guild-header,
-html[data-look=hibit] #app #overlay .guild:has(.block-tree) .guild-header {
-  position:relative; grid-template-columns:1fr; padding-inline:0;
-}
-html[data-look=hibit] #app #overlay .sheet.guild .guild-header h2 {transform:none}
-html[data-look=hibit] #app #overlay .sheet.guild .guild-header .bank-line {
-  justify-self:end;align-self:center;transform:none;margin:0;padding:0 2px;gap:6px;
-  font-variant-numeric:tabular-nums;
+  justify-self:end;align-self:center;margin:0;padding:0 2px;gap:6px;font-variant-numeric:tabular-nums;
 }
 html[data-look=hibit] #app #overlay .guild .bank-line b {font-size:21px}
+html[data-look=hibit] #app #overlay .sheet.guild .guild-header .tabs {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+  width:min(300px,100%);margin:0;padding:0;pointer-events:auto;
+}
+html[data-look=hibit] #app #overlay .sheet.guild .guild-header button.tab {
+  width:100%;min-height:42px;padding:6px 8px;color:#f8e8cd!important;
+  background:#4c382f!important;border:1px solid #97724f!important;border-radius:2px;
+  box-shadow:inset 0 1px #765b45,0 2px #241914!important;text-decoration:none;
+}
+html[data-look=hibit] #app #overlay .sheet.guild .guild-header button.tab[aria-pressed=true] {
+  color:#37291e!important;background:#dec397!important;border-color:#f3d7a3!important;
+  box-shadow:inset 0 1px #fff0c7,0 2px #241914!important;text-decoration:none;
+}
 ivory-upgrade-tree {display:block;padding-block:12px 20px}
 .ivory-headings {display:grid;grid-template-columns:repeat(3,1fr);text-align:center;
   font:750 11px/32px Figtree,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ddc9a6}
@@ -567,17 +566,25 @@ html[data-look=hibit] #app #overlay .sheet.panel-sheet .ivory-map button.ivory-t
 html[data-look=hibit] #app #overlay .ivory-tile[data-active],
 html[data-look=hibit] #app #overlay .ivory-tile:focus-visible {outline:2px solid #fbd48b!important}
 .ivory-tile[data-state=locked] i {opacity:.72}
-.ivory-tip {position:absolute;z-index:4;width:max-content;max-width:min(244px,100%);box-sizing:border-box;
-  padding:9px 12px;background:#292126;color:#f9edd5;border:1px solid #b38a5a;border-radius:3px;text-align:left;
-  box-shadow:0 2px 4px #130f1090;font:500 13px/1.35 Figtree,system-ui,sans-serif}
+.ivory-tip {
+  position:absolute;z-index:4;width:max-content;max-width:min(228px,100%);box-sizing:border-box;
+  padding:10px 13px;text-align:left;color:#49392b;background:#efdcaf;
+  border:1px solid #8d6d46;border-radius:1px;box-shadow:inset 0 1px #fff1ce,0 2px 0 #2119107d;
+  font:500 13px/1.4 Figtree,system-ui,sans-serif;
+}
 .ivory-tip[hidden] {display:none}
-.ivory-tip strong {font:700 15px/1.3 Georgia,serif;color:#ffdf9d}
-.ivory-tip p {margin:3px 0 0}.ivory-tip small {display:block;color:#e0c9ac;margin-top:6px}
+.ivory-tip::before {content:"";position:absolute;left:var(--pointer-x);width:8px;height:8px;
+  background:#efdcaf;border:solid #8d6d46;transform:translateX(-50%) rotate(45deg)}
+.ivory-tip[data-side=below]::before {top:-5px;border-width:1px 0 0 1px}
+.ivory-tip[data-side=above]::before {bottom:-5px;border-width:0 1px 1px 0}
+.ivory-tip strong {display:block;font:700 16px/1.2 Georgia,serif;color:#34281e}
+.ivory-tip p {margin:4px 0 0;color:#49392b}
+.ivory-tip small {display:block;color:#61462c;margin-top:6px}
 html[data-look=hibit] #app #overlay .sheet.panel-sheet .ivory-tip button {display:block;margin-top:5px;
-  padding:4px 0!important;color:#ffda92!important;text-decoration:underline;text-underline-offset:.2em}
+  padding:4px 0!important;color:#694421!important;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:620px){
   html[data-look=hibit] #app #overlay .sheet.guild .guild-header {grid-template-rows:24px auto;min-height:80px}
-  html[data-look=hibit] #app #overlay .sheet.guild .guild-header h2 {grid-area:2 / 1;align-self:center;margin:0}
+  html[data-look=hibit] #app #overlay .sheet.guild .guild-header .tabs {grid-area:2 / 1;align-self:end}
   html[data-look=hibit] #app #overlay .sheet.guild .guild-header .bank-line {align-self:start;margin-right:24px}
   html[data-look=hibit] #app #overlay .guild .bank-line b {font-size:16px}
   html[data-look=hibit] #app #overlay .sheet.panel-sheet .ivory-map button.ivory-tile {width:32px;height:32px}
