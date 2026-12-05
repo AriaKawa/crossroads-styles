@@ -57,14 +57,15 @@ class IvoryUpgradeTree extends HTMLElement {
       tip.querySelector('p').textContent = u.text;
       if (pin) {
         const status = state(u.id);
-        const action = document.createElement(status === 'ready' ? 'button' : 'small');
-        if (status === 'ready') {
-          action.type = 'button'; action.dataset.action = 'upgrade-buy'; action.dataset.id = u.id;
+        const message = document.createElement('small');
+        if (status === 'locked') {
+          message.textContent = 'Requires ' + u.requires.map(id => upgrades.find(n => n.id === id).name).join(' and ');
+        } else if (status === 'open') {
+          message.textContent = 'Not enough gold';
+        } else if (status === 'owned') {
+          message.textContent = 'Owned';
         }
-        action.textContent = status === 'owned' ? 'Owned' : status === 'locked'
-          ? 'Requires ' + u.requires.map(id => upgrades.find(n => n.id === id).name).join(' and ')
-          : (status === 'ready' ? 'Buy · ' : '') + coins(u.cost) + ' coins';
-        tip.append(action);
+        if (message.textContent) tip.append(message);
       }
       tip.hidden = false;
       place();
@@ -76,7 +77,11 @@ class IvoryUpgradeTree extends HTMLElement {
       btn.className = 'ivory-tile';
       btn.dataset.upgrade = u.id;
       btn.dataset.state = state(u.id);
-      btn.setAttribute('aria-label', btn.dataset.state === 'owned' ? u.name + ', owned' : u.name + ', ' + coins(u.cost) + ' coins');
+      if (btn.dataset.state === 'ready' || btn.dataset.state === 'open') {
+        btn.dataset.action = 'upgrade-buy';
+        btn.dataset.id = u.id;
+      }
+      btn.setAttribute('aria-label', btn.dataset.state === 'owned' ? u.name + ', owned' : (btn.dataset.state === 'locked' ? u.name + ', locked' : 'Buy ' + u.name) + ', ' + coins(u.cost) + ' coins');
       btn.style.left = x * 100 + '%';
       btn.style.top = (1 + y * 2) * 10 + '%';
       btn.style.setProperty('--stamp',stamps.indexOf(u.id));
