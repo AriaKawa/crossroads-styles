@@ -8,12 +8,23 @@
   <meta property="og:title" content="CROSSROADS">
   <meta property="og:description" content="Drop land. Build a working village. Leave room to grow.">
   <meta property="og:image" content="https://ariakawa.github.io/crossroads/cover.jpg">
-  <meta property="og:url" content="https://ariakawa.github.io/crossroads/">
-  <link rel="icon" data-asset-slot="ui-favicon" href="./game-code/ui-favicon-2KFG8Xrc.png?v=reference-field-3">
+  <meta property="og:url" content="https://ariakawa.github.io/crossroads-styles/">
+  <link rel="icon" data-asset-slot="ui-favicon" href="./assets/ui/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <title>Crossroads Hi-Bit V2</title>
+  <title>Crossroads Styles</title>
+  <script>
+    const oldGameLink = new URL(location.href);
+    if (oldGameLink.searchParams.get('look') === 'hibit' ||
+        oldGameLink.searchParams.get('mode') === 'rat-city' ||
+        oldGameLink.searchParams.get('village') === 'reference') {
+      const game = new URL('../crossroads-v2/', location.href);
+      game.search = oldGameLink.search;
+      game.hash = oldGameLink.hash;
+      location.replace(game);
+    }
+  </script>
 
   <style>
     body.booting{margin:0;background:#10271e;overflow:hidden}body.booting>:not(#boot-loader):not(script):not(style){visibility:hidden!important}
@@ -28,21 +39,18 @@
     @keyframes farmer-bob{50%{transform:translateY(2px)}}@keyframes farmer-hoe{0%,100%{transform:rotate(-22deg)}55%{transform:rotate(20deg)}}
     @media(prefers-reduced-motion:reduce){.farmer-body,.farmer-hoe{animation:none}#boot-loader,.loading-crops,.loading-farmer{transition:none}}
   </style>
-  <script type="module" crossorigin src="./game-code/index-BmmlhHan.js?v=one-click-upgrades-1"></script>
-  <link rel="stylesheet" crossorigin href="./game-code/index-CmUO5xAq.css?v=tycoon-fair-1">
-  <link rel="stylesheet" href="./game-code/pixel-interface.css?v=gold-prices-1">
-  <link rel="stylesheet" href="./rat-city/ui/hud.css?v=rat-copper-field-1">
-  <script type="module" src="./rat-city/ui/hud.js?v=2"></script>
+  <script type="module" crossorigin src="./assets/index-BUiVzx12.js?v=styles-only-1"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-AfMwYk5n.css">
 </head>
 <body class="booting">
   <div id="boot-loader" data-ui-surface="ui-loading-screen" aria-label="Loading Crossroads">
     <div class="boot-card"><h1 class="boot-title">Crossroads</h1><p class="boot-subtitle">Loading</p>
       <div class="loading-field" data-ui-surface="ui-loading-field" id="boot-progress" role="progressbar" aria-label="Loading town artwork" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <img class="loading-soil" src="data:image/png;base64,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" width="840" height="132" fetchpriority="high" alt="">
-        <div class="loading-crops" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAABCCAYAAAAYJqIeAAAC1UlEQVR42u3cMW7iQBiA0R9ETx8OEQllS7ocgpOscoZcYlv2DmxFmQgpVU5A+pzAWznyGntsVrE9Ce+VGSzPZ4rxAE4EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcMWK14eieH0odj9/FBERp919oVevXr16r6t3/pmT65p42/jby3O8vTzHZr38+Fsub7JevXr16h2nd1afUETE719/Yvv4NDvt7ovVdv/Pa9omstruZ6mx1LE3t3dRhtePGfrN06tXr169efT2jqlflKbJpcZS433OOwS9evXq1ZtPb+MOKbUSfsc7Dr169erVa4fkjkOvXr169doh6dWrV69eOyR3HHr16tWr1w5Jr169evXaIbnj0KtXr1690flg7M3t3cdq2HbS8iGppguVGkuN18+x2u5n9b8N8cBXU2+dXr169eodp/fiHVL9dZeMtY1XH/iKiNisl6NsRdvo1atXr97xe+epsKaVsPq6w/E9UmPlith1bPVfU2zWy8bA1O6ta2fXZ+fX5w3Xq1evXr3D9c4vnXCpKbbvxasfO9VHhdXzHo7vcTi+t85dr169evUO2zv/3y+rto9Ps4hILlp9j+2a8FB3HH3Oq1evXr16x+ldRAb6/KywfkGqX7ilxlLHTvXzTb169erVe9472IJUrrJ9dE2466J0XbC28dMuiq7z6tWrV6/ecXoXnzHh73DHUX5Zdy13WHr16tWbW+88MvAVPpPVq1evXr3D9o62C4oM/yVG/dgx7jb06tWrV29zbxYL0lQP5FbHyp86jvFRpV69evXqPR/P4iO7qR7IHftOQ69evXr1tvdmsSBN9UCuXr169erNpzebBWmKB3L16tWrV28+vVk8GJuDMX/mrlevXr16zy28UXr16tWrN4fehTdIr169evXm0DsPAAAAAAAAAAAAAAAAAAD4Av4CGFycNgkqv10AAAAASUVORK5CYII=" width="840" height="132" fetchpriority="high" alt=""></div>
+        <img class="loading-soil" src="./assets/ui/loading-soil-v1.webp" width="840" height="132" fetchpriority="high" alt="">
+        <div class="loading-crops" aria-hidden="true"><img src="./assets/ui/loading-wheat-v1.webp" width="840" height="132" fetchpriority="high" alt=""></div>
         <div class="loading-farmer" aria-hidden="true"><div class="farmer-body">
-          <img src="./assets/workers/rig/farmer-body.webp" width="55" height="50" fetchpriority="high" alt="">
-          <img class="farmer-hoe" src="./assets/workers/rig/farmer-tool.webp" width="55" height="50" fetchpriority="high" alt="">
+          <img src="./assets/styles/minimal/worker-farmer-body.webp" width="55" height="50" fetchpriority="high" alt="">
+          <img class="farmer-hoe" src="./assets/styles/minimal/worker-farmer-tool.webp" width="55" height="50" fetchpriority="high" alt="">
         </div></div>
       </div>
       <div class="boot-progress-label"><span id="boot-status" role="status">Loading artwork…</span><span id="boot-percent">0%</span></div>
